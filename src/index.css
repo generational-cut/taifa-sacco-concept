@@ -97,3 +97,41 @@
   to { opacity: 1; transform: none; }
 }
 .rise { animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+
+/* Leaflet: custom pins and tooltips in the Taifa palette. */
+.leaflet-container {
+  font-family: var(--font-sans);
+  background: var(--color-tint);
+}
+.taifa-pin {
+  background: none;
+  border: 0;
+  filter: drop-shadow(0 6px 8px rgb(14 19 13 / 0.35));
+  transition: filter 0.2s;
+}
+.taifa-pin:hover,
+.taifa-pin.is-selected {
+  filter: drop-shadow(0 10px 14px rgb(14 19 13 / 0.45));
+}
+.leaflet-tooltip.taifa-tip {
+  background: var(--color-forest);
+  color: var(--color-cream);
+  border: 0;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-weight: 700;
+  font-size: 13px;
+  box-shadow: 0 8px 20px -6px rgb(14 19 13 / 0.5);
+}
+.leaflet-tooltip-top.taifa-tip::before {
+  border-top-color: var(--color-forest);
+}
+.leaflet-bar a {
+  width: 40px !important;
+  height: 40px !important;
+  line-height: 40px !important;
+  color: var(--color-forest);
+}
+.leaflet-control-attribution {
+  font-size: 11px;
+}

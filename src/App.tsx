@@ -1,8 +1,8 @@
+import { lazy, Suspense } from 'react'
 import { BrowserRouter, Route, Routes } from 'react-router'
 import { Layout } from './components/Layout'
 import { I18nProvider } from './i18n/I18nProvider'
 import About from './pages/About'
-import Branches from './pages/Branches'
 import Contact from './pages/Contact'
 import Diaspora from './pages/Diaspora'
 import Home from './pages/Home'
@@ -15,6 +15,9 @@ import Products from './pages/Products'
 import Property from './pages/Property'
 import Stories from './pages/Stories'
 
+// Leaflet is only needed on /branches, so it loads with that page.
+const Branches = lazy(() => import('./pages/Branches'))
+
 export default function App() {
   return (
     <I18nProvider>
@@ -25,7 +28,14 @@ export default function App() {
             <Route path="about" element={<About />} />
             <Route path="leadership" element={<Leadership />} />
             <Route path="products" element={<Products />} />
-            <Route path="branches" element={<Branches />} />
+            <Route
+              path="branches"
+              element={
+                <Suspense fallback={<div className="min-h-[70svh] bg-forest" />}>
+                  <Branches />
+                </Suspense>
+              }
+            />
             <Route path="membership" element={<Membership />} />
             <Route path="news" element={<News />} />
             <Route path="contact" element={<Contact />} />
