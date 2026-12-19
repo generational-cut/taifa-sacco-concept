@@ -4,6 +4,7 @@ import { Layout } from './components/Layout'
 import { I18nProvider } from './i18n/I18nProvider'
 import About from './pages/About'
 import Contact from './pages/Contact'
+import Credits from './pages/Credits'
 import Diaspora from './pages/Diaspora'
 import Home from './pages/Home'
 import Leadership from './pages/Leadership'
@@ -38,6 +39,7 @@ export default function App() {
             />
             <Route path="membership" element={<Membership />} />
             <Route path="news" element={<News />} />
+            <Route path="credits" element={<Credits />} />
             <Route path="contact" element={<Contact />} />
             <Route path="stories" element={<Stories />} />
             <Route path="partners" element={<Partners />} />

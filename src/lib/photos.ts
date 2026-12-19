@@ -1,31 +1,39 @@
-// Wikimedia Commons photos used on the site, with credits for the footer.
-// Checked for rule 6: no identifiable people (the tea photo is cropped to the leaves).
+// Self-hosted photos (public/photos), built by scripts/photos.py, with credits in src/data/photo-credits.ts.
+// Rule 6: no photos of Taifa members or staff; place photos checked for identifiable people
+// (the tea photo is cropped to the leaves).
+import { photoCredits, type PhotoCredit } from '../data/photo-credits'
 
-const thumb = (path: string, width: number) =>
-  `https://upload.wikimedia.org/wikipedia/commons/thumb/${path}/${width}px-${path.split('/').pop()}`
+export type Photo = PhotoCredit & { src: string; srcSet: string }
 
-export type Photo = {
-  src: string
-  srcSet: string
-  credit: string
-  license: string
-  page: string
-}
+const byId = new Map(photoCredits.map((c) => [c.id, c]))
 
-function photo(path: string, credit: string, license: string, widths = [960, 1280]): Photo {
+export function photo(id: string): Photo {
+  const c = byId.get(id)
+  if (!c) throw new Error(`No photo "${id}" in photo-credits.ts; run scripts/photos.py`)
   return {
-    src: thumb(path, widths[0]),
-    srcSet: widths.map((w) => `${thumb(path, w)} ${w}w`).join(', '),
-    credit,
-    license,
-    page: `https://commons.wikimedia.org/wiki/File:${path.split('/').pop()}`,
+    ...c,
+    src: `${c.base}-${c.widths[0]}.webp`,
+    srcSet: c.widths.map((w) => `${c.base}-${w}.webp ${w}w`).join(', '),
   }
 }
 
 export const photos = {
-  mountKenya: photo('7/7c/Mount_Kenya.jpg', 'Mount Kenya by Håkon Dahlmo', 'CC BY 2.5', [960, 1280, 1920]),
-  nyeriFarmland: photo('5/59/Nyeri%2C_Kenya_-_51936394609.jpg', 'Nyeri countryside by Ninara', 'CC BY 2.0'),
-  teaKaratina: photo('6/6d/Tea_picking_in_karatina_nyeri_county.jpg', 'Tea, Karatina by Kennedy Njuguna', 'CC BY-SA 4.0'),
-  produceStall: photo('2/27/Fruits_and_Vegetable_for_Sale.jpg', 'Produce stall by Cmwaura', 'CC BY-SA 4.0'),
-  bishopGatimu: photo('5/5f/Bishop_Gatimu_Girls_-_signage.jpg', 'Bishop Gatimu Ngandu Girls by Queen Asali', 'CC BY-SA 4.0'),
-} satisfies Record<string, Photo>
+  mountKenya: photo('mount-kenya'),
+  nyeriFarmland: photo('nyeri-countryside'),
+  teaKaratina: photo('tea-karatina'),
+  produceStall: photo('produce-stall'),
+  bishopGatimu: photo('bishop-gatimu-sign'),
+}
+
+// Product card photos by product name in src/data/products.ts. Products missing here show a
+// drawn placeholder until a licensed photo is added (people photos wait for Pexels/Unsplash).
+const productPhotoIds: Record<string, string> = {
+  Holiday: 'product-holiday',
+  'Fixed Deposit': 'product-fixed-deposit',
+  'Institution/Company': 'product-institution',
+}
+
+export const productPhoto = (name: string): Photo | undefined => {
+  const id = productPhotoIds[name]
+  return id && byId.has(id) ? photo(id) : undefined
+}

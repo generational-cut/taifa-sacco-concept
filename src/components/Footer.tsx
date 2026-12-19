@@ -2,7 +2,6 @@ import { FacebookLogo, XLogo } from '@phosphor-icons/react'
 import { Link } from 'react-router'
 import { useI18n } from '../i18n/context'
 import { footerNav } from '../lib/nav'
-import { photos } from '../lib/photos'
 import { contacts, telHref } from '../lib/site'
 import { Logo } from './Logo'
 
@@ -101,16 +100,10 @@ export function Footer() {
             © {contacts.name} · {contacts.regulator}
           </p>
           <p className="mt-2 max-w-3xl">{t.footer.concept}</p>
-          <p className="mt-3 max-w-4xl text-xs leading-relaxed text-cream/75">
-            {t.footer.photos}{' '}
-            {Object.values(photos).map((p, i, all) => (
-              <span key={p.page}>
-                <a href={p.page} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-lime-light">
-                  {p.credit}
-                </a>{' '}
-                ({p.license}){i < all.length - 1 ? '; ' : '.'}
-              </span>
-            ))}
+          <p className="mt-1">
+            <Link to="/credits" className="-mx-1 inline-flex min-h-11 items-center px-1 font-semibold underline underline-offset-4 hover:text-lime-light">
+              {t.footer.photos}
+            </Link>
           </p>
         </div>
       </div>

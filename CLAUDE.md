@@ -15,8 +15,9 @@ Project: concept website for Taifa DT Sacco, Nyeri, Kenya. Full spec: the "Taifa
    Logo files: public/brand/ (header uses taifa-mark-*, footer taifa-logo-*); favicons public/favicon-32.png and
    public/apple-touch-icon.png. Never redraw or recolour the logo.
 5. Mobile-first (390 px), WCAG AA, 44 px tap targets, reduced motion respected, English + Kiswahili strings.
-6. No photos of identifiable people without consent; leaders use monogram cards; stories with consent=false
-   show only the press headline and link.
+6. Licensed stock photos of people are allowed with credits; never use photos of real Taifa members or staff without
+   written consent. So leaders use monogram cards, and stories with consent=false show only the press headline and link.
+   Photos are self-hosted in public/photos via scripts/photos.py, with credits in src/data/photo-credits.ts (/credits page).
 7. Never add fields that collect PINs, passwords or account numbers.
 
 ## Claude Code workflow (from the master planner, adapted for a no-database concept site)
