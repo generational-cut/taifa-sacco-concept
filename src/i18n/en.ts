@@ -357,6 +357,24 @@ export const en = {
     links: { loans: 'green energy loans', property: 'land and homes', paybill: 'Paybill and M-Pesa', digital: 'ways to bank' },
   },
 
+  contactPage: {
+    eyebrow: 'Contact',
+    title: 'Talk to',
+    accent: 'Taifa.',
+    lead: 'Call, pay or visit. Every branch is on the branches map.',
+    call: 'Call us',
+    pay: 'Pay by M-Pesa',
+    paybill: 'Paybill number',
+    ussd: 'Dial M-Taifa',
+    hours: 'Opening hours',
+    days: { weekdays: 'Mon to Fri', saturday: 'Saturday', sunday: 'Sunday' },
+    closed: 'Closed',
+    headOffice: 'Head office',
+    approx: 'Pin position is approximate.',
+    directions: 'Directions',
+    allBranches: 'All branches',
+  },
+
   pages: {
     home: { title: 'Your Sacco', accent: 'for all seasons' },
     about: { title: 'About Taifa Sacco' },

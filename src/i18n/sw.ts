@@ -359,6 +359,24 @@ export const sw: Strings = {
     links: { loans: 'mikopo ya nishati safi', property: 'ardhi na nyumba', paybill: 'Paybill na M-Pesa', digital: 'njia za kutumia benki' },
   },
 
+  contactPage: {
+    eyebrow: 'Mawasiliano',
+    title: 'Ongea na',
+    accent: 'Taifa.',
+    lead: 'Piga simu, lipa au tembelea. Kila tawi liko kwenye ramani ya matawi.',
+    call: 'Tupigie simu',
+    pay: 'Lipa kwa M-Pesa',
+    paybill: 'Nambari ya Paybill',
+    ussd: 'Piga M-Taifa',
+    hours: 'Saa za kazi',
+    days: { weekdays: 'Jumatatu hadi Ijumaa', saturday: 'Jumamosi', sunday: 'Jumapili' },
+    closed: 'Imefungwa',
+    headOffice: 'Ofisi kuu',
+    approx: 'Mahali pa alama ni kwa makadirio.',
+    directions: 'Maelekezo',
+    allBranches: 'Matawi yote',
+  },
+
   pages: {
     home: { title: 'Sacco yako', accent: 'kwa kila msimu' },
     about: { title: 'Kuhusu Taifa Sacco' },
