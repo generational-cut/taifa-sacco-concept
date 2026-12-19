@@ -11,7 +11,7 @@ export default function NotFound() {
       <ul className="mt-4 flex flex-wrap gap-2">
         {mainNav.map(({ key, to }) => (
           <li key={to}>
-            <Link to={to} className="inline-flex min-h-11 items-center rounded-full bg-tint px-4 font-semibold text-lime-ink hover:bg-lime-light">
+            <Link to={to} className="inline-flex min-h-11 items-center rounded-full bg-leaf px-4 font-semibold text-lime-ink hover:bg-lime-light">
               {t.nav[key]}
             </Link>
           </li>

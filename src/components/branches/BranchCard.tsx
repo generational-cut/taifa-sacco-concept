@@ -103,7 +103,7 @@ export function BranchCard({ branch, status, today, route, onMeasure, onClose }:
             </a>
           </>
         ) : (
-          <p className="rounded-2xl bg-tint sm:col-span-2 px-4 py-3 text-sm font-semibold text-lime-ink">{c.callForDirections}</p>
+          <p className="rounded-2xl bg-leaf sm:col-span-2 px-4 py-3 text-sm font-semibold text-lime-ink">{c.callForDirections}</p>
         )}
       </div>
 
@@ -142,9 +142,9 @@ function RouteLine({ route }: { route: RouteState }) {
   const box = 'mt-3 rounded-2xl px-4 py-3 text-sm'
   switch (route.status) {
     case 'locating':
-      return <p className={`${box} bg-tint text-lime-ink`}>{p.locating}</p>
+      return <p className={`${box} bg-leaf text-lime-ink`}>{p.locating}</p>
     case 'measuring':
-      return <p className={`${box} bg-tint text-lime-ink`}>{p.card.measuring}</p>
+      return <p className={`${box} bg-leaf text-lime-ink`}>{p.card.measuring}</p>
     case 'drive': {
       const mins = Math.max(1, Math.round(route.minutes))
       return (

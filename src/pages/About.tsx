@@ -91,7 +91,7 @@ export default function About() {
               { icon: Binoculars, label: a.mvv.vision, text: vision?.value },
             ].map(({ icon: I, label, text }) => (
               <article key={label} className="flex flex-col rounded-3xl border border-ink/10 bg-paper p-7">
-                <span className="grid size-12 place-items-center rounded-2xl bg-tint text-lime-ink">
+                <span className="grid size-12 place-items-center rounded-2xl bg-leaf text-lime-ink">
                   <I weight="duotone" size={26} aria-hidden />
                 </span>
                 <h3 className="mt-5 text-xs font-bold tracking-[0.16em] text-lime-ink uppercase">{label}</h3>

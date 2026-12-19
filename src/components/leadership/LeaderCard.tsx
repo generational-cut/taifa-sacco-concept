@@ -12,10 +12,10 @@ export function LeaderCard({ leader }: { leader: Leader }) {
 
   return (
     <article className="group overflow-hidden rounded-3xl border border-ink/10 bg-paper transition duration-300 hover:-translate-y-1 hover:shadow-[0_26px_50px_-22px_rgb(14_19_13/0.3)]">
-      <div className="relative grid aspect-[2/1] place-items-center sm:aspect-[16/10] overflow-hidden bg-gradient-to-br from-tint to-[#D6E3B4]">
+      <div className="relative grid aspect-[2/1] place-items-center sm:aspect-[16/10] overflow-hidden bg-gradient-to-br from-tint to-leaf">
         <svg aria-hidden viewBox="0 0 400 200" className="absolute -bottom-16 w-[150%] max-w-none opacity-50">
           <ellipse cx="200" cy="100" rx="190" ry="60" fill="none" stroke="#2F4A0C" strokeOpacity="0.25" strokeWidth="2" />
-          <ellipse cx="200" cy="100" rx="130" ry="40" fill="none" stroke="#B3D33A" strokeWidth="2.5" />
+          <ellipse cx="200" cy="100" rx="130" ry="40" fill="none" stroke="#94C54B" strokeWidth="2.5" />
         </svg>
         <span
           role="img"

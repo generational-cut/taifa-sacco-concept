@@ -83,7 +83,7 @@ export function LoanTeaser() {
                 cy="21"
                 r="15.9"
                 fill="none"
-                stroke="#B3D33A"
+                stroke="#94C54B"
                 strokeWidth="6"
                 strokeDasharray={`${principalShare * C} ${C}`}
                 className="transition-[stroke-dasharray] duration-500"

@@ -26,7 +26,7 @@ export default function Leadership() {
         </div>
       </section>
 
-      <section aria-labelledby="people-title" className="bg-cream py-20 lg:py-28">
+      <section aria-labelledby="people-title" className="bg-leaf py-20 lg:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <SectionHeading id="people-title" eyebrow={l.people.eyebrow} title={l.people.title} accent={l.people.accent} lead={l.people.lead} />
           {groups.map((g) => (

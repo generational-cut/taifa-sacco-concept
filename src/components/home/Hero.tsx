@@ -121,7 +121,7 @@ export function Hero() {
           </div>
 
           <div aria-live="polite" className="mt-4 flex gap-4 rounded-2xl bg-paper p-5 text-ink shadow-2xl">
-            <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-tint text-lime-ink">
+            <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-leaf text-lime-ink">
               <SeasonIcon weight="duotone" size={26} aria-hidden />
             </span>
             <div>
@@ -130,7 +130,7 @@ export function Hero() {
               <ul className="mt-2 flex flex-wrap gap-1.5">
                 {season.products.map((p) => (
                   <li key={p.name}>
-                    <Link to="/products" className="inline-flex min-h-9 items-center rounded-full bg-tint px-3 text-sm font-semibold text-lime-ink hover:bg-lime-light">
+                    <Link to="/products" className="inline-flex min-h-9 items-center rounded-full bg-leaf px-3 text-sm font-semibold text-lime-ink hover:bg-lime-light">
                       {p.name}
                     </Link>
                   </li>
@@ -142,7 +142,7 @@ export function Hero() {
           <div className="mt-7 flex flex-wrap gap-3">
             <Link
               to="/membership"
-              className="inline-flex min-h-12 items-center gap-2 rounded-full bg-lime px-6 font-bold text-ink shadow-[0_10px_24px_-8px_rgb(179_211_58/0.7)] transition hover:-translate-y-0.5 hover:bg-lime-light"
+              className="inline-flex min-h-12 items-center gap-2 rounded-full bg-lime px-6 font-bold text-ink shadow-[0_10px_24px_-8px_rgb(148_197_75/0.7)] transition hover:-translate-y-0.5 hover:bg-lime-light"
             >
               {t.becomeMember} <ArrowRight weight="bold" size={18} aria-hidden />
             </Link>

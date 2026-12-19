@@ -143,7 +143,7 @@ export default function Branches() {
               type="button"
               onClick={findNearest}
               disabled={near.status === 'locating'}
-              className="inline-flex min-h-12 items-center gap-2 rounded-full bg-lime px-6 font-bold text-ink shadow-[0_10px_24px_-8px_rgb(179_211_58/0.7)] transition hover:-translate-y-0.5 hover:bg-lime-light disabled:opacity-70"
+              className="inline-flex min-h-12 items-center gap-2 rounded-full bg-lime px-6 font-bold text-ink shadow-[0_10px_24px_-8px_rgb(148_197_75/0.7)] transition hover:-translate-y-0.5 hover:bg-lime-light disabled:opacity-70"
             >
               <Crosshair weight="duotone" size={20} aria-hidden />
               {p.nearest}
@@ -219,7 +219,7 @@ export default function Branches() {
                       const on = selected?.name === b.name
                       const hq = isHeadOffice(b)
                       return (
-                        <li key={b.name} className={`flex items-stretch overflow-hidden rounded-2xl border transition ${on ? 'border-forest bg-forest text-cream' : hq ? 'border-ink/10 bg-tint' : 'border-ink/10 bg-paper hover:border-lime-ink'}`}>
+                        <li key={b.name} className={`flex items-stretch overflow-hidden rounded-2xl border transition ${on ? 'border-forest bg-forest text-cream' : hq ? 'border-ink/10 bg-leaf' : 'border-ink/10 bg-paper hover:border-lime-ink'}`}>
                           <button type="button" aria-pressed={on} onClick={() => select(b, true)} className="flex min-h-16 flex-1 items-center gap-3 px-4 py-3 text-left">
                             <span className="flex-1">
                               <span className="block font-bold">{b.name}</span>
@@ -231,7 +231,7 @@ export default function Branches() {
                           </button>
                           <a
                             href={telHref(b.phone)}
-                            className={`grid w-14 shrink-0 place-items-center border-l ${on ? 'border-cream/15 text-lime hover:bg-forest-3' : 'border-ink/10 text-lime-ink hover:bg-tint'}`}
+                            className={`grid w-14 shrink-0 place-items-center border-l ${on ? 'border-cream/15 text-lime hover:bg-forest-3' : 'border-ink/10 text-lime-ink hover:bg-leaf'}`}
                           >
                             <Phone weight="duotone" size={20} aria-hidden />
                             <span className="sr-only">

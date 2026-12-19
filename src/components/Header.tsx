@@ -8,7 +8,7 @@ import { Logo } from './Logo'
 
 const linkClass = ({ isActive }: { isActive: boolean }) =>
   `inline-flex min-h-11 items-center rounded-md px-3 text-[0.95rem] font-semibold transition-colors ${
-    isActive ? 'bg-tint text-lime-ink' : 'text-ink hover:bg-tint hover:text-lime-ink'
+    isActive ? 'bg-leaf text-lime-ink' : 'text-ink hover:bg-leaf hover:text-lime-ink'
   }`
 
 export function Header() {
@@ -45,7 +45,7 @@ export function Header() {
           </Link>
           <button
             type="button"
-            className="inline-flex size-11 items-center justify-center rounded-md text-ink hover:bg-tint xl:hidden"
+            className="inline-flex size-11 items-center justify-center rounded-md text-ink hover:bg-leaf xl:hidden"
             aria-expanded={open}
             aria-controls="mobile-menu"
             onClick={() => setOpen((o) => !o)}

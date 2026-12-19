@@ -27,7 +27,7 @@ function Node({ k, chip }: { k: NodeKey; chip?: string }) {
   return (
     <div className="relative z-10 w-full rounded-2xl border border-cream/10 bg-paper p-4 text-ink shadow-[0_20px_40px_-20px_rgb(0_0_0/0.6)] sm:p-5">
       <div className="flex items-start gap-3">
-        <span className="hidden size-11 shrink-0 place-items-center rounded-xl bg-tint text-lime-ink sm:grid">
+        <span className="hidden size-11 shrink-0 place-items-center rounded-xl bg-leaf text-lime-ink sm:grid">
           <I weight="duotone" size={24} aria-hidden />
         </span>
         <div className="min-w-0">

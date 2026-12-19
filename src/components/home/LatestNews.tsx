@@ -27,7 +27,7 @@ export function LatestNews() {
                 rel="noopener noreferrer"
                 className="group flex h-full flex-col rounded-3xl border border-ink/10 bg-paper p-6 transition duration-300 hover:-translate-y-1 hover:border-lime hover:shadow-[0_26px_50px_-22px_rgb(14_19_13/0.3)]"
               >
-                <span className="self-start rounded-full bg-tint px-3 py-1.5 text-xs font-bold tracking-wider text-lime-ink uppercase">
+                <span className="self-start rounded-full bg-leaf px-3 py-1.5 text-xs font-bold tracking-wider text-lime-ink uppercase">
                   {formatNewsDate(item.date, lang === 'sw' ? 'sw-KE' : 'en-GB') ?? n.noDate}
                 </span>
                 <h3 className="mt-5 flex-1 text-xl leading-snug font-bold tracking-tight">{item.title}</h3>

@@ -39,7 +39,7 @@ export function ProductTabs() {
   }
 
   return (
-    <section aria-labelledby="products-title" className="bg-cream py-20 lg:py-32">
+    <section aria-labelledby="products-title" className="bg-leaf py-20 lg:py-32">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <SectionHeading id="products-title" eyebrow={t.home.products.eyebrow} title={t.home.products.title} accent={t.home.products.accent}>
           <div role="tablist" aria-label={t.home.products.tabsLabel} className="inline-flex flex-wrap gap-1 self-start rounded-[1.75rem] bg-ink/[0.07] p-1.5 lg:self-auto">
@@ -87,7 +87,7 @@ export function ProductTabs() {
                   feature ? 'border-ink bg-ink text-cream' : 'border-ink/10 bg-paper text-ink hover:border-lime'
                 }`}
               >
-                <span className={`row-span-3 grid size-13 place-items-center self-start rounded-2xl ${feature ? 'bg-lime text-ink' : 'bg-tint text-lime-ink'}`}>
+                <span className={`row-span-3 grid size-13 place-items-center self-start rounded-2xl ${feature ? 'bg-lime text-ink' : 'bg-leaf text-lime-ink'}`}>
                   <I weight="duotone" size={26} aria-hidden />
                 </span>
                 <span className={`text-xs font-bold tracking-[0.14em] uppercase ${feature ? 'text-lime-light' : 'text-ink/65'}`}>
@@ -120,7 +120,7 @@ function PhotoCard({ name, icon: I, tag, cta, feature }: { name: string; icon: I
         feature ? 'border-ink bg-ink text-cream' : 'border-ink/10 bg-paper text-ink hover:border-lime'
       }`}
     >
-      <div className={`relative aspect-[16/10] overflow-hidden rounded-2xl ${feature ? 'bg-forest-2' : 'bg-tint'}`}>
+      <div className={`relative aspect-[16/10] overflow-hidden rounded-2xl ${feature ? 'bg-forest-2' : 'bg-leaf'}`}>
         {p ? (
           <img
             src={p.src}
@@ -135,9 +135,9 @@ function PhotoCard({ name, icon: I, tag, cta, feature }: { name: string; icon: I
         ) : (
           <div aria-hidden className="grid size-full place-items-center">
             <svg viewBox="0 0 320 200" className="absolute inset-0 size-full" preserveAspectRatio="xMidYMid slice">
-              <ellipse cx="160" cy="128" rx="150" ry="42" fill="none" stroke={feature ? '#B3D33A' : '#2F4A0C'} strokeOpacity="0.22" strokeWidth="2" />
-              <ellipse cx="160" cy="128" rx="104" ry="28" fill="none" stroke="#B3D33A" strokeWidth="2.5" />
-              <ellipse cx="160" cy="128" rx="58" ry="15" fill="none" stroke={feature ? '#B3D33A' : '#2F4A0C'} strokeOpacity="0.3" strokeWidth="2" />
+              <ellipse cx="160" cy="128" rx="150" ry="42" fill="none" stroke={feature ? '#94C54B' : '#2F4A0C'} strokeOpacity="0.22" strokeWidth="2" />
+              <ellipse cx="160" cy="128" rx="104" ry="28" fill="none" stroke="#94C54B" strokeWidth="2.5" />
+              <ellipse cx="160" cy="128" rx="58" ry="15" fill="none" stroke={feature ? '#94C54B' : '#2F4A0C'} strokeOpacity="0.3" strokeWidth="2" />
             </svg>
             <I weight="duotone" size={56} className={`relative -mt-6 ${feature ? 'text-lime' : 'text-lime-ink'}`} />
           </div>
@@ -145,7 +145,7 @@ function PhotoCard({ name, icon: I, tag, cta, feature }: { name: string; icon: I
       </div>
       <div className="flex flex-1 flex-col gap-2 px-2.5 pt-4 pb-1.5">
         <span className={`flex items-center gap-2 text-xs font-bold tracking-[0.14em] uppercase ${feature ? 'text-lime-light' : 'text-ink/65'}`}>
-          <span className={`grid size-8 place-items-center rounded-xl ${feature ? 'bg-lime text-ink' : 'bg-tint text-lime-ink'}`}>
+          <span className={`grid size-8 place-items-center rounded-xl ${feature ? 'bg-lime text-ink' : 'bg-leaf text-lime-ink'}`}>
             <I weight="duotone" size={18} aria-hidden />
           </span>
           {tag}
