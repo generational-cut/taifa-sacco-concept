@@ -1,0 +1,24 @@
+import { contacts as raw } from '../data/contacts'
+
+// src/data/contacts is generated as Record<string, unknown>; this gives it a shape without changing it.
+type Contacts = {
+  name: string
+  tagline: string
+  promise: string
+  headOffice: string
+  poBox: string
+  phones: string[]
+  paybill: string
+  ussd: string
+  hours: { weekdays: string; saturday: string; sunday: string }
+  social: { facebook?: string; x?: string }
+  regulator: string
+}
+
+export const contacts = raw as unknown as Contacts
+
+/** "0724 635 463" -> "tel:+254724635463" */
+export function telHref(phone: string): string {
+  const digits = phone.replace(/\D/g, '')
+  return `tel:${digits.startsWith('0') ? `+254${digits.slice(1)}` : `+${digits}`}`
+}

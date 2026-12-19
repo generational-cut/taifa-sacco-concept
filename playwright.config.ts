@@ -7,7 +7,8 @@ export default defineConfig({
   reporter: [["list"], ["html", { open: "never" }]],
   use: { baseURL: "http://localhost:4173", screenshot: "only-on-failure" },
   projects: [
-    { name: "phone-375", use: { ...devices["iPhone SE"], viewport: { width: 375, height: 740 } } },
+    // iPhone SE emulation on Chromium: CI and setup-claude-code.sh only install Chromium.
+    { name: "phone-375", use: { ...devices["iPhone SE"], browserName: "chromium", viewport: { width: 375, height: 740 } } },
     { name: "desktop-1440", use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 } } },
   ],
   webServer: {
