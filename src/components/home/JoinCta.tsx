@@ -13,7 +13,7 @@ export function JoinCta() {
         <svg aria-hidden viewBox="0 0 1100 300" className="pointer-events-none absolute top-full left-1/2 w-[1100px] max-w-none -translate-x-1/2 -translate-y-[45%] opacity-60">
           <ellipse cx="550" cy="150" rx="540" ry="140" fill="none" stroke="#1F4A28" strokeWidth="3" />
           <ellipse cx="550" cy="150" rx="400" ry="100" fill="none" stroke="#1F4A28" strokeWidth="3" />
-          <ellipse cx="550" cy="150" rx="260" ry="62" fill="none" stroke="#9BC53D" strokeWidth="3" />
+          <ellipse cx="550" cy="150" rx="260" ry="62" fill="none" stroke="#B3D33A" strokeWidth="3" />
         </svg>
         <p className="relative flex items-center justify-center gap-2.5 text-xs font-bold tracking-[0.18em] text-lime-light uppercase">
           <span aria-hidden className="size-2 rounded-full bg-lime" />

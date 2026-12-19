@@ -1,14 +1,14 @@
 @import 'tailwindcss';
 
 @theme {
-  --color-lime: #9bc53d;
-  --color-lime-light: #b7d86a;
+  --color-lime: #b3d33a;
+  --color-lime-light: #c9e27a;
   --color-lime-ink: #2f4a0c;
   --color-forest: #0f2a16;
   --color-forest-2: #163a1f;
   --color-forest-3: #1f4a28;
   --color-ink: #0e130d;
-  --color-red: #d3261c;
+  --color-red: #ed1c24;
   --color-gold: #e7c566;
   --color-cream: #f4f2e9;
   --color-paper: #fbfaf5;

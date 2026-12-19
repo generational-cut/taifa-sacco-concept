@@ -7,8 +7,8 @@ import { isHeadOffice, type PinnedBranch } from './types'
 
 // Custom pin: forest body with a lime ring; head office inverted. No Leaflet default images.
 function pinIcon(hq: boolean, selected: boolean) {
-  const body = hq ? '#9BC53D' : '#0F2A16'
-  const ring = hq ? '#0F2A16' : '#9BC53D'
+  const body = hq ? '#B3D33A' : '#0F2A16'
+  const ring = hq ? '#0F2A16' : '#B3D33A'
   const size = selected ? 1.3 : hq ? 1.12 : 1
   const w = Math.round(34 * size)
   const h = Math.round(44 * size)
