@@ -7,8 +7,8 @@ import { isHeadOffice, type PinnedBranch } from './types'
 
 // Custom pin: forest body with a lime ring; head office inverted. No Leaflet default images.
 function pinIcon(hq: boolean, selected: boolean) {
-  const body = hq ? '#B3D33A' : '#0F2A16'
-  const ring = hq ? '#0F2A16' : '#B3D33A'
+  const body = hq ? '#B3D33A' : '#0B0E09'
+  const ring = hq ? '#0B0E09' : '#B3D33A'
   const size = selected ? 1.3 : hq ? 1.12 : 1
   const w = Math.round(34 * size)
   const h = Math.round(44 * size)
@@ -86,7 +86,7 @@ export default function BranchMap({ branches, selected, onSelect, you, youLabel,
           )
         })}
         {you && (
-          <CircleMarker center={[you.lat, you.lng]} radius={9} pathOptions={{ color: '#0F2A16', weight: 3, fillColor: '#B7D86A', fillOpacity: 1 }}>
+          <CircleMarker center={[you.lat, you.lng]} radius={9} pathOptions={{ color: '#0B0E09', weight: 3, fillColor: '#B7D86A', fillOpacity: 1 }}>
             <Tooltip direction="top" permanent className="taifa-tip">
               {youLabel}
             </Tooltip>

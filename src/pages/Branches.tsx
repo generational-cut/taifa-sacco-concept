@@ -131,7 +131,7 @@ export default function Branches() {
         <div aria-hidden className="absolute -right-10 -bottom-28 size-[18rem] rounded-full border-[3px] border-lime/40" />
         <div className="relative mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:py-16">
           <p className="flex items-center gap-2.5 text-xs font-bold tracking-[0.18em] text-lime-light uppercase">
-            <span aria-hidden className="size-2 rounded-full bg-lime" />
+            <span aria-hidden className="size-2 rounded-full bg-red" />
             {p.eyebrow}
           </p>
           <h1 className="mt-4 text-[clamp(2.5rem,5.4vw,4.5rem)] leading-[1.02] font-extrabold tracking-[-0.035em]">
@@ -143,7 +143,7 @@ export default function Branches() {
               type="button"
               onClick={findNearest}
               disabled={near.status === 'locating'}
-              className="inline-flex min-h-12 items-center gap-2 rounded-full bg-lime px-6 font-bold text-ink shadow-[0_10px_24px_-8px_rgb(155_197_61/0.7)] transition hover:-translate-y-0.5 hover:bg-lime-light disabled:opacity-70"
+              className="inline-flex min-h-12 items-center gap-2 rounded-full bg-lime px-6 font-bold text-ink shadow-[0_10px_24px_-8px_rgb(179_211_58/0.7)] transition hover:-translate-y-0.5 hover:bg-lime-light disabled:opacity-70"
             >
               <Crosshair weight="duotone" size={20} aria-hidden />
               {p.nearest}

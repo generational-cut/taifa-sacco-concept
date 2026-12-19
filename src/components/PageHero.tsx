@@ -28,7 +28,7 @@ export function PageHero({ eyebrow, title, accent, lead, photo, photoAlt = '', p
           />
           <div
             aria-hidden
-            className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(15_42_22/0.35)_0%,rgb(15_42_22/0.88)_45%,#0F2A16_80%)] lg:bg-[linear-gradient(90deg,#0F2A16_0%,rgb(15_42_22/0.92)_42%,rgb(15_42_22/0.3)_75%,rgb(15_42_22/0.1)_100%)]"
+            className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(11_14_9/0.35)_0%,rgb(11_14_9/0.88)_45%,#0B0E09_80%)] lg:bg-[linear-gradient(90deg,#0B0E09_0%,rgb(11_14_9/0.92)_42%,rgb(11_14_9/0.3)_75%,rgb(11_14_9/0.1)_100%)]"
           />
         </>
       ) : (
@@ -40,7 +40,7 @@ export function PageHero({ eyebrow, title, accent, lead, photo, photoAlt = '', p
       <div className={`mx-auto max-w-7xl px-4 sm:px-6 ${photo ? 'pt-[26svh] pb-14 lg:py-28' : 'py-14 lg:py-20'}`}>
         <div className="rise max-w-2xl">
           <p className="flex items-center gap-2.5 text-xs font-bold tracking-[0.18em] text-lime-light uppercase">
-            <span aria-hidden className="size-2 rounded-full bg-lime" />
+            <span aria-hidden className="size-2 rounded-full bg-red" />
             {eyebrow}
           </p>
           <h1 className="mt-4 text-[clamp(2.5rem,5.4vw,4.5rem)] leading-[1.02] font-extrabold tracking-[-0.035em] text-balance">

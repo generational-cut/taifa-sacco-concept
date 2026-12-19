@@ -4,9 +4,9 @@
   --color-lime: #b3d33a;
   --color-lime-light: #c9e27a;
   --color-lime-ink: #2f4a0c;
-  --color-forest: #0f2a16;
-  --color-forest-2: #163a1f;
-  --color-forest-3: #1f4a28;
+  --color-forest: #0b0e09;
+  --color-forest-2: #171c13;
+  --color-forest-3: #232b1d;
   --color-ink: #0e130d;
   --color-red: #ed1c24;
   --color-gold: #e7c566;
@@ -134,4 +134,19 @@
 }
 .leaflet-control-attribution {
   font-size: 11px;
+}
+
+/* Motto band: two identical rows slide left by one row's width, forever. */
+.marquee {
+  animation: marquee 45s linear infinite;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    animation: none;
+  }
 }

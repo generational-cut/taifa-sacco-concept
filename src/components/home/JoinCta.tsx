@@ -11,12 +11,12 @@ export function JoinCta() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
       <div className="relative overflow-hidden rounded-[2.25rem] bg-forest px-6 py-16 text-center text-cream sm:px-12 lg:py-24">
         <svg aria-hidden viewBox="0 0 1100 300" className="pointer-events-none absolute top-full left-1/2 w-[1100px] max-w-none -translate-x-1/2 -translate-y-[45%] opacity-60">
-          <ellipse cx="550" cy="150" rx="540" ry="140" fill="none" stroke="#1F4A28" strokeWidth="3" />
-          <ellipse cx="550" cy="150" rx="400" ry="100" fill="none" stroke="#1F4A28" strokeWidth="3" />
+          <ellipse cx="550" cy="150" rx="540" ry="140" fill="none" stroke="#232B1D" strokeWidth="3" />
+          <ellipse cx="550" cy="150" rx="400" ry="100" fill="none" stroke="#232B1D" strokeWidth="3" />
           <ellipse cx="550" cy="150" rx="260" ry="62" fill="none" stroke="#B3D33A" strokeWidth="3" />
         </svg>
         <p className="relative flex items-center justify-center gap-2.5 text-xs font-bold tracking-[0.18em] text-lime-light uppercase">
-          <span aria-hidden className="size-2 rounded-full bg-lime" />
+          <span aria-hidden className="size-2 rounded-full bg-red" />
           {j.eyebrow}
         </p>
         <h2 id="join-title" className="relative mx-auto mt-5 max-w-3xl text-[clamp(2.3rem,5.4vw,4.4rem)] leading-[1.03] font-bold tracking-tight text-balance">

@@ -3,6 +3,7 @@ import { Outlet, useLocation } from 'react-router'
 import { useI18n } from '../i18n/context'
 import { BottomBar } from './BottomBar'
 import { Footer } from './Footer'
+import { MottoBand } from './MottoBand'
 import { Header } from './Header'
 import { UtilityBar } from './UtilityBar'
 
@@ -28,6 +29,7 @@ export function Layout() {
       <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
         <Outlet />
       </main>
+      <MottoBand />
       <Footer />
       <BottomBar />
     </div>

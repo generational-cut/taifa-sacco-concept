@@ -15,11 +15,10 @@ const seasonIcons: Record<SeasonKey, Icon> = {
   festive: Gift,
 }
 
-/** "Seasons change, our commitment doesn't" -> ["Seasons change.", "Our commitment doesn't."] */
-function splitPromise(promise: string): [string, string] {
-  const [first, ...rest] = promise.split(',')
-  const second = rest.join(',').trim()
-  return [`${first.trim()}.`, `${second.charAt(0).toUpperCase()}${second.slice(1)}.`]
+/** Taifa's motto, "Your Sacco for all seasons" -> ["Your Sacco", "for all seasons"]. */
+function splitMotto(motto: string): [string, string] {
+  const i = motto.search(/\sfor\s/i)
+  return i > 0 ? [motto.slice(0, i), motto.slice(i + 1)] : [motto, '']
 }
 
 const stat = (label: string) => stats.find((s) => s.label === label)
@@ -34,8 +33,10 @@ export function Hero() {
   const members = stat('Active members')
   const centres = stat('Service centres')
 
-  // English uses the promise straight from src/data; Kiswahili uses its translation.
-  const [lead, accent] = lang === 'en' && contacts.promise.includes(',') ? splitPromise(contacts.promise) : [t.home.heroTitle.lead, t.home.heroTitle.accent]
+  // The motto is the headline and the promise sits under it. English comes straight from src/data;
+  // Kiswahili uses its translation.
+  const [mottoLead, mottoAccent] = lang === 'en' ? splitMotto(contacts.tagline) : [t.pages.home.title, t.pages.home.accent]
+  const promise = lang === 'en' ? `${contacts.promise}.` : `${t.home.heroTitle.lead} ${t.home.heroTitle.accent}`
 
   const floats = [
     members && { icon: UsersThree, value: members.value, label: t.statLabels[members.label] ?? members.label },
@@ -59,7 +60,7 @@ export function Hero() {
       {/* Phone: photo on top fading into forest. Desktop: forest from the right, the peak stays clear on the left. */}
       <div
         aria-hidden
-        className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(15_42_22/0.1)_0%,rgb(15_42_22/0.5)_18%,rgb(15_42_22/0.9)_32%,#0F2A16_48%)] lg:bg-[linear-gradient(270deg,#0F2A16_0%,rgb(15_42_22/0.94)_40%,rgb(15_42_22/0.35)_65%,rgb(15_42_22/0.1)_100%)]"
+        className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(11_14_9/0.1)_0%,rgb(11_14_9/0.5)_18%,rgb(11_14_9/0.9)_32%,#0B0E09_48%)] lg:bg-[linear-gradient(270deg,#0B0E09_0%,rgb(11_14_9/0.94)_40%,rgb(11_14_9/0.35)_65%,rgb(11_14_9/0.1)_100%)]"
       />
 
       <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-end px-4 pt-[30svh] pb-14 sm:px-6 lg:grid-cols-[0.85fr_1.15fr] lg:items-center lg:gap-12 lg:py-16">
@@ -85,14 +86,18 @@ export function Hero() {
         <div className="rise max-w-2xl lg:col-start-2 lg:justify-self-end">
           {founded && (
             <p className="flex items-center gap-2.5 text-xs font-bold tracking-[0.18em] text-lime-light uppercase">
-              <span aria-hidden className="size-2 rounded-full bg-lime" />
+              <span aria-hidden className="size-2 rounded-full bg-red" />
               {t.home.since} {founded}
             </p>
           )}
-          <h1 id="hero-title" className="mt-5 text-[clamp(2.5rem,5vw,4.5rem)] leading-[1] font-extrabold tracking-[-0.035em] text-balance">
-            {lead} <span className="accent text-[1.06em] text-lime-light">{accent}</span>
+          <h1 id="hero-title" className="mt-5 text-[clamp(2.75rem,5.6vw,5rem)] leading-[0.98] font-extrabold tracking-[-0.035em] text-balance">
+            {mottoLead} <span className="accent text-[1.06em] text-lime">{mottoAccent}!</span>
           </h1>
-          <p className="mt-5 max-w-xl text-lg text-cream/85">{t.home.lead}</p>
+          <p className="mt-6 flex items-center gap-3 text-[clamp(1.25rem,2vw,1.6rem)] leading-snug">
+            <span aria-hidden className="h-1 w-10 shrink-0 rounded-full bg-red" />
+            <span className="accent text-cream">{promise}</span>
+          </p>
+          <p className="mt-4 max-w-xl text-lg text-cream/85">{t.home.lead}</p>
 
           <div role="group" aria-label={t.home.seasonsLabel} className="mt-7 flex flex-wrap gap-2">
             {seasons.map(({ key }) => {
@@ -137,7 +142,7 @@ export function Hero() {
           <div className="mt-7 flex flex-wrap gap-3">
             <Link
               to="/membership"
-              className="inline-flex min-h-12 items-center gap-2 rounded-full bg-lime px-6 font-bold text-ink shadow-[0_10px_24px_-8px_rgb(155_197_61/0.7)] transition hover:-translate-y-0.5 hover:bg-lime-light"
+              className="inline-flex min-h-12 items-center gap-2 rounded-full bg-lime px-6 font-bold text-ink shadow-[0_10px_24px_-8px_rgb(179_211_58/0.7)] transition hover:-translate-y-0.5 hover:bg-lime-light"
             >
               {t.becomeMember} <ArrowRight weight="bold" size={18} aria-hidden />
             </Link>

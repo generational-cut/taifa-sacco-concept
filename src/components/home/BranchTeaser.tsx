@@ -86,7 +86,7 @@ export function BranchTeaser() {
                 <g key={p.name} transform={`translate(${x(p.lng)} ${y(p.lat)})`}>
                   <title>{`${p.name}, ${p.county}`}</title>
                   {hq && <circle r="6" fill="#B3D33A" fillOpacity="0.18" />}
-                  <circle r={hq ? 2.8 : 1.9} fill={hq ? '#B3D33A' : '#F4F2E9'} stroke="#0F2A16" strokeWidth="0.6" />
+                  <circle r={hq ? 2.8 : 1.9} fill={hq ? '#B3D33A' : '#F4F2E9'} stroke="#0B0E09" strokeWidth="0.6" />
                   {(hq || p.name === 'Nairobi' || p.name === 'Nanyuki' || p.name === 'Nyahururu') && (
                     <text x={labelLeft(p.town) ? -4 : 4} y="1.8" className="text-[6.5px] lg:text-[4px]" fill="#F4F2E9" fontWeight="600" textAnchor={labelLeft(p.town) ? 'end' : 'start'}>
                       {hq ? `${b.headOffice}, ${p.town}` : p.town}

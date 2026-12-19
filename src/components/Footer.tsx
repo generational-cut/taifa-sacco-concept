@@ -15,11 +15,8 @@ export function Footer() {
   return (
     <footer className="bg-forest pb-[calc(3.5rem+env(safe-area-inset-bottom))] text-cream md:pb-0">
       <div className="mx-auto max-w-7xl px-4 pt-12 pb-8 sm:px-6">
-        <div className="mb-10 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div className="mb-10">
           <Logo tone="dark" />
-          <p className="text-lg">
-            {contacts.tagline}. <span className="accent text-xl text-lime-light">{contacts.promise}.</span>
-          </p>
         </div>
 
         <nav aria-label={t.footerNav} className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">

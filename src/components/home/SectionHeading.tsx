@@ -8,7 +8,7 @@ export function SectionHeading({ id, eyebrow, title, accent, lead, dark, childre
     <div className="mb-10 flex flex-col gap-6 lg:mb-14 lg:flex-row lg:items-end lg:justify-between">
       <div className="max-w-2xl">
         <p className={`flex items-center gap-2.5 text-xs font-bold tracking-[0.18em] uppercase ${dark ? 'text-lime-light' : 'text-lime-ink'}`}>
-          <span aria-hidden className={`size-2 rounded-full ${dark ? 'bg-lime' : 'bg-lime-ink'}`} />
+          <span aria-hidden className={`size-2 rounded-full bg-red`} />
           {eyebrow}
         </p>
         <h2 id={id} className="mt-4 text-[clamp(2.1rem,4.6vw,3.6rem)] leading-[1.05] font-bold tracking-tight text-balance">

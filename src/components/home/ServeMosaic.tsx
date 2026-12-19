@@ -48,7 +48,7 @@ export function ServeMosaic() {
                 ) : (
                   <I aria-hidden weight="duotone" className="absolute -top-6 -right-6 -z-20 size-56 text-lime/25 transition-transform duration-700 group-hover:rotate-6" />
                 )}
-                <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(15_42_22/0)_20%,rgb(15_42_22/0.72)_55%,rgb(15_42_22/0.96)_100%)]" />
+                <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(11_14_9/0)_20%,rgb(11_14_9/0.72)_55%,rgb(11_14_9/0.96)_100%)]" />
                 <div className="p-5 lg:p-6">
                   <h3 className="inline-flex items-center gap-2 rounded-full bg-lime px-3.5 py-2 text-sm font-bold text-ink">
                     <I weight="duotone" size={18} aria-hidden />
