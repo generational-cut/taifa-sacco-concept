@@ -1,7 +1,25 @@
-import { PageShell } from '../components/PageShell'
-import { useI18n } from '../i18n/context'
+import { BranchTeaser } from '../components/home/BranchTeaser'
+import { Hero } from '../components/home/Hero'
+import { JoinCta } from '../components/home/JoinCta'
+import { LatestNews } from '../components/home/LatestNews'
+import { LoanTeaser } from '../components/home/LoanTeaser'
+import { ProductTabs } from '../components/home/ProductTabs'
+import { ServeMosaic } from '../components/home/ServeMosaic'
+import { StatsBar } from '../components/home/StatsBar'
+import { contacts } from '../lib/site'
 
 export default function Home() {
-  const { t } = useI18n()
-  return <PageShell title={t.pages.home.title} accent={t.pages.home.accent} />
+  return (
+    <>
+      <title>{`${contacts.name} · ${contacts.tagline}`}</title>
+      <Hero />
+      <StatsBar />
+      <ServeMosaic />
+      <ProductTabs />
+      <LoanTeaser />
+      <BranchTeaser />
+      <LatestNews />
+      <JoinCta />
+    </>
+  )
 }

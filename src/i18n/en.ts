@@ -53,8 +53,112 @@ export const en = {
     headOffice: 'Head office',
     allBranches: 'All branches',
     ussd: 'Dial',
+    photos: 'Photos via Wikimedia Commons, cropped:',
     concept:
       'Concept website, not the official Taifa Sacco site. Figures come from published sources; confirm details at your branch.',
+  },
+
+  statLabels: {
+    Founded: 'Founded',
+    'Active members': 'Active members',
+    'Total assets': 'Total assets',
+    'Service centres': 'Service centres',
+    Staff: 'Staff',
+  } as Record<string, string>,
+
+  home: {
+    since: 'Nyeri · since',
+    heroTitle: { lead: 'Seasons change.', accent: "Our commitment doesn't." },
+    lead: "Savings, loans and insurance for farmers, traders, teachers and families. Pick your season and we'll suggest where to start.",
+    seasonsLabel: 'Choose your season',
+    seasons: {
+      planting: { label: 'Planting', title: 'Planting season? Plan your inputs early.' },
+      school: { label: 'School fees', title: 'Fees due? Keep the children in class.' },
+      harvest: { label: 'Harvest', title: 'Harvest in? Put the earnings to work.' },
+      business: { label: 'Business', title: 'Growing a business? Bank and borrow in one place.' },
+      festive: { label: 'Festive', title: 'December plans? Start saving for them now.' },
+    },
+    suggested: 'Start with',
+    findBranch: 'Find a branch',
+    paybillHint: 'Deposit from M-Pesa',
+    statsHeading: 'Taifa in numbers',
+    source: 'Source',
+
+    serve: {
+      eyebrow: 'Who we serve',
+      title: 'From the farm',
+      accent: 'to the high street.',
+      lead: 'Every line of work has its season. Here is where each one can start.',
+      audiences: {
+        farmers: 'Farmers',
+        tea: 'Tea growers',
+        dairy: 'Dairy farmers',
+        schools: 'Schools and institutions',
+        matatus: 'Matatu owners',
+        business: 'Town businesses',
+      },
+    },
+
+    products: {
+      eyebrow: 'Products',
+      title: 'One Sacco,',
+      accent: 'every season of life.',
+      tabsLabel: 'Product groups',
+      tabs: { savings: 'Save (FOSA)', loans: 'Borrow (BOSA)', insurance: 'Insure' },
+      tags: { savings: 'Savings account', loans: 'Loan', insurance: 'Insurance cover', digital: 'Channel' },
+      cardCta: 'Details at your branch',
+      all: 'See all products',
+    },
+
+    calc: {
+      eyebrow: 'Loan calculator',
+      title: 'See the repayment',
+      accent: 'before you sign.',
+      lead: 'A reducing-balance estimate. Move the sliders to your amount and period.',
+      amount: 'Loan amount',
+      months: 'Repayment period',
+      monthsUnit: 'months',
+      rate: 'Interest per month',
+      rateNote: 'sample rate, confirm at your branch',
+      monthly: 'Monthly repayment',
+      principal: 'Amount borrowed',
+      interest: 'Interest',
+      total: 'Total repaid',
+      chartLabel: 'Share of principal and interest in the total repaid',
+      note: 'Sample figures only. Rates, deposits and guarantor rules are confirmed at your branch.',
+      full: 'Open the full calculator',
+    },
+
+    branches: {
+      eyebrow: 'Branches',
+      title: 'From Nyeri',
+      accent: 'to Nairobi.',
+      lead: 'Branches in',
+      and: 'and',
+      mapLabel: 'Map of Taifa branch locations',
+      approx: 'Pin positions are approximate.',
+      headOffice: 'Head office',
+      noPin: 'Call for directions',
+      cta: 'Find your nearest branch',
+    },
+
+    news: {
+      eyebrow: 'Latest news',
+      title: "What's new",
+      accent: 'at Taifa.',
+      readAt: 'Read at',
+      noDate: 'Date not stated',
+      newTab: '(opens in a new tab)',
+      all: 'All news',
+    },
+
+    join: {
+      eyebrow: 'Membership',
+      title: 'Grow with a Sacco',
+      accent: 'that grows with you.',
+      lead: 'Visit any branch to join. Your branch confirms the documents and amounts you need.',
+      call: 'Call',
+    },
   },
 
   pages: {

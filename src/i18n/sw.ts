@@ -55,8 +55,112 @@ export const sw: Strings = {
     headOffice: 'Makao makuu',
     allBranches: 'Matawi yote',
     ussd: 'Piga',
+    photos: 'Picha kutoka Wikimedia Commons, zimekatwa:',
     concept:
       'Tovuti ya mfano, si tovuti rasmi ya Taifa Sacco. Takwimu zimetoka kwenye vyanzo vilivyochapishwa; thibitisha maelezo katika tawi lako.',
+  },
+
+  statLabels: {
+    Founded: 'Ilianzishwa',
+    'Active members': 'Wanachama hai',
+    'Total assets': 'Jumla ya mali',
+    'Service centres': 'Vituo vya huduma',
+    Staff: 'Wafanyakazi',
+  },
+
+  home: {
+    since: 'Nyeri · tangu',
+    heroTitle: { lead: 'Misimu hubadilika.', accent: 'Kujitolea kwetu hakubadiliki.' },
+    lead: 'Akiba, mikopo na bima kwa wakulima, wafanyabiashara, walimu na familia. Chagua msimu wako nasi tutakupendekezea pa kuanzia.',
+    seasonsLabel: 'Chagua msimu wako',
+    seasons: {
+      planting: { label: 'Kupanda', title: 'Msimu wa kupanda? Panga pembejeo mapema.' },
+      school: { label: 'Karo ya shule', title: 'Karo inadaiwa? Watoto wabaki darasani.' },
+      harvest: { label: 'Mavuno', title: 'Umevuna? Yafanye mapato yako yakuzalishie.' },
+      business: { label: 'Biashara', title: 'Unakuza biashara? Weka akiba na ukope mahali pamoja.' },
+      festive: { label: 'Sikukuu', title: 'Mipango ya Desemba? Anza kuweka akiba sasa.' },
+    },
+    suggested: 'Anza na',
+    findBranch: 'Tafuta tawi',
+    paybillHint: 'Weka pesa kupitia M-Pesa',
+    statsHeading: 'Taifa kwa takwimu',
+    source: 'Chanzo',
+
+    serve: {
+      eyebrow: 'Tunaowahudumia',
+      title: 'Kutoka shambani',
+      accent: 'hadi mjini.',
+      lead: 'Kila kazi ina msimu wake. Hapa ndipo kila mmoja anaweza kuanzia.',
+      audiences: {
+        farmers: 'Wakulima',
+        tea: 'Wakulima wa chai',
+        dairy: 'Wafugaji wa ng’ombe wa maziwa',
+        schools: 'Shule na taasisi',
+        matatus: 'Wamiliki wa matatu',
+        business: 'Biashara za mjini',
+      },
+    },
+
+    products: {
+      eyebrow: 'Huduma',
+      title: 'Sacco moja,',
+      accent: 'kwa kila msimu wa maisha.',
+      tabsLabel: 'Makundi ya huduma',
+      tabs: { savings: 'Weka akiba (FOSA)', loans: 'Kopa (BOSA)', insurance: 'Bima' },
+      tags: { savings: 'Akaunti ya akiba', loans: 'Mkopo', insurance: 'Bima', digital: 'Njia ya huduma' },
+      cardCta: 'Maelezo katika tawi lako',
+      all: 'Angalia huduma zote',
+    },
+
+    calc: {
+      eyebrow: 'Kikokotoo cha mkopo',
+      title: 'Ona marejesho',
+      accent: 'kabla ya kusaini.',
+      lead: 'Makadirio kwa salio linalopungua. Sogeza vitelezi kwa kiasi na muda wako.',
+      amount: 'Kiasi cha mkopo',
+      months: 'Muda wa kulipa',
+      monthsUnit: 'miezi',
+      rate: 'Riba kwa mwezi',
+      rateNote: 'kiwango cha mfano, thibitisha katika tawi lako',
+      monthly: 'Malipo ya kila mwezi',
+      principal: 'Kiasi ulichokopa',
+      interest: 'Riba',
+      total: 'Jumla ya marejesho',
+      chartLabel: 'Sehemu ya mkopo na riba katika jumla ya marejesho',
+      note: 'Takwimu za mfano tu. Viwango vya riba, akiba na sheria za wadhamini huthibitishwa katika tawi lako.',
+      full: 'Fungua kikokotoo kamili',
+    },
+
+    branches: {
+      eyebrow: 'Matawi',
+      title: 'Kutoka Nyeri',
+      accent: 'hadi Nairobi.',
+      lead: 'Matawi katika kaunti za',
+      and: 'na',
+      mapLabel: 'Ramani ya matawi ya Taifa',
+      approx: 'Mahali pa alama ni makadirio.',
+      headOffice: 'Makao makuu',
+      noPin: 'Piga simu upate maelekezo',
+      cta: 'Tafuta tawi lililo karibu nawe',
+    },
+
+    news: {
+      eyebrow: 'Habari mpya',
+      title: 'Mapya',
+      accent: 'kutoka Taifa.',
+      readAt: 'Soma kwenye',
+      noDate: 'Tarehe haijatajwa',
+      newTab: '(hufunguka kwenye kichupo kipya)',
+      all: 'Habari zote',
+    },
+
+    join: {
+      eyebrow: 'Uanachama',
+      title: 'Kua pamoja na Sacco',
+      accent: 'inayokua nawe.',
+      lead: 'Tembelea tawi lolote ujiunge. Tawi lako litathibitisha nyaraka na viwango unavyohitaji.',
+      call: 'Piga simu',
+    },
   },
 
   pages: {
