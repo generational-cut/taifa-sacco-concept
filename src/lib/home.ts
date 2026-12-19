@@ -19,7 +19,7 @@ export const seasons: { key: SeasonKey; products: ProductRef[] }[] = [
     products: [
       { group: 'loans', name: 'School Fees' },
       { group: 'savings', name: 'Taifa Junior' },
-      { group: 'savings', name: "Eagle's Account" },
+      { group: 'savings', name: 'Taifa Piggy Bank' },
     ],
   },
   {
@@ -34,8 +34,8 @@ export const seasons: { key: SeasonKey; products: ProductRef[] }[] = [
     key: 'business',
     products: [
       { group: 'savings', name: 'Taifa Biashara' },
+      { group: 'savings', name: "Eagle's Account" },
       { group: 'loans', name: 'Biashara' },
-      { group: 'loans', name: 'Mama Malaika' },
     ],
   },
   {
