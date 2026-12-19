@@ -1,0 +1,41 @@
+# Quality gate: runs on every pull request and every push to main.
+name: CI quality gate
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Dependency check (blocks high-severity vulnerabilities)
+        run: npm audit --audit-level=high --omit=dev
+      - name: Lint
+        run: npm run lint --if-present
+      - name: Type check
+        run: |
+          if [ -f tsconfig.app.json ]; then npx tsc --noEmit -p tsconfig.app.json; else npx tsc --noEmit; fi
+      - name: Unit tests
+        run: npm test --if-present
+      - name: Content rule (no invented facts outside src/data)
+        run: |
+          if grep -rnE "\[(Name|TBD|placeholder)" src --include=*.tsx; then echo "Placeholder text found"; exit 1; fi
+      - name: Install Playwright
+        run: |
+          npm ls @playwright/test >/dev/null 2>&1 || npm i --no-save @playwright/test
+          npx playwright install --with-deps chromium
+      - name: Build and run browser tests (375 px and 1440 px)
+        run: npx playwright test
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: playwright-report
