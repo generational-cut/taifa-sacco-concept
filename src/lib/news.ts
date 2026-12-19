@@ -28,3 +28,18 @@ export const sourceHost = (url: string) => {
     return url
   }
 }
+
+/** Sorted news grouped by year, newest year first; undated items form a last group with year "". */
+export function groupByYear(items: NewsItem[]): { year: string; items: NewsItem[] }[] {
+  const groups: { year: string; items: NewsItem[] }[] = []
+  for (const item of sortNews(items)) {
+    const year = item.date.slice(0, 4)
+    const last = groups.at(-1)
+    if (last && last.year === year) last.items.push(item)
+    else groups.push({ year, items: [item] })
+  }
+  return groups
+}
+
+/** Date locale for the site language: Kenyan English and Kiswahili both put the day first. */
+export const dateLocale = (lang: string) => (lang === 'sw' ? 'sw-KE' : 'en-GB')

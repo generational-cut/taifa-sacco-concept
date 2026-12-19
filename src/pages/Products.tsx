@@ -8,7 +8,7 @@ import { PhotoCard, ProductCard } from '../components/products/ProductCard'
 import { news } from '../data/news'
 import { products } from '../data/products'
 import { useI18n } from '../i18n/context'
-import { formatNewsDate, sourceHost } from '../lib/news'
+import { formatNewsDate, sourceHost, dateLocale } from '../lib/news'
 
 const sections = ['savings', 'loans', 'insurance', 'digital'] as const satisfies readonly ProductGroup[]
 
@@ -59,7 +59,7 @@ export default function Products() {
               <div className="flex-1">
                 <p className="text-xs font-bold tracking-[0.16em] text-lime-light uppercase">
                   {p.inTheNews}
-                  {shareNews.date && ` · ${formatNewsDate(shareNews.date, lang)}`}
+                  {shareNews.date && ` · ${formatNewsDate(shareNews.date, dateLocale(lang))}`}
                 </p>
                 <p className="mt-1 text-lg font-bold">{shareNews.title}</p>
               </div>

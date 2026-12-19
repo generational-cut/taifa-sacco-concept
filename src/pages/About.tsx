@@ -6,7 +6,7 @@ import { PageHero } from '../components/PageHero'
 import { useI18n } from '../i18n/context'
 import { about } from '../data/about'
 import { timeline } from '../lib/history'
-import { formatNewsDate, sourceHost } from '../lib/news'
+import { formatNewsDate, sourceHost, dateLocale } from '../lib/news'
 import { photos } from '../lib/photos'
 import { contacts } from '../lib/site'
 
@@ -54,7 +54,7 @@ export default function About() {
           <ol className="relative mx-auto max-w-3xl">
             <span aria-hidden className="absolute top-2 bottom-2 left-[13px] w-0.5 bg-lime/40" />
             {milestones.map((m) => {
-              const date = m.date ? formatNewsDate(m.date, lang === 'sw' ? 'sw-KE' : 'en-GB') : m.year
+              const date = m.date ? formatNewsDate(m.date, dateLocale(lang)) : m.year
               return (
                 <li key={`${m.year}-${m.title}`} className="relative pb-10 pl-14 last:pb-0">
                   <span aria-hidden className="absolute top-1 left-0 grid size-7 place-items-center rounded-full border-2 border-lime bg-forest">

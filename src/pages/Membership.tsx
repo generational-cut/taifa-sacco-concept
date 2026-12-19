@@ -5,7 +5,7 @@ import { PageHero } from '../components/PageHero'
 import { news } from '../data/news'
 import { useI18n } from '../i18n/context'
 import { membership } from '../lib/membership'
-import { formatNewsDate, sourceHost } from '../lib/news'
+import { formatNewsDate, sourceHost, dateLocale } from '../lib/news'
 import { contacts, telHref } from '../lib/site'
 
 function Pending({ text, dark = false }: { text: string; dark?: boolean }) {
@@ -126,7 +126,7 @@ export default function Membership() {
               <div className="rounded-3xl bg-lime p-6 text-ink">
                 <p className="flex items-center gap-2 text-xs font-bold tracking-[0.16em] text-lime-ink uppercase">
                   <Newspaper weight="duotone" size={18} aria-hidden /> {m.latest}
-                  {shareNews.date && ` · ${formatNewsDate(shareNews.date, lang)}`}
+                  {shareNews.date && ` · ${formatNewsDate(shareNews.date, dateLocale(lang))}`}
                 </p>
                 <p className="mt-2 text-xl font-bold tracking-tight">{shareNews.title}</p>
                 <a href={shareNews.source} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-lime-ink underline underline-offset-2">

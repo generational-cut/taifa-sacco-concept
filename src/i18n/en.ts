@@ -326,6 +326,37 @@ export const en = {
     cta: { title: 'Ready to join?', body: 'Walk into any branch, or call us first.', branch: 'Find a branch', call: 'Call' },
   },
 
+  newsPage: {
+    eyebrow: 'News',
+    title: "What's new",
+    accent: 'at Taifa.',
+    lead: 'Taifa in the press, newest first. Every item links to where it was published.',
+    latest: 'Latest',
+    undated: 'Date not stated',
+    readAt: 'Read at',
+    byYear: 'News by year',
+  },
+
+  storiesPage: {
+    eyebrow: 'Member stories',
+    title: 'Members',
+    accent: 'in the press.',
+    lead: 'Stories about Taifa members, as the press published them. We show the headline and a link until a member agrees to share more.',
+    consentNote: 'Headline and link only: we have not asked these members to share their story here.',
+    readAt: 'Read the story at',
+    share: { title: 'Has Taifa helped you grow?', body: 'Members who want to share their story can tell their branch. Nothing is published without written consent.', cta: 'Find a branch' },
+  },
+
+  partnersPage: {
+    eyebrow: 'Partners',
+    title: 'Partners',
+    accent: 'working for members.',
+    lead: 'Who Taifa works with, and what each partnership means for you.',
+    forMembers: 'For members',
+    see: 'See',
+    links: { loans: 'green energy loans', property: 'land and homes', paybill: 'Paybill and M-Pesa', digital: 'ways to bank' },
+  },
+
   pages: {
     home: { title: 'Your Sacco', accent: 'for all seasons' },
     about: { title: 'About Taifa Sacco' },

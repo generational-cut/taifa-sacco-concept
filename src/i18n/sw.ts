@@ -328,6 +328,37 @@ export const sw: Strings = {
     cta: { title: 'Uko tayari kujiunga?', body: 'Ingia katika tawi lolote, au tupigie simu kwanza.', branch: 'Tafuta tawi', call: 'Piga simu' },
   },
 
+  newsPage: {
+    eyebrow: 'Habari',
+    title: 'Mapya',
+    accent: 'katika Taifa.',
+    lead: 'Taifa katika vyombo vya habari, mapya kwanza. Kila habari inaunganisha mahali ilipochapishwa.',
+    latest: 'Ya karibuni',
+    undated: 'Tarehe haikutajwa',
+    readAt: 'Soma katika',
+    byYear: 'Habari kwa mwaka',
+  },
+
+  storiesPage: {
+    eyebrow: 'Hadithi za wanachama',
+    title: 'Wanachama',
+    accent: 'katika habari.',
+    lead: 'Hadithi za wanachama wa Taifa, kama zilivyochapishwa na vyombo vya habari. Tunaonyesha kichwa na kiungo hadi mwanachama akubali kushiriki zaidi.',
+    consentNote: 'Kichwa na kiungo tu: hatujawaomba wanachama hawa kushiriki hadithi yao hapa.',
+    readAt: 'Soma hadithi katika',
+    share: { title: 'Je, Taifa imekusaidia kukua?', body: 'Wanachama wanaotaka kushiriki hadithi yao wanaweza kuiambia tawi lao. Hakuna kinachochapishwa bila idhini ya maandishi.', cta: 'Tafuta tawi' },
+  },
+
+  partnersPage: {
+    eyebrow: 'Washirika',
+    title: 'Washirika',
+    accent: 'wanaofanya kazi kwa wanachama.',
+    lead: 'Taifa inafanya kazi na nani, na kila ushirikiano una maana gani kwako.',
+    forMembers: 'Kwa wanachama',
+    see: 'Angalia',
+    links: { loans: 'mikopo ya nishati safi', property: 'ardhi na nyumba', paybill: 'Paybill na M-Pesa', digital: 'njia za kutumia benki' },
+  },
+
   pages: {
     home: { title: 'Sacco yako', accent: 'kwa kila msimu' },
     about: { title: 'Kuhusu Taifa Sacco' },

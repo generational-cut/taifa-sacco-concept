@@ -2,7 +2,7 @@ import { ArrowRight, ArrowUpRight } from '@phosphor-icons/react'
 import { Link } from 'react-router'
 import { news } from '../../data/news'
 import { useI18n } from '../../i18n/context'
-import { formatNewsDate, sortNews, sourceHost } from '../../lib/news'
+import { formatNewsDate, sortNews, sourceHost, dateLocale } from '../../lib/news'
 import { SectionHeading } from './SectionHeading'
 
 export function LatestNews() {
@@ -28,7 +28,7 @@ export function LatestNews() {
                 className="group flex h-full flex-col rounded-3xl border border-ink/10 bg-paper p-6 transition duration-300 hover:-translate-y-1 hover:border-lime hover:shadow-[0_26px_50px_-22px_rgb(14_19_13/0.3)]"
               >
                 <span className="self-start rounded-full bg-leaf px-3 py-1.5 text-xs font-bold tracking-wider text-lime-ink uppercase">
-                  {formatNewsDate(item.date, lang === 'sw' ? 'sw-KE' : 'en-GB') ?? n.noDate}
+                  {formatNewsDate(item.date, dateLocale(lang)) ?? n.noDate}
                 </span>
                 <h3 className="mt-5 flex-1 text-xl leading-snug font-bold tracking-tight">{item.title}</h3>
                 <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-ink/70">
