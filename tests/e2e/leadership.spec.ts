@@ -1,3 +1,4 @@
+import { about } from "../../src/data/about";
 import { expect, test } from "@playwright/test";
 import { leaders } from "../../src/data/leaders";
 
@@ -18,8 +19,13 @@ test("roles with a research note ask visitors to confirm with Taifa", async ({ p
   await expect(ceo.getByText("Confirm with Taifa")).toHaveCount(0);
 });
 
-test("about shows the founding year from src/data and no unverified statements", async ({ page }) => {
+test("about shows the founding year, mission, vision and PRECIOUS values from src/data", async ({ page }) => {
   await page.goto("/about");
   await expect(page.getByText("1974").first()).toBeVisible();
-  await expect(page.getByText("Confirmed at your branch").first()).toBeVisible();
+  await expect(page.getByText(about.mission)).toBeVisible();
+  await expect(page.getByText(about.vision)).toBeVisible();
+  const tiles = page.getByRole("list", { name: `Values: ${about.valuesName}` }).getByRole("listitem");
+  await expect(tiles).toHaveCount(about.values.length);
+  await expect(tiles).toHaveText(about.values.map((v) => new RegExp(`${v.value}$`)));
+  await expect(page.getByRole("link", { name: /taifasacco\.coop\/values/ })).toHaveAttribute("href", about.source);
 });

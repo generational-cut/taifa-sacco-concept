@@ -4,7 +4,8 @@ import { SectionHeading } from '../components/home/SectionHeading'
 import { StatsBar } from '../components/home/StatsBar'
 import { PageHero } from '../components/PageHero'
 import { useI18n } from '../i18n/context'
-import { factValues, timeline } from '../lib/history'
+import { about } from '../data/about'
+import { timeline } from '../lib/history'
 import { formatNewsDate, sourceHost } from '../lib/news'
 import { photos } from '../lib/photos'
 import { contacts } from '../lib/site'
@@ -13,9 +14,6 @@ export default function About() {
   const { t, lang } = useI18n()
   const a = t.aboutPage
   const milestones = timeline()
-  const mission = factValues('mission')[0]
-  const vision = factValues('vision')[0]
-  const values = factValues('value')
 
   return (
     <>
@@ -85,43 +83,47 @@ export default function About() {
       <section aria-labelledby="mvv-title" className="bg-cream py-20 lg:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <SectionHeading id="mvv-title" eyebrow={a.mvv.eyebrow} title={a.mvv.title} accent={a.mvv.accent} />
-          <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
             {[
-              { icon: Flag, label: a.mvv.mission, text: mission?.value },
-              { icon: Binoculars, label: a.mvv.vision, text: vision?.value },
+              { icon: Flag, label: a.mvv.mission, text: about.mission },
+              { icon: Binoculars, label: a.mvv.vision, text: about.vision },
             ].map(({ icon: I, label, text }) => (
-              <article key={label} className="flex flex-col rounded-3xl border border-ink/10 bg-paper p-7">
+              <article key={label} className="flex flex-col rounded-3xl border border-ink/10 bg-paper p-7 lg:p-9">
                 <span className="grid size-12 place-items-center rounded-2xl bg-leaf text-lime-ink">
                   <I weight="duotone" size={26} aria-hidden />
                 </span>
                 <h3 className="mt-5 text-xs font-bold tracking-[0.16em] text-lime-ink uppercase">{label}</h3>
-                {text ? (
-                  <p className="mt-3 text-xl leading-snug font-semibold">
-                    <Quotes weight="fill" size={18} aria-hidden className="mr-1 inline text-lime" />
-                    {text}
-                  </p>
-                ) : (
-                  <p className="mt-3 text-lg text-ink/75">{a.mvv.pending}</p>
-                )}
+                <p className="mt-3 text-2xl leading-snug font-semibold tracking-tight text-balance">
+                  <Quotes weight="fill" size={20} aria-hidden className="mr-1.5 inline align-baseline text-lime" />
+                  {text}
+                </p>
               </article>
             ))}
-            <article className="rounded-3xl bg-ink p-7 text-cream">
-              <h3 className="text-xs font-bold tracking-[0.16em] text-lime-light uppercase">{a.mvv.values}</h3>
-              {values.length > 0 ? (
-                <ul className="mt-4 space-y-2">
-                  {values.map((v) => (
-                    <li key={v.value} className="flex items-baseline gap-3 text-lg font-semibold">
-                      <span aria-hidden className="accent w-6 text-3xl leading-none text-lime-light">
-                        {v.value[0]}
-                      </span>
-                      {v.value}
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <p className="mt-3 text-lg text-cream/80">{a.mvv.pending}</p>
-              )}
-            </article>
+          </div>
+
+          <div className="mt-14">
+            <h3 className="flex flex-wrap items-baseline gap-x-3 text-2xl font-bold tracking-tight">
+              {a.mvv.values}
+              <span className="accent text-3xl text-lime-ink">
+                {a.mvv.valuesCalled} {about.valuesName}
+              </span>
+            </h3>
+            <ul aria-label={`${a.mvv.values}: ${about.valuesName}`} className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+              {about.values.map((v) => (
+                <li key={v.value} className="overflow-hidden rounded-3xl border border-ink/10 bg-paper">
+                  <span aria-hidden className="grid aspect-[4/3] place-items-center bg-lime text-[clamp(3.5rem,8vw,5.5rem)] leading-none font-extrabold tracking-tight text-ink">
+                    {v.letter}
+                  </span>
+                  <span className="block px-4 py-4 text-base font-bold leading-tight sm:text-lg">{v.value}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-5 text-sm text-ink/70">
+              {a.mvv.source}:{' '}
+              <a href={about.source} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1 font-semibold text-lime-ink underline underline-offset-2">
+                {sourceHost(about.source)}/values <ArrowUpRight weight="bold" size={13} aria-hidden />
+              </a>
+            </p>
           </div>
         </div>
       </section>
