@@ -1,14 +1,16 @@
 import { ChatCircleDots } from '@phosphor-icons/react'
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react'
 import { Outlet, useLocation } from 'react-router'
 import { useI18n } from '../i18n/context'
 import { BottomBar } from './BottomBar'
-import { ChatPanel } from './chat/ChatPanel'
 import { ChatContext } from './chat/state'
 import { Footer } from './Footer'
 import { MottoBand } from './MottoBand'
 import { Header } from './Header'
 import { UtilityBar } from './UtilityBar'
+
+// The chat (panel and knowledge base) loads the first time someone opens it.
+const ChatPanel = lazy(() => import('./chat/ChatPanel').then((m) => ({ default: m.ChatPanel })))
 
 export function Layout() {
   const { t } = useI18n()
@@ -18,10 +20,26 @@ export function Layout() {
   const chat = useMemo(() => ({ open: () => setChatOpen(true) }), [])
 
   // New page: start at the top, or at the #section the link points to.
+  // Pages load on demand, so a #target may appear a moment after the route changes: watch for it briefly.
   useEffect(() => {
-    const target = hash ? document.getElementById(decodeURIComponent(hash.slice(1))) : null
-    if (target) target.scrollIntoView()
-    else window.scrollTo(0, 0)
+    const id = hash ? decodeURIComponent(hash.slice(1)) : ''
+    const found = id && document.getElementById(id)
+    if (found) return found.scrollIntoView()
+    window.scrollTo(0, 0)
+    if (!id) return
+    const main = document.getElementById('main')!
+    const watch = new MutationObserver(() => {
+      const target = document.getElementById(id)
+      if (!target) return
+      watch.disconnect()
+      target.scrollIntoView()
+    })
+    watch.observe(main, { childList: true, subtree: true })
+    const stop = window.setTimeout(() => watch.disconnect(), 4000)
+    return () => {
+      watch.disconnect()
+      window.clearTimeout(stop)
+    }
   }, [pathname, hash])
 
   return (
@@ -36,7 +54,9 @@ export function Layout() {
       <UtilityBar />
       <Header />
       <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
-        <Outlet />
+        <Suspense fallback={<div aria-busy="true" className="min-h-[70svh] bg-forest" />}>
+          <Outlet />
+        </Suspense>
       </main>
       <MottoBand />
       <Footer />
@@ -51,7 +71,11 @@ export function Layout() {
           {t.chat.open}
         </button>
       )}
-      <ChatPanel open={chatOpen} onClose={closeChat} />
+      {chatOpen && (
+        <Suspense fallback={null}>
+          <ChatPanel open onClose={closeChat} />
+        </Suspense>
+      )}
     </div>
     </ChatContext>
   )

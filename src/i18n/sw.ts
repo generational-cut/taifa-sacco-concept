@@ -492,7 +492,7 @@ export const sw: Strings = {
       usedFor: 'Imetumika kwa',
       logo: 'Nembo ya Taifa Sacco ni mali ya Taifa DT Sacco Society Ltd na inaonyeshwa hapa kwa ajili ya dhana hii tu.',
     },
-    notFound: { title: 'Ukurasa haukupatikana', body: 'Ukurasa huo haupo. Jaribu mojawapo ya hizi:' },
+    notFound: { title: 'Ukurasa haukupatikana', heading: 'Njia hii', accent: 'haiendi popote.', body: 'Ukurasa huo haupo, au umehamishwa. Jaribu mojawapo ya hizi:', ask: 'Au uliza Taifa' },
     comingSoon: 'Maudhui ya ukurasa huu yanakuja hivi karibuni.',
   },
 }

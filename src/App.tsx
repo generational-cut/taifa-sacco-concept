@@ -1,23 +1,24 @@
-import { lazy, Suspense } from 'react'
+import { lazy } from 'react'
 import { BrowserRouter, Route, Routes } from 'react-router'
 import { Layout } from './components/Layout'
 import { I18nProvider } from './i18n/I18nProvider'
-import About from './pages/About'
-import Contact from './pages/Contact'
-import Credits from './pages/Credits'
-import Diaspora from './pages/Diaspora'
 import Home from './pages/Home'
-import Leadership from './pages/Leadership'
-import Membership from './pages/Membership'
-import News from './pages/News'
-import NotFound from './pages/NotFound'
-import Partners from './pages/Partners'
-import Products from './pages/Products'
-import Property from './pages/Property'
-import Stories from './pages/Stories'
 
-// Leaflet is only needed on /branches, so it loads with that page.
+// Home ships in the main bundle; every other page (and Leaflet, with /branches and /contact) loads when
+// first visited. Layout wraps the pages in one Suspense.
+const About = lazy(() => import('./pages/About'))
 const Branches = lazy(() => import('./pages/Branches'))
+const Contact = lazy(() => import('./pages/Contact'))
+const Credits = lazy(() => import('./pages/Credits'))
+const Diaspora = lazy(() => import('./pages/Diaspora'))
+const Leadership = lazy(() => import('./pages/Leadership'))
+const Membership = lazy(() => import('./pages/Membership'))
+const News = lazy(() => import('./pages/News'))
+const NotFound = lazy(() => import('./pages/NotFound'))
+const Partners = lazy(() => import('./pages/Partners'))
+const Products = lazy(() => import('./pages/Products'))
+const Property = lazy(() => import('./pages/Property'))
+const Stories = lazy(() => import('./pages/Stories'))
 
 export default function App() {
   return (
@@ -29,14 +30,7 @@ export default function App() {
             <Route path="about" element={<About />} />
             <Route path="leadership" element={<Leadership />} />
             <Route path="products" element={<Products />} />
-            <Route
-              path="branches"
-              element={
-                <Suspense fallback={<div className="min-h-[70svh] bg-forest" />}>
-                  <Branches />
-                </Suspense>
-              }
-            />
+            <Route path="branches" element={<Branches />} />
             <Route path="membership" element={<Membership />} />
             <Route path="news" element={<News />} />
             <Route path="credits" element={<Credits />} />

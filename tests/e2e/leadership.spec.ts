@@ -4,6 +4,7 @@ import { leaders } from "../../src/data/leaders";
 
 test("every name on /leadership comes from src/data/leaders", async ({ page }) => {
   await page.goto("/leadership");
+  await expect(page.locator("[data-leader-name]")).toHaveCount(leaders.length); // the page loads on demand
   const shown = await page.locator("[data-leader-name]").allTextContents();
   expect(shown.sort()).toEqual(leaders.map((l) => l.name).sort());
   // No portrait photos of leaders.

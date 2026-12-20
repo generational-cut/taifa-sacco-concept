@@ -490,7 +490,7 @@ export const en = {
       usedFor: 'Used for',
       logo: 'The Taifa Sacco logo belongs to Taifa DT Sacco Society Ltd and is shown here for this concept only.',
     },
-    notFound: { title: 'Page not found', body: 'That page does not exist. Try one of these instead:' },
+    notFound: { title: 'Page not found', heading: 'This path', accent: 'leads nowhere.', body: 'That page does not exist, or it moved. Try one of these instead:', ask: 'Or ask Taifa' },
     comingSoon: 'Content for this page is on its way.',
   },
 }
