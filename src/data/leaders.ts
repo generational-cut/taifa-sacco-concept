@@ -23,11 +23,5 @@ export const leaders: import('./types').Leader[] = [
     "role": "Operations Manager (earlier Business Development Manager, 2022)",
     "group": "management",
     "source": "Sacco Trend, May/Jun 2024; Certified Homes MoU, 2022"
-  },
-  {
-    "name": "Geoffrey Ritho",
-    "role": "Sales and Marketing Manager (as reported; date of article unknown)",
-    "group": "management",
-    "source": "Sacco Review, share drive article"
   }
 ];
