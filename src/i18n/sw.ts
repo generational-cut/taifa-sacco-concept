@@ -378,6 +378,49 @@ export const sw: Strings = {
     allBranches: 'Matawi yote',
   },
 
+  diasporaPage: {
+    eyebrow: 'Diaspora',
+    title: 'Weka akiba nyumbani,',
+    accent: 'ukiwa popote.',
+    lead: 'Unaishi ng\'ambo na unajenga Kenya? Hizi ni njia za Taifa unazoweza kutumia ukiwa mbali, na wa kupigia simu.',
+    photoAlt: 'Mlima Kenya juu ya mawingu',
+    channels: { title: 'Tumia Taifa', accent: 'ukiwa ng\'ambo.' },
+    steps: {
+      title: 'Jinsi ya',
+      accent: 'kuanza.',
+      items: [
+        { title: 'Piga simu dawati la diaspora', body: 'Iambie ofisi kuu kuwa unaishi ng\'ambo. Watathibitisha unachohitaji kujiunga au kutumia benki kwa mbali.' },
+        { title: 'Jiunge na uweke benki ya mtandaoni', body: 'Hati na masharti kwa wanachama walio ng\'ambo: Inathibitishwa katika tawi lako.' },
+        { title: 'Weka akiba ukiwa ulipo', body: 'Tuma pesa kwa Pesalink, au familia nyumbani ilipe kupitia Paybill {paybill}.' },
+      ],
+    },
+    desk: {
+      title: 'Ongea na dawati la diaspora',
+      body: 'Ofisi kuu inahudumia wanachama wanaopiga simu kutoka nje ya Kenya.',
+      line: 'Simu ya ofisi kuu',
+      hours: 'Jumatatu hadi Ijumaa',
+      sat: 'Jumamosi',
+      eat: '(saa za Kenya, UTC+3)',
+    },
+    home: { title: 'Unanunua ardhi au nyumba nyumbani?', cta: 'Angalia ardhi na nyumba' },
+  },
+
+  propertyPage: {
+    eyebrow: 'Mali',
+    title: 'Ardhi na nyumba',
+    accent: 'kwa ufadhili wa Taifa.',
+    lead: 'Taifa inafanya kazi na washirika wa mali ili wanachama wafadhili ardhi na nyumba nafuu.',
+    how: { title: 'Jinsi', accent: 'inavyofanya kazi.' },
+    steps: {
+      choose: { title: 'Chagua na mshirika', body: 'Chagua ardhi au nyumba kutoka kwa mshirika wa Taifa: {partners}.' },
+      finance: { title: 'Fadhiliwa na Taifa', body: 'Omba {loan} katika tawi lako.' },
+      terms: { title: 'Kubalianeni masharti', body: 'Riba, malipo ya awali na muda wa kulipa: Inathibitishwa katika tawi lako.' },
+    },
+    calc: 'Kadiria malipo',
+    partners: { title: 'Washirika wa', accent: 'mali.' },
+    listings: { title: 'Orodha zinakuja hivi karibuni', body: 'Viwanja na nyumba vitaonekana hapa washirika wakivishiriki. Uliza tawi lako kwa sasa.', cta: 'Tafuta tawi' },
+  },
+
   pages: {
     home: { title: 'Sacco yako', accent: 'kwa kila msimu' },
     about: { title: 'Kuhusu Taifa Sacco' },

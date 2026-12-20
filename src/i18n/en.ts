@@ -376,6 +376,49 @@ export const en = {
     allBranches: 'All branches',
   },
 
+  diasporaPage: {
+    eyebrow: 'Diaspora',
+    title: 'Save at home,',
+    accent: 'from anywhere.',
+    lead: 'Living abroad and building in Kenya? These are the Taifa channels you can use from away, and who to call.',
+    photoAlt: 'Mount Kenya above the clouds',
+    channels: { title: 'Bank with Taifa', accent: 'from abroad.' },
+    steps: {
+      title: 'How to',
+      accent: 'get started.',
+      items: [
+        { title: 'Call the diaspora desk', body: 'Tell the head office you live abroad. They confirm what you need to join or to bank remotely.' },
+        { title: 'Join and set up internet banking', body: 'Documents and requirements for members abroad: Confirmed at your branch.' },
+        { title: 'Save from where you are', body: 'Send money by Pesalink, or have family at home pay into Paybill {paybill}.' },
+      ],
+    },
+    desk: {
+      title: 'Talk to the diaspora desk',
+      body: 'The head office answers members calling from outside Kenya.',
+      line: 'Head office line',
+      hours: 'Mon to Fri',
+      sat: 'Sat',
+      eat: '(Kenya time, UTC+3)',
+    },
+    home: { title: 'Buying land or a home back home?', cta: 'See land and homes' },
+  },
+
+  propertyPage: {
+    eyebrow: 'Property',
+    title: 'Land and homes',
+    accent: 'with Taifa financing.',
+    lead: 'Taifa works with property partners so members can finance land and affordable homes.',
+    how: { title: 'How it', accent: 'works.' },
+    steps: {
+      choose: { title: 'Choose with a partner', body: 'Pick land or a home from a Taifa partner: {partners}.' },
+      finance: { title: 'Finance with Taifa', body: 'Apply for {loan} at your branch.' },
+      terms: { title: 'Agree the terms', body: 'Rates, deposit and repayment period: Confirmed at your branch.' },
+    },
+    calc: 'Estimate repayments',
+    partners: { title: 'Property', accent: 'partners.' },
+    listings: { title: 'Listings coming soon', body: 'Plots and homes will appear here once partners share them. Ask your branch in the meantime.', cta: 'Find a branch' },
+  },
+
   pages: {
     home: { title: 'Your Sacco', accent: 'for all seasons' },
     about: { title: 'About Taifa Sacco' },

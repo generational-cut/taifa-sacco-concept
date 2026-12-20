@@ -28,3 +28,10 @@ export function splitMotto(motto: string): [string, string] {
   const i = motto.search(/\sfor\s/i)
   return i > 0 ? [motto.slice(0, i), motto.slice(i + 1)] : [motto, '']
 }
+
+/** "0733 120 698" -> "+254 733 120 698", for callers outside Kenya. */
+export function intlPhone(phone: string): string {
+  const digits = phone.replace(/\D/g, '')
+  const local = digits.startsWith('0') ? digits.slice(1) : digits.replace(/^254/, '')
+  return `+254 ${local.replace(/(\d{3})(\d{3})(\d+)/, '$1 $2 $3')}`
+}
