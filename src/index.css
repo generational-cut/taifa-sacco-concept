@@ -171,3 +171,13 @@
 @media (prefers-reduced-motion: reduce) {
   .brand-zoom, .brand-zoom.is-seen { scale: 1; translate: none; transition: none; animation: none; }
 }
+
+/* Ask Taifa panel slides up. */
+@keyframes chat-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
+}
+.chat-up { animation: chat-up 0.28s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .chat-up { animation: none; }
+}

@@ -120,6 +120,17 @@ export default function Branches() {
     void findNearest()
   }, [params, setParams, findNearest])
 
+  // /branches?branch=Karatina (from Ask Taifa) opens that branch's card.
+  useEffect(() => {
+    const name = params.get('branch')
+    if (!name) return
+    const b = branches.find((x) => x.name === name)
+    setParams({}, { replace: true })
+    if (!b) return
+    // After the map has laid out. Not cancelled on cleanup: clearing the param re-runs this effect.
+    requestAnimationFrame(() => select(b, true))
+  }, [params, setParams, select])
+
   const selectedPinned = selected && isPinned(selected) ? selected : null
 
   return (

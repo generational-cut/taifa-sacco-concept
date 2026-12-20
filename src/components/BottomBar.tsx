@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { useI18n } from '../i18n/context'
 import { contacts, telHref } from '../lib/site'
+import { useChat } from './chat/state'
 
 const item =
   'flex min-h-14 flex-1 flex-col items-center justify-center gap-0.5 px-1 text-[0.72rem] font-semibold leading-tight text-cream hover:bg-forest-3'
@@ -10,6 +11,7 @@ const item =
 /** Fixed action bar shown on phones only. */
 export function BottomBar() {
   const { t } = useI18n()
+  const chat = useChat()
   const [copied, setCopied] = useState(false)
   const timer = useRef<number | undefined>(undefined)
 
@@ -56,11 +58,10 @@ export function BottomBar() {
           </Link>
         </li>
         <li className="flex flex-1">
-          {/* The Ask Taifa chat panel arrives in Prompt 8; until then this goes to Contact. */}
-          <Link to="/contact" className={item}>
+          <button type="button" onClick={chat.open} className={item}>
             <ChatCircleDots weight="duotone" size={22} className="text-lime" aria-hidden />
             {t.actions.ask}
-          </Link>
+          </button>
         </li>
       </ul>
       <p role="status" aria-live="polite" className="sr-only">
