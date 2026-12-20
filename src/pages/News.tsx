@@ -30,7 +30,7 @@ export default function News() {
                 href={lead.source}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="relative mt-6 inline-flex min-h-12 items-center gap-2 rounded-full bg-lime px-6 font-bold text-ink transition hover:-translate-y-0.5"
+                className="relative mt-6 inline-flex min-h-12 items-center gap-2 rounded-full bg-lime px-6 font-bold text-lime-ink transition hover:-translate-y-0.5"
               >
                 {n.readAt} {sourceHost(lead.source)} <ArrowUpRight weight="bold" size={16} aria-hidden />
               </a>

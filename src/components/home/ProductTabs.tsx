@@ -72,7 +72,7 @@ export function ProductTabs() {
                   feature ? 'border-ink bg-ink text-cream' : 'border-ink/10 bg-paper text-ink hover:border-lime'
                 }`}
               >
-                <span className={`row-span-3 grid size-13 place-items-center self-start rounded-2xl ${feature ? 'bg-lime text-ink' : 'bg-leaf text-lime-ink'}`}>
+                <span className={`row-span-3 grid size-13 place-items-center self-start rounded-2xl ${feature ? 'bg-lime text-lime-ink' : 'bg-leaf text-lime-ink'}`}>
                   <I weight="duotone" size={26} aria-hidden />
                 </span>
                 <span className={`text-xs font-bold tracking-[0.14em] uppercase ${feature ? 'text-lime-light' : 'text-ink/65'}`}>

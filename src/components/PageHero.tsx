@@ -30,7 +30,7 @@ export function PageHero({ eyebrow, title, accent, lead, photo, photoAlt = '', p
           />
           <div
             aria-hidden
-            className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(11_14_9/0.35)_0%,rgb(11_14_9/0.88)_45%,#0B0E09_80%)] lg:bg-[linear-gradient(90deg,#0B0E09_0%,rgb(11_14_9/0.92)_42%,rgb(11_14_9/0.3)_75%,rgb(11_14_9/0.1)_100%)]"
+            className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(11_14_9/0.35)_0%,rgb(11_14_9/0.88)_45%,#0F2A16_80%)] lg:bg-[linear-gradient(90deg,#0F2A16_0%,rgb(11_14_9/0.92)_42%,rgb(11_14_9/0.3)_75%,rgb(11_14_9/0.1)_100%)]"
           />
         </>
       ) : (

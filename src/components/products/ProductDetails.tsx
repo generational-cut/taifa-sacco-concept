@@ -57,7 +57,7 @@ export function DetailsButton({ name, icon: I, className }: { name: string; icon
               <X size={20} weight="bold" aria-hidden />
               <span className="sr-only">{d.close}</span>
             </button>
-            <span className="grid size-12 place-items-center rounded-2xl bg-lime text-ink">
+            <span className="grid size-12 place-items-center rounded-2xl bg-lime text-lime-ink">
               <I weight="duotone" size={26} aria-hidden />
             </span>
             <h2 id={titleId} className="mt-4 pr-10 text-2xl font-bold tracking-tight">

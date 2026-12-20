@@ -33,7 +33,7 @@ export function OpenBadge({ status, today, compact }: { status: OpenStatus; toda
   return (
     <span
       className={`inline-flex items-center gap-2 rounded-full font-bold ${compact ? 'text-xs' : 'px-3 py-1.5 text-sm'} ${
-        compact ? 'text-ink' : open ? 'bg-lime text-ink' : 'bg-cream text-ink'
+        compact ? 'text-ink' : open ? 'bg-lime text-lime-ink' : 'bg-cream text-ink'
       }`}
     >
       <span aria-hidden className={`size-2 rounded-full ${open ? (compact ? 'bg-lime-ink' : 'bg-forest') : 'bg-red'}`} />
@@ -120,7 +120,7 @@ export function BranchCard({ branch, status, today, route, coarse, onMeasure, on
               href={branchDirections(branch)}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-lime px-3 text-sm font-bold text-ink transition hover:bg-lime-light"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-lime px-3 text-sm font-bold text-lime-ink transition hover:bg-lime-light"
             >
               <MapTrifold weight="duotone" size={18} aria-hidden />
               {c.directions}

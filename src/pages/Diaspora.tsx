@@ -44,7 +44,7 @@ export default function Diaspora() {
               const what = partnerFor(c)?.what
               return (
                 <li key={c} data-channel className="rounded-3xl bg-paper p-6">
-                  <span className="grid size-12 place-items-center rounded-2xl bg-lime text-ink">
+                  <span className="grid size-12 place-items-center rounded-2xl bg-lime text-lime-ink">
                     <Icon weight="duotone" size={24} aria-hidden />
                   </span>
                   <h3 className="mt-4 text-xl font-bold tracking-tight">{c}</h3>
@@ -65,7 +65,7 @@ export default function Diaspora() {
             <ol className="mt-8 space-y-4">
               {d.steps.items.map((s, i) => (
                 <li key={s.title} className="flex gap-4 rounded-3xl bg-forest-2 p-5">
-                  <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-full bg-lime font-extrabold text-ink">{i + 1}</span>
+                  <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-full bg-lime font-extrabold text-lime-ink">{i + 1}</span>
                   <div>
                     <h3 className="text-lg font-bold">{s.title}</h3>
                     <p className="mt-1 text-cream/80">{s.body.replace('{paybill}', contacts.paybill)}</p>
@@ -75,7 +75,7 @@ export default function Diaspora() {
             </ol>
           </div>
 
-          <aside aria-labelledby="desk-title" className="self-start rounded-[2rem] bg-lime p-7 text-ink sm:p-10">
+          <aside aria-labelledby="desk-title" className="self-start rounded-[2rem] bg-lime p-7 text-lime-ink sm:p-10">
             <Globe weight="duotone" size={36} aria-hidden />
             <h2 id="desk-title" className="mt-3 text-3xl font-extrabold tracking-tight">{d.desk.title}</h2>
             <p className="mt-2 text-lg">{d.desk.body}</p>

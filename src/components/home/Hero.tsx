@@ -54,7 +54,7 @@ export function Hero() {
       {/* Phone: photo on top fading into forest. Desktop: forest from the right, the peak stays clear on the left. */}
       <div
         aria-hidden
-        className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(11_14_9/0.1)_0%,rgb(11_14_9/0.5)_18%,rgb(11_14_9/0.9)_32%,#0B0E09_48%)] lg:bg-[linear-gradient(270deg,#0B0E09_0%,rgb(11_14_9/0.94)_40%,rgb(11_14_9/0.35)_65%,rgb(11_14_9/0.1)_100%)]"
+        className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(11_14_9/0.1)_0%,rgb(11_14_9/0.5)_18%,rgb(11_14_9/0.9)_32%,#0F2A16_48%)] lg:bg-[linear-gradient(270deg,#0F2A16_0%,rgb(11_14_9/0.94)_40%,rgb(11_14_9/0.35)_65%,rgb(11_14_9/0.1)_100%)]"
       />
 
       <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-end px-4 pt-[30svh] pb-14 sm:px-6 lg:grid-cols-[0.85fr_1.15fr] lg:items-center lg:gap-12 lg:py-16">
@@ -66,7 +66,7 @@ export function Hero() {
               className="bob flex items-center gap-3 rounded-2xl border border-cream/15 bg-forest/70 px-4 py-3 shadow-2xl backdrop-blur-md"
               style={{ animationDelay: `${i * -2}s`, marginLeft: `${[0, 3, 1][i] ?? 0}rem` }}
             >
-              <span className="grid size-10 place-items-center rounded-xl bg-lime text-ink">
+              <span className="grid size-10 place-items-center rounded-xl bg-lime text-lime-ink">
                 <I weight="duotone" size={22} aria-hidden />
               </span>
               <span>
@@ -104,7 +104,7 @@ export function Hero() {
                   aria-pressed={on}
                   onClick={() => setActive(key)}
                   className={`inline-flex min-h-11 items-center gap-2 rounded-full border px-4 text-sm font-semibold transition-colors ${
-                    on ? 'border-lime bg-lime text-ink' : 'border-cream/30 text-cream hover:border-cream/60 hover:bg-cream/10'
+                    on ? 'border-lime bg-lime text-lime-ink' : 'border-cream/30 text-cream hover:border-cream/60 hover:bg-cream/10'
                   }`}
                 >
                   <I weight={on ? 'fill' : 'duotone'} size={17} aria-hidden />
@@ -136,7 +136,7 @@ export function Hero() {
           <div className="mt-7 flex flex-wrap gap-3">
             <Link
               to="/membership"
-              className="inline-flex min-h-12 items-center gap-2 rounded-full bg-lime px-6 font-bold text-ink shadow-[0_10px_24px_-8px_rgb(148_197_75/0.7)] transition hover:-translate-y-0.5 hover:bg-lime-light"
+              className="inline-flex min-h-12 items-center gap-2 rounded-full bg-lime px-6 font-bold text-lime-ink shadow-[0_10px_24px_-8px_rgb(148_197_75/0.7)] transition hover:-translate-y-0.5 hover:bg-lime-light"
             >
               {t.becomeMember} <ArrowRight weight="bold" size={18} aria-hidden />
             </Link>

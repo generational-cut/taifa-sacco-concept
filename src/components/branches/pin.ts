@@ -2,8 +2,8 @@ import L from 'leaflet'
 
 // Custom pin: forest body with a lime ring; head office inverted. No Leaflet default images.
 export function pinIcon(hq: boolean, selected: boolean) {
-  const body = hq ? '#94C54B' : '#0B0E09'
-  const ring = hq ? '#0B0E09' : '#94C54B'
+  const body = hq ? '#94C54B' : '#0F2A16'
+  const ring = hq ? '#0F2A16' : '#94C54B'
   const size = selected ? 1.3 : hq ? 1.12 : 1
   const w = Math.round(34 * size)
   const h = Math.round(44 * size)

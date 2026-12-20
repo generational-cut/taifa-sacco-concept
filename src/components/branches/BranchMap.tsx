@@ -68,7 +68,7 @@ export default function BranchMap({ branches, selected, onSelect, you, youLabel,
           )
         })}
         {you && (
-          <CircleMarker center={[you.lat, you.lng]} radius={9} pathOptions={{ color: '#0B0E09', weight: 3, fillColor: '#B7D86A', fillOpacity: 1 }}>
+          <CircleMarker center={[you.lat, you.lng]} radius={9} pathOptions={{ color: '#0F2A16', weight: 3, fillColor: '#B7D86A', fillOpacity: 1 }}>
             <Tooltip direction="top" permanent className="taifa-tip">
               {youLabel}
             </Tooltip>

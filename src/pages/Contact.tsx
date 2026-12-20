@@ -56,11 +56,11 @@ export default function Contact() {
             </article>
           </div>
           <article className="rounded-3xl bg-ink p-6 text-cream sm:p-8">
-            <span className="grid size-12 place-items-center rounded-2xl bg-lime text-ink"><MapPin weight="duotone" size={24} aria-hidden /></span>
+            <span className="grid size-12 place-items-center rounded-2xl bg-lime text-lime-ink"><MapPin weight="duotone" size={24} aria-hidden /></span>
             <h2 className="mt-4 text-2xl font-bold tracking-tight">{c.headOffice}</h2>
             <p className="mt-2 text-lg text-cream/85">{headOfficePlace(t.util.hqPlace, lang)}</p>
             {headOffice?.phone && (
-              <a href={telHref(headOffice.phone)} className="mt-3 inline-flex min-h-12 items-center gap-2 rounded-full bg-lime px-6 font-bold text-ink transition hover:-translate-y-0.5">
+              <a href={telHref(headOffice.phone)} className="mt-3 inline-flex min-h-12 items-center gap-2 rounded-full bg-lime px-6 font-bold text-lime-ink transition hover:-translate-y-0.5">
                 <Phone weight="duotone" size={18} aria-hidden /> {c.hqDirections}: {headOffice.phone}
               </a>
             )}
@@ -81,7 +81,7 @@ export default function Contact() {
             )}
             <div className="mt-6 flex flex-wrap gap-3">
               {pinned && (
-                <a href={branchDirections(pinned)} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center gap-2 rounded-full bg-lime px-6 font-bold text-ink transition hover:-translate-y-0.5">
+                <a href={branchDirections(pinned)} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center gap-2 rounded-full bg-lime px-6 font-bold text-lime-ink transition hover:-translate-y-0.5">
                   <NavigationArrow weight="duotone" size={18} aria-hidden /> {c.directions}
                 </a>
               )}

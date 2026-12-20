@@ -23,7 +23,7 @@ export default function Partners() {
               return (
                 <li key={partner.name} data-partner className="flex flex-col rounded-3xl border border-ink/10 bg-paper p-6 sm:p-7">
                   {/* Lettered tile, not the partner's logo: logos need the owner's permission. */}
-                  <span aria-hidden className="grid size-16 place-items-center rounded-2xl bg-lime text-2xl font-extrabold tracking-tight text-ink">
+                  <span aria-hidden className="grid size-16 place-items-center rounded-2xl bg-lime text-2xl font-extrabold tracking-tight text-lime-ink">
                     {initials(partner.name.replace(/\(.*\)/, ''))}
                   </span>
                   <h2 className="mt-5 text-2xl font-bold tracking-tight">{partner.name}</h2>

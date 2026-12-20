@@ -50,7 +50,7 @@ export function ServeMosaic() {
                 )}
                 <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(11_14_9/0)_20%,rgb(11_14_9/0.72)_55%,rgb(11_14_9/0.96)_100%)]" />
                 <div className="p-5 lg:p-6">
-                  <h3 className="inline-flex items-center gap-2 rounded-full bg-lime px-3.5 py-2 text-sm font-bold text-ink">
+                  <h3 className="inline-flex items-center gap-2 rounded-full bg-lime px-3.5 py-2 text-sm font-bold text-lime-ink">
                     <I weight="duotone" size={18} aria-hidden />
                     {t.home.serve.audiences[key]}
                   </h3>

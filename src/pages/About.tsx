@@ -110,7 +110,7 @@ export default function About() {
             <ul aria-label={`${a.mvv.values}: ${about.valuesName}`} className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
               {about.values.map((v) => (
                 <li key={v.value} className="overflow-hidden rounded-3xl border border-ink/10 bg-paper">
-                  <span aria-hidden className="grid aspect-[4/3] place-items-center bg-lime text-[clamp(3.5rem,8vw,5.5rem)] leading-none font-extrabold tracking-tight text-ink">
+                  <span aria-hidden className="grid aspect-[4/3] place-items-center bg-lime text-[clamp(3.5rem,8vw,5.5rem)] leading-none font-extrabold tracking-tight text-lime-ink">
                     {v.letter}
                   </span>
                   <span className="block px-4 py-4 text-base font-bold leading-tight sm:text-lg">{v.value}</span>
@@ -129,7 +129,7 @@ export default function About() {
 
       <section className="bg-cream pb-20 lg:pb-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="flex flex-col gap-6 rounded-[2rem] bg-lime p-8 text-ink sm:p-12 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex flex-col gap-6 rounded-[2rem] bg-lime p-8 text-lime-ink sm:p-12 lg:flex-row lg:items-center lg:justify-between">
             <div>
               <h2 className="text-3xl font-bold tracking-tight">{a.leaders.title}</h2>
               <p className="mt-2 text-lg text-lime-ink">{a.leaders.body}</p>

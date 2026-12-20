@@ -60,7 +60,7 @@ export function ChatPanel({ open, onClose }: { open: boolean; onClose: () => voi
       className="chat-up fixed inset-x-0 bottom-0 z-50 flex h-[85dvh] flex-col overflow-hidden rounded-t-[1.75rem] bg-paper shadow-[0_-20px_60px_-20px_rgb(11_14_9/0.5)] md:inset-x-auto md:right-6 md:bottom-6 md:h-[min(40rem,calc(100dvh-3rem))] md:w-[26rem] md:rounded-[1.75rem]"
     >
       <header className="flex items-start gap-3 bg-forest px-5 py-4 text-cream">
-        <span className="grid size-10 shrink-0 place-items-center rounded-2xl bg-lime text-ink">
+        <span className="grid size-10 shrink-0 place-items-center rounded-2xl bg-lime text-lime-ink">
           <ChatCircleDots weight="duotone" size={22} aria-hidden />
         </span>
         <div className="flex-1">
@@ -138,7 +138,7 @@ export function ChatPanel({ open, onClose }: { open: boolean; onClose: () => voi
             maxLength={300}
             className="min-h-12 flex-1 rounded-full border border-ink/20 bg-paper px-4 text-base outline-none focus:border-lime-ink"
           />
-          <button type="submit" aria-label={c.send} className="grid size-12 shrink-0 place-items-center rounded-full bg-lime text-ink hover:bg-lime-light">
+          <button type="submit" aria-label={c.send} className="grid size-12 shrink-0 place-items-center rounded-full bg-lime text-lime-ink hover:bg-lime-light">
             <PaperPlaneRight weight="duotone" size={22} aria-hidden />
           </button>
         </div>

@@ -5,7 +5,7 @@ export function StatsBar() {
   const { t } = useI18n()
   const odd = stats.length % 2 === 1
   return (
-    <section aria-labelledby="stats-title" className="bg-lime text-ink">
+    <section aria-labelledby="stats-title" className="bg-lime text-lime-ink">
       <h2 id="stats-title" className="sr-only">{t.home.statsHeading}</h2>
       {/* 1px gaps over an ink tint draw the dividers. */}
       <dl className="mx-auto grid max-w-7xl grid-cols-2 gap-px bg-ink/15 lg:grid-cols-5">

@@ -23,7 +23,7 @@ export default function Membership() {
       <title>{`${t.pages.membership.title} · Taifa Sacco`}</title>
       <PageHero eyebrow={m.eyebrow} title={m.title} accent={m.accent} lead={m.lead}>
         <div className="mt-8 flex flex-wrap gap-3">
-          <Link to="/branches?nearest=1" className="inline-flex min-h-12 items-center gap-2 rounded-full bg-lime px-6 font-bold text-ink transition hover:-translate-y-0.5 hover:bg-lime-light">
+          <Link to="/branches?nearest=1" className="inline-flex min-h-12 items-center gap-2 rounded-full bg-lime px-6 font-bold text-lime-ink transition hover:-translate-y-0.5 hover:bg-lime-light">
             <MapPin weight="duotone" size={18} aria-hidden /> {m.steps.visit.cta}
           </Link>
           {phone && (
@@ -94,7 +94,7 @@ export default function Membership() {
                 <li key={title} className="flex flex-col rounded-3xl border border-cream/12 bg-forest-2 p-6">
                   <div className="flex items-center justify-between">
                     <span className="accent text-5xl leading-none text-lime">{i + 1}</span>
-                    <span className="grid size-12 place-items-center rounded-2xl bg-lime text-ink">
+                    <span className="grid size-12 place-items-center rounded-2xl bg-lime text-lime-ink">
                       <I weight="duotone" size={24} aria-hidden />
                     </span>
                   </div>
@@ -123,7 +123,7 @@ export default function Membership() {
               )}
             </div>
             {shareNews && (
-              <div className="rounded-3xl bg-lime p-6 text-ink">
+              <div className="rounded-3xl bg-lime p-6 text-lime-ink">
                 <p className="flex items-center gap-2 text-xs font-bold tracking-[0.16em] text-lime-ink uppercase">
                   <Newspaper weight="duotone" size={18} aria-hidden /> {m.latest}
                   {shareNews.date && ` · ${formatNewsDate(shareNews.date, dateLocale(lang))}`}
@@ -185,7 +185,7 @@ export default function Membership() {
               <p className="mt-2 text-lg text-cream/80">{m.cta.body}</p>
             </div>
             <div className="flex flex-wrap gap-3">
-              <Link to="/branches" className="inline-flex min-h-12 items-center gap-2 rounded-full bg-lime px-6 font-bold text-ink transition hover:-translate-y-0.5">
+              <Link to="/branches" className="inline-flex min-h-12 items-center gap-2 rounded-full bg-lime px-6 font-bold text-lime-ink transition hover:-translate-y-0.5">
                 {m.cta.branch} <ArrowRight weight="bold" size={18} aria-hidden />
               </Link>
               {phone && (

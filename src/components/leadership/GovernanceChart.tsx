@@ -33,7 +33,7 @@ function Node({ k, chip }: { k: NodeKey; chip?: string }) {
         <div className="min-w-0">
           <h3 className="leading-tight font-bold">{c.title}</h3>
           <p className="mt-1 text-sm text-ink/70">{c.body}</p>
-          {chip && <p className="mt-2 inline-block rounded-full bg-lime px-2.5 py-1 text-xs font-bold text-ink">{chip}</p>}
+          {chip && <p className="mt-2 inline-block rounded-full bg-lime px-2.5 py-1 text-xs font-bold text-lime-ink">{chip}</p>}
         </div>
       </div>
     </div>

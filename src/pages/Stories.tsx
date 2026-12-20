@@ -46,7 +46,7 @@ export default function Stories() {
               <h2 className="text-3xl font-bold tracking-tight">{s.share.title}</h2>
               <p className="mt-2 max-w-2xl text-lg text-cream/80">{s.share.body}</p>
             </div>
-            <Link to="/branches" className="inline-flex min-h-12 items-center gap-2 self-start rounded-full bg-lime px-6 font-bold text-ink transition hover:-translate-y-0.5 lg:self-auto">
+            <Link to="/branches" className="inline-flex min-h-12 items-center gap-2 self-start rounded-full bg-lime px-6 font-bold text-lime-ink transition hover:-translate-y-0.5 lg:self-auto">
               {s.share.cta} <ArrowRight weight="bold" size={18} aria-hidden />
             </Link>
           </div>

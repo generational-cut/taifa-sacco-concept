@@ -155,7 +155,7 @@ export default function Branches() {
               type="button"
               onClick={findNearest}
               disabled={near.status === 'locating'}
-              className="inline-flex min-h-12 items-center gap-2 rounded-full bg-lime px-6 font-bold text-ink shadow-[0_10px_24px_-8px_rgb(148_197_75/0.7)] transition hover:-translate-y-0.5 hover:bg-lime-light disabled:opacity-70"
+              className="inline-flex min-h-12 items-center gap-2 rounded-full bg-lime px-6 font-bold text-lime-ink shadow-[0_10px_24px_-8px_rgb(148_197_75/0.7)] transition hover:-translate-y-0.5 hover:bg-lime-light disabled:opacity-70"
             >
               <Crosshair weight="duotone" size={20} aria-hidden />
               {p.nearest}

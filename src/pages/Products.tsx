@@ -53,7 +53,7 @@ export default function Products() {
           <SectionHeading id="loans-title" eyebrow={p.loans.eyebrow} title={p.loans.title} accent={p.loans.accent} lead={p.loans.lead} />
           {shareNews && (
             <aside className="mb-8 flex flex-col gap-3 rounded-3xl bg-ink p-6 text-cream sm:flex-row sm:items-center sm:gap-5">
-              <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-lime text-ink">
+              <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-lime text-lime-ink">
                 <Newspaper weight="duotone" size={26} aria-hidden />
               </span>
               <div className="flex-1">
@@ -126,7 +126,7 @@ export default function Products() {
 
       <section className="bg-paper py-16 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="flex flex-col gap-6 rounded-[2rem] bg-lime p-8 text-ink sm:p-12 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex flex-col gap-6 rounded-[2rem] bg-lime p-8 text-lime-ink sm:p-12 lg:flex-row lg:items-center lg:justify-between">
             <div>
               <h2 className="text-3xl font-bold tracking-tight">{p.cta.title}</h2>
               <p className="mt-2 text-lg text-lime-ink">{p.cta.body}</p>

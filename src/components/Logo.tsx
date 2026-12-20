@@ -20,10 +20,10 @@ export function Logo({ tone = 'light' }: { tone?: 'light' | 'dark' }) {
   }
   return (
     <img
-      src="/brand/taifa-3d-mark-200.webp"
-      srcSet="/brand/taifa-3d-mark-200.webp 1x, /brand/taifa-3d-mark-400.webp 2x"
-      width={200}
-      height={127}
+      // 400 px wide for a logo shown at about 100 px: sharp at 2x and up (19 KB).
+      src="/brand/taifa-3d-mark-400.webp"
+      width={400}
+      height={255}
       alt="Taifa Sacco logo"
       className="h-12 w-auto rounded-lg sm:h-16"
     />

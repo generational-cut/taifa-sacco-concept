@@ -110,7 +110,7 @@ export function LoanTeaser() {
 
           <Link
             to="/products#calculator"
-            className="mt-8 inline-flex min-h-12 items-center gap-2 rounded-full bg-lime px-6 font-bold text-ink transition hover:-translate-y-0.5 hover:bg-lime-light"
+            className="mt-8 inline-flex min-h-12 items-center gap-2 rounded-full bg-lime px-6 font-bold text-lime-ink transition hover:-translate-y-0.5 hover:bg-lime-light"
           >
             {c.full} <ArrowRight weight="bold" size={18} aria-hidden />
           </Link>

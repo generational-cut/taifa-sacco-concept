@@ -26,7 +26,7 @@ export function MottoBand() {
   )
 
   return (
-    <section aria-label={motto} className="overflow-hidden border-y-4 border-ink bg-lime py-5 text-ink">
+    <section aria-label={motto} className="overflow-hidden border-y-4 border-ink bg-lime py-5 text-lime-ink">
       <p className="sr-only">
         {motto} {promise}
       </p>
