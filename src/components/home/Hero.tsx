@@ -5,7 +5,7 @@ import { stats } from '../../data/stats'
 import { useI18n } from '../../i18n/context'
 import { seasons, type SeasonKey } from '../../lib/home'
 import { photos } from '../../lib/photos'
-import { contacts } from '../../lib/site'
+import { contacts, splitMotto } from '../../lib/site'
 
 const seasonIcons: Record<SeasonKey, Icon> = {
   planting: Plant,
@@ -13,12 +13,6 @@ const seasonIcons: Record<SeasonKey, Icon> = {
   harvest: SunHorizon,
   business: Storefront,
   festive: Gift,
-}
-
-/** Taifa's motto, "Your Sacco for all seasons" -> ["Your Sacco", "for all seasons"]. */
-function splitMotto(motto: string): [string, string] {
-  const i = motto.search(/\sfor\s/i)
-  return i > 0 ? [motto.slice(0, i), motto.slice(i + 1)] : [motto, '']
 }
 
 const stat = (label: string) => stats.find((s) => s.label === label)

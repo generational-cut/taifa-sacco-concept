@@ -22,3 +22,9 @@ export function telHref(phone: string): string {
   const digits = phone.replace(/\D/g, '')
   return `tel:${digits.startsWith('0') ? `+254${digits.slice(1)}` : `+${digits}`}`
 }
+
+/** Taifa's motto, "Your Sacco for all seasons" -> ["Your Sacco", "for all seasons"]. */
+export function splitMotto(motto: string): [string, string] {
+  const i = motto.search(/\sfor\s/i)
+  return i > 0 ? [motto.slice(0, i), motto.slice(i + 1)] : [motto, '']
+}

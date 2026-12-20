@@ -10,10 +10,12 @@ type Props = {
   photoAlt?: string
   photoPosition?: string
   children?: ReactNode
+  /** Optional picture beside the text on wide screens, below it on phones. */
+  figure?: ReactNode
 }
 
 /** Inner-page hero: forest gradient (or a photo fading to forest), eyebrow, h1 with one serif accent. */
-export function PageHero({ eyebrow, title, accent, lead, photo, photoAlt = '', photoPosition = 'object-center', children }: Props) {
+export function PageHero({ eyebrow, title, accent, lead, photo, photoAlt = '', photoPosition = 'object-center', children, figure }: Props) {
   return (
     <section className="relative isolate overflow-hidden bg-gradient-to-br from-forest via-forest-2 to-forest-3 text-cream">
       {photo ? (
@@ -37,7 +39,11 @@ export function PageHero({ eyebrow, title, accent, lead, photo, photoAlt = '', p
           <div aria-hidden className="absolute -right-10 -bottom-28 -z-10 size-[18rem] rounded-full border-[3px] border-lime/40" />
         </>
       )}
-      <div className={`mx-auto max-w-7xl px-4 sm:px-6 ${photo ? 'pt-[26svh] pb-14 lg:py-28' : 'py-14 lg:py-20'}`}>
+      <div
+        className={`mx-auto max-w-7xl px-4 sm:px-6 ${photo ? 'pt-[26svh] pb-14 lg:py-28' : 'py-14 lg:py-20'} ${
+          figure ? 'grid grid-cols-1 items-center gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-14' : ''
+        }`}
+      >
         <div className="rise max-w-2xl">
           <p className="flex items-center gap-2.5 text-xs font-bold tracking-[0.18em] text-lime-light uppercase">
             <span aria-hidden className="size-2 rounded-full bg-red" />
@@ -49,6 +55,7 @@ export function PageHero({ eyebrow, title, accent, lead, photo, photoAlt = '', p
           {lead && <p className="mt-5 text-lg text-cream/85">{lead}</p>}
           {children}
         </div>
+        {figure}
       </div>
     </section>
   )

@@ -67,6 +67,7 @@ export const en = {
   } as Record<string, string>,
 
   home: {
+    brand: { eyebrow: 'Since day one', since: 'Serving members from Nyeri since {year}.' },
     since: 'Nyeri · since',
     heroTitle: { lead: 'Seasons change.', accent: "Our commitment doesn't." },
     lead: "Savings, loans and insurance for farmers, traders, teachers and families. Pick your season and we'll suggest where to start.",

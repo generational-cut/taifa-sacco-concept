@@ -1,3 +1,4 @@
+import { BrandShowcase } from '../components/home/BrandShowcase'
 import { BranchTeaser } from '../components/home/BranchTeaser'
 import { Hero } from '../components/home/Hero'
 import { JoinCta } from '../components/home/JoinCta'
@@ -14,6 +15,7 @@ export default function Home() {
       <title>{`${contacts.name} · ${contacts.tagline}`}</title>
       <Hero />
       <StatsBar />
+      <BrandShowcase />
       <ServeMosaic />
       <ProductTabs />
       <LoanTeaser />

@@ -69,6 +69,7 @@ export const sw: Strings = {
   },
 
   home: {
+    brand: { eyebrow: 'Tangu mwanzo', since: 'Tukiwahudumia wanachama kutoka Nyeri tangu {year}.' },
     since: 'Nyeri · tangu',
     heroTitle: { lead: 'Misimu hubadilika.', accent: 'Kujitolea kwetu hakubadiliki.' },
     lead: 'Akiba, mikopo na bima kwa wakulima, wafanyabiashara, walimu na familia. Chagua msimu wako nasi tutakupendekezea pa kuanzia.',

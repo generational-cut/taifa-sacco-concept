@@ -2,12 +2,12 @@ import { ArrowRight, ArrowUpRight, Flag, Quotes, Binoculars } from '@phosphor-ic
 import { Link } from 'react-router'
 import { SectionHeading } from '../components/home/SectionHeading'
 import { StatsBar } from '../components/home/StatsBar'
+import { BrandPicture } from '../components/brand/BrandPicture'
 import { PageHero } from '../components/PageHero'
 import { useI18n } from '../i18n/context'
 import { about } from '../data/about'
 import { timeline } from '../lib/history'
 import { formatNewsDate, sourceHost, dateLocale } from '../lib/news'
-import { photos } from '../lib/photos'
 import { contacts } from '../lib/site'
 
 export default function About() {
@@ -23,9 +23,7 @@ export default function About() {
         title={a.title}
         accent={a.accent}
         lead={`${contacts.tagline}. ${contacts.promise}.`}
-        photo={photos.nyeriFarmland}
-        photoAlt={a.photoAlt}
-        photoPosition="object-[60%_center]"
+        figure={<BrandPicture eager className="rise mx-auto w-full max-w-md lg:max-w-lg" />}
       />
 
       <section aria-labelledby="story-title" className="bg-paper pt-20 pb-10 lg:pt-28 lg:pb-14">

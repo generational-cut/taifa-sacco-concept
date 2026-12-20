@@ -151,3 +151,23 @@
     animation: none;
   }
 }
+
+/* 3D brand scene: slow zoom-in on first view, slight parallax while scrolling (where supported). */
+.brand-zoom {
+  scale: 1.2;
+  transition: scale 1.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.brand-zoom.is-seen { scale: 1.08; } /* room for the drift, so no edge shows */
+@supports (animation-timeline: view()) {
+  @keyframes brand-drift {
+    from { translate: 0 -4%; }
+    to { translate: 0 4%; }
+  }
+  .brand-zoom {
+    animation: brand-drift linear both;
+    animation-timeline: view();
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand-zoom, .brand-zoom.is-seen { scale: 1; translate: none; transition: none; animation: none; }
+}
