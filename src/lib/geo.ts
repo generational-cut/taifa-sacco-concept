@@ -1,4 +1,9 @@
 export type LatLng = { lat: number; lng: number }
+/** A position from the browser, with its accuracy radius in metres. */
+export type Position = LatLng & { accuracy: number }
+
+/** Worse than this and the visitor is told their location is approximate. */
+export const COARSE_METRES = 1000
 
 /** Straight-line distance in km. */
 export function haversineKm(a: LatLng, b: LatLng): number {
@@ -41,18 +46,19 @@ export async function drivingRoute(from: LatLng, to: LatLng, timeoutMs = 8000): 
 export type LocationError = 'denied' | 'unavailable' | 'unsupported'
 
 /** Asks the browser for the visitor's position. Only call this from a tap. */
-export function getPosition(): Promise<LatLng> {
+export function getPosition(): Promise<Position> {
   return new Promise((resolve, reject) => {
     if (!('geolocation' in navigator)) return reject('unsupported' satisfies LocationError)
     navigator.geolocation.getCurrentPosition(
-      (p) => resolve({ lat: p.coords.latitude, lng: p.coords.longitude }),
+      (p) => resolve({ lat: p.coords.latitude, lng: p.coords.longitude, accuracy: p.coords.accuracy }),
       (err) => reject((err.code === err.PERMISSION_DENIED ? 'denied' : 'unavailable') satisfies LocationError),
-      { enableHighAccuracy: false, timeout: 15000, maximumAge: 5 * 60_000 },
+      { enableHighAccuracy: true, timeout: 15000, maximumAge: 5 * 60_000 },
     )
   })
 }
 
-/** Google Maps directions to a point; opens the app on phones. */
-export const directionsUrl = (to: LatLng) => `https://www.google.com/maps/dir/?api=1&destination=${to.lat},${to.lng}`
+/** Google Maps directions to a point, or to a place search when the point is only the town centre; opens the app on phones. */
+export const directionsUrl = (to: LatLng | string) =>
+  `https://www.google.com/maps/dir/?api=1&destination=${typeof to === 'string' ? encodeURIComponent(to) : `${to.lat},${to.lng}`}`
 
 export const formatKm = (km: number) => (km < 10 ? km.toFixed(1) : String(Math.round(km)))

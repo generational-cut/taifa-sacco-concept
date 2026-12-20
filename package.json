@@ -8,7 +8,8 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "test": "vitest run"
+    "test": "vitest run",
+    "pins": "node scripts/merge-pins.ts"
   },
   "dependencies": {
     "@fontsource/instrument-serif": "^5.3.1",

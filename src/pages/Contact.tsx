@@ -4,16 +4,17 @@ import { Link } from 'react-router'
 import { PageHero } from '../components/PageHero'
 import { branches } from '../data/branches'
 import { useI18n } from '../i18n/context'
-import { directionsUrl } from '../lib/geo'
+import { addressLine, branchDirections, headOffice, headOfficePlace } from '../lib/branches'
 import { contacts, telHref } from '../lib/site'
 
 const HeadOfficeMap = lazy(() => import('../components/contact/HeadOfficeMap'))
 
 export default function Contact() {
-  const { t } = useI18n()
+  const { t, lang } = useI18n()
   const c = t.contactPage
-  const hq = branches.find((b) => /head office/i.test(b.name))
-  const pinned = hq && hq.lat != null && hq.lng != null ? { lat: hq.lat, lng: hq.lng } : null
+  // The new head office has no pin yet; the map shows the Nyeri branch in town.
+  const nyeri = branches.find((b) => b.name === 'Nyeri')
+  const pinned = nyeri && nyeri.lat != null && nyeri.lng != null ? { ...nyeri, lat: nyeri.lat, lng: nyeri.lng } : null
   const card = 'rounded-3xl border border-ink/10 bg-paper p-6'
   const tile = 'grid size-12 place-items-center rounded-2xl bg-leaf text-lime-ink'
 
@@ -57,18 +58,30 @@ export default function Contact() {
           <article className="rounded-3xl bg-ink p-6 text-cream sm:p-8">
             <span className="grid size-12 place-items-center rounded-2xl bg-lime text-ink"><MapPin weight="duotone" size={24} aria-hidden /></span>
             <h2 className="mt-4 text-2xl font-bold tracking-tight">{c.headOffice}</h2>
-            <address className="mt-2 text-lg not-italic text-cream/85">{contacts.headOffice}<br />{contacts.poBox}</address>
+            <p className="mt-2 text-lg text-cream/85">{headOfficePlace(t.util.hqPlace, lang)}</p>
+            {headOffice?.phone && (
+              <a href={telHref(headOffice.phone)} className="mt-3 inline-flex min-h-12 items-center gap-2 rounded-full bg-lime px-6 font-bold text-ink transition hover:-translate-y-0.5">
+                <Phone weight="duotone" size={18} aria-hidden /> {c.hqDirections}: {headOffice.phone}
+              </a>
+            )}
+            <p className="mt-4 text-sm text-cream/75">
+              {c.postal}: {contacts.poBox}
+            </p>
             {pinned && (
-              <div className="mt-5">
-                <Suspense fallback={<div className="h-64 rounded-2xl bg-forest-2 sm:h-80" />}>
-                  <HeadOfficeMap lat={pinned.lat} lng={pinned.lng} label={`${c.headOffice}: ${contacts.headOffice}`} />
-                </Suspense>
-                {hq?.pin === 'approximate' && <p className="mt-2 text-sm text-cream/75">{c.approx}</p>}
+              <div className="mt-6 border-t border-cream/15 pt-6">
+                <h3 className="text-lg font-bold">{c.nyeriBranch}</h3>
+                <address className="mt-1 not-italic text-cream/85">{[addressLine(pinned), pinned.town].filter(Boolean).join(', ')}</address>
+                <div className="mt-4">
+                  <Suspense fallback={<div className="h-64 rounded-2xl bg-forest-2 sm:h-80" />}>
+                    <HeadOfficeMap lat={pinned.lat} lng={pinned.lng} label={`${c.nyeriBranch}: ${addressLine(pinned)}`} />
+                  </Suspense>
+                  {pinned.pinQuality !== 'exact' && <p className="mt-2 text-sm text-cream/75">{c.approx}</p>}
+                </div>
               </div>
             )}
             <div className="mt-6 flex flex-wrap gap-3">
               {pinned && (
-                <a href={directionsUrl(pinned)} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center gap-2 rounded-full bg-lime px-6 font-bold text-ink transition hover:-translate-y-0.5">
+                <a href={branchDirections(pinned)} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center gap-2 rounded-full bg-lime px-6 font-bold text-ink transition hover:-translate-y-0.5">
                   <NavigationArrow weight="duotone" size={18} aria-hidden /> {c.directions}
                 </a>
               )}

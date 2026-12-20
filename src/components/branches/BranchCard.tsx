@@ -1,17 +1,20 @@
-import { ArrowSquareOut, Clock, MapTrifold, NavigationArrow, Phone, X } from '@phosphor-icons/react'
+import { ArrowSquareOut, Clock, MapTrifold, NavigationArrow, Phone, SealWarning, Target, X } from '@phosphor-icons/react'
 import type { Branch } from '../../data/types'
 import { useI18n } from '../../i18n/context'
 import { fill } from '../../lib/fmt'
-import { directionsUrl, formatKm } from '../../lib/geo'
+import { formatKm } from '../../lib/geo'
 import { hhmm, type OpenStatus } from '../../lib/hours'
+import { headOfficePlace } from '../../lib/branches'
 import { contacts, telHref } from '../../lib/site'
-import { isHeadOffice, isPinned, type RouteState } from './types'
+import { addressLine, branchDirections, branchPhone, isApprox, isHeadOffice, isPinned, type RouteState } from './types'
 
 type Props = {
   branch: Branch
   status: OpenStatus
   today: number
   route: RouteState | undefined
+  /** The visitor's location is coarser than COARSE_METRES. */
+  coarse?: boolean
   onMeasure: () => void
   onClose: () => void
 }
@@ -40,13 +43,18 @@ export function OpenBadge({ status, today, compact }: { status: OpenStatus; toda
   )
 }
 
-export function BranchCard({ branch, status, today, route, onMeasure, onClose }: Props) {
-  const { t } = useI18n()
+export function BranchCard({ branch, status, today, route, coarse, onMeasure, onClose }: Props) {
+  const { t, lang } = useI18n()
   const c = t.branchesPage.card
   const hq = isHeadOffice(branch)
   const pinned = isPinned(branch)
   const { hours } = contacts
   const busy = route?.status === 'locating' || route?.status === 'measuring'
+  const approx = pinned && isApprox(branch)
+  const phone = branchPhone(branch)
+  const place = hq
+    ? headOfficePlace(t.util.hqPlace, lang)
+    : [addressLine(branch), branch.town, branch.county].filter(Boolean).join(', ')
 
   return (
     <article
@@ -65,20 +73,38 @@ export function BranchCard({ branch, status, today, route, onMeasure, onClose }:
       <h2 id="branch-card-title" className="pr-10 text-2xl font-bold tracking-tight">
         {branch.name}
       </h2>
-      <p className="mt-1 text-ink/70">
-        {hq ? contacts.headOffice : branch.town}
-        {branch.county && !hq ? `, ${branch.county}` : ''}
-      </p>
+      <p className="mt-1 text-ink/75">{place}</p>
+      {branch.confirmAddress && (
+        <p className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-gold/40 px-3 py-1 text-xs font-bold text-ink">
+          <SealWarning weight="duotone" size={15} aria-hidden />
+          {c.confirmAddress}
+        </p>
+      )}
+      {hq && branch.addressSource?.startsWith('http') && (
+        <p className="mt-1 text-xs text-ink/70">
+          {c.source}:{' '}
+          <a href={branch.addressSource} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
+            {new URL(branch.addressSource).hostname.replace(/^www\./, '')}
+          </a>
+        </p>
+      )}
 
-      <div className="mt-4">
+      <div className="mt-4 flex flex-wrap items-center gap-2">
         <OpenBadge status={status} today={today} />
+        {approx && (
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-ink/15 px-3 py-1.5 text-sm font-bold">
+            <Target weight="duotone" size={16} className="text-lime-ink" aria-hidden />
+            {c.approxBadge}
+          </span>
+        )}
       </div>
 
       <div className="mt-5 grid grid-cols-1 gap-2 sm:grid-cols-2">
-        <a href={telHref(branch.phone)} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-forest sm:col-span-2 px-5 font-bold text-cream transition hover:bg-forest-3">
+        <a href={telHref(phone)} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-forest sm:col-span-2 px-5 font-bold text-cream transition hover:bg-forest-3">
           <Phone weight="duotone" size={20} aria-hidden />
-          {c.call} {branch.phone}
+          {approx ? c.callBranch : c.call} <span className="whitespace-nowrap">{phone}</span>
         </a>
+        {!branch.phone && <p className="text-xs text-ink/70 sm:col-span-2">{c.mainLine}</p>}
         {pinned ? (
           <>
             <button
@@ -91,7 +117,7 @@ export function BranchCard({ branch, status, today, route, onMeasure, onClose }:
               {c.distance}
             </button>
             <a
-              href={directionsUrl(branch)}
+              href={branchDirections(branch)}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-lime px-3 text-sm font-bold text-ink transition hover:bg-lime-light"
@@ -108,7 +134,8 @@ export function BranchCard({ branch, status, today, route, onMeasure, onClose }:
       </div>
 
       <div aria-live="polite" className="empty:hidden">
-        {route && <RouteLine route={route} />}
+        {route && <RouteLine route={route} town={approx ? branch.town : null} />}
+        {coarse && route && route.status !== 'error' && <p className="mt-2 rounded-2xl bg-gold/40 px-4 py-3 text-sm font-semibold">{t.branchesPage.coarse}</p>}
       </div>
 
       <div className="mt-5 rounded-2xl bg-cream p-4 text-sm">
@@ -129,14 +156,15 @@ export function BranchCard({ branch, status, today, route, onMeasure, onClose }:
 
       {pinned && (
         <p className="mt-3 text-xs text-ink/70">
-          {c.pin[branch.pin] ?? c.pin.approximate} {c.privacy}
+          {approx && fill(c.approxNote, { town: branch.town })} {c.privacy}
         </p>
       )}
     </article>
   )
 }
 
-function RouteLine({ route }: { route: RouteState }) {
+/** town: the branch has only a town-centre pin, so distances are to the town centre. */
+function RouteLine({ route, town }: { route: RouteState; town: string | null }) {
   const { t } = useI18n()
   const p = t.branchesPage
   const box = 'mt-3 rounded-2xl px-4 py-3 text-sm'
@@ -149,12 +177,12 @@ function RouteLine({ route }: { route: RouteState }) {
       const mins = Math.max(1, Math.round(route.minutes))
       return (
         <p className={`${box} bg-forest font-bold text-cream`}>
-          {fill(p.card.drive, { km: formatKm(route.km), time: p.duration(Math.floor(mins / 60), mins % 60) })}
+          {fill(town ? p.card.driveTown : p.card.drive, { km: formatKm(route.km), town: town ?? '', time: p.duration(Math.floor(mins / 60), mins % 60) })}
         </p>
       )
     }
     case 'straight':
-      return <p className={`${box} bg-cream font-semibold`}>{fill(p.card.straight, { km: formatKm(route.km) })}</p>
+      return <p className={`${box} bg-cream font-semibold`}>{fill(town ? p.card.straightTown : p.card.straight, { km: formatKm(route.km), town: town ?? '' })}</p>
     case 'error':
       return <p className={`${box} bg-cream`}>{route.reason === 'denied' ? p.denied : p.unavailable}</p>
   }

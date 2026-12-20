@@ -8,6 +8,7 @@ import { useI18n } from '../i18n/context'
 import { about } from '../data/about'
 import { timeline } from '../lib/history'
 import { formatNewsDate, sourceHost, dateLocale } from '../lib/news'
+import { headOfficePlace } from '../lib/branches'
 import { contacts } from '../lib/site'
 
 export default function About() {
@@ -31,7 +32,7 @@ export default function About() {
           <SectionHeading id="story-title" eyebrow={a.story.eyebrow} title={a.story.title} accent={a.story.accent} />
           <dl className="grid gap-4 sm:grid-cols-2 lg:mb-14 lg:self-end">
             {[
-              [t.footer.headOffice, contacts.headOffice],
+              [t.footer.headOffice, headOfficePlace(t.util.hqPlace, lang)],
               [a.story.regulated, contacts.regulator],
             ].map(([k, v]) => (
               <div key={k} className="rounded-3xl border border-ink/10 bg-cream p-6">

@@ -1,3 +1,4 @@
+import { branchPhone } from '../../src/lib/branches'
 import { describe, expect, it } from 'vitest'
 import { branches } from '../../src/data/branches'
 import { contacts } from '../../src/data/contacts'
@@ -40,8 +41,10 @@ describe('Ask Taifa', () => {
   it('finds a branch by town name', () => {
     for (const b of branches.filter((x) => !/head office/i.test(x.name))) {
       const r = answer(`branch in ${b.town}`, 'en', monday10)
-      expect(r.text, b.town).toContain(b.phone)
+      expect(r.text, b.town).toContain(branchPhone(b))
+      if (b.street) expect(r.text, b.town).toContain(b.street)
     }
+    expect(answer('head office', 'en').text).toMatch(/New building in Nyeri, opened 21 Oct 2024/)
     expect(answer('naro moru', 'en').text).toContain('Naro Moru')
   })
 

@@ -3,12 +3,12 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router'
 import { BranchCard, OpenBadge } from '../components/branches/BranchCard'
 import BranchMap from '../components/branches/BranchMap'
-import { isHeadOffice, isPinned, type PinnedBranch, type RouteState } from '../components/branches/types'
+import { addressLine, branchPhone, isApprox, isHeadOffice, isPinned, type PinnedBranch, type RouteState } from '../components/branches/types'
 import { branches } from '../data/branches'
 import type { Branch } from '../data/types'
 import { useI18n } from '../i18n/context'
 import { fill } from '../lib/fmt'
-import { drivingRoute, formatKm, getPosition, haversineKm, nearest, type LatLng, type LocationError } from '../lib/geo'
+import { COARSE_METRES, drivingRoute, formatKm, getPosition, haversineKm, nearest, type LatLng, type LocationError, type Position } from '../lib/geo'
 import { nairobiNow, openStatus, weekSchedule } from '../lib/hours'
 import { contacts, telHref } from '../lib/site'
 
@@ -25,7 +25,7 @@ function useNairobiNow() {
   return now
 }
 
-type NearestState = { status: 'idle' } | { status: 'locating' } | { status: 'found'; name: string; km: number } | { status: 'error'; reason: LocationError }
+type NearestState = { status: 'idle' } | { status: 'locating' } | { status: 'found'; branch: Branch; km: number } | { status: 'error'; reason: LocationError }
 
 export default function Branches() {
   const { t } = useI18n()
@@ -35,7 +35,7 @@ export default function Branches() {
 
   const [query, setQuery] = useState('')
   const [selected, setSelected] = useState<Branch | null>(null)
-  const [you, setYou] = useState<LatLng | null>(null)
+  const [you, setYou] = useState<Position | null>(null)
   const [routes, setRoutes] = useState<Record<string, RouteState>>({})
   const [near, setNear] = useState<NearestState>({ status: 'idle' })
   const mapRef = useRef<HTMLDivElement>(null)
@@ -54,14 +54,14 @@ export default function Branches() {
 
   const q = query.trim().toLowerCase()
   const filtered = counties
-    .map(([county, list]) => [county, list.filter((b) => !q || [b.name, b.town, b.county, county].some((s) => s.toLowerCase().includes(q)))] as const)
+    .map(([county, list]) => [county, list.filter((b) => !q || [b.name, b.town, b.county, b.building, b.street, county].some((s) => s.toLowerCase().includes(q)))] as const)
     .filter(([, list]) => list.length > 0)
 
   const countyNames = counties.filter(([c]) => c !== p.countyUnknown).map(([c]) => c)
   const countyList = countyNames.length > 1 ? `${countyNames.slice(0, -1).join(', ')} ${p.and} ${countyNames.at(-1)}` : countyNames[0]
 
   // Location is asked for only after a tap, and remembered for the visit.
-  const ensurePosition = useCallback(async (): Promise<LatLng | LocationError> => {
+  const ensurePosition = useCallback(async (): Promise<Position | LocationError> => {
     if (you) return you
     try {
       const pos = await getPosition()
@@ -106,7 +106,7 @@ export default function Branches() {
     if (typeof pos === 'string') return setNear({ status: 'error', reason: pos })
     const hit = nearest(pos, pinned)
     if (!hit) return setNear({ status: 'idle' })
-    setNear({ status: 'found', name: hit.place.name, km: hit.km })
+    setNear({ status: 'found', branch: hit.place, km: hit.km })
     select(hit.place, true)
     void measure(hit.place, pos)
   }, [ensurePosition, measure, select])
@@ -132,6 +132,7 @@ export default function Branches() {
   }, [params, setParams, select])
 
   const selectedPinned = selected && isPinned(selected) ? selected : null
+  const coarse = Boolean(you && you.accuracy > COARSE_METRES)
 
   return (
     <>
@@ -163,7 +164,9 @@ export default function Branches() {
           </div>
           <p role="status" aria-live="polite" className="mt-4 max-w-2xl text-cream/90 empty:hidden">
             {near.status === 'locating' && p.locating}
-            {near.status === 'found' && fill(p.nearestFound, { name: near.name, km: formatKm(near.km) })}
+            {near.status === 'found' &&
+              fill(isApprox(near.branch) ? p.nearestFoundTown : p.nearestFound, { name: near.branch.name, town: near.branch.town, km: formatKm(near.km) })}
+            {near.status === 'found' && coarse && ` ${p.coarse}`}
             {near.status === 'error' && (near.reason === 'denied' ? p.denied : p.unavailable)}
           </p>
         </div>
@@ -185,6 +188,7 @@ export default function Branches() {
                     status={status}
                     today={now.day}
                     route={routes[selected.name]}
+                    coarse={coarse}
                     onMeasure={() => selectedPinned && measure(selectedPinned)}
                     onClose={() => setSelected(null)}
                   />
@@ -220,8 +224,8 @@ export default function Branches() {
                 </p>
               )}
               {filtered.map(([county, list]) => (
-                <section key={county} aria-labelledby={`county-${county}`}>
-                  <h2 id={`county-${county}`} className="mb-3 flex items-baseline justify-between text-sm font-bold tracking-[0.14em] text-lime-ink uppercase">
+                <section key={county} aria-labelledby={`county-${county.replace(/\W+/g, '-')}`}>
+                  <h2 id={`county-${county.replace(/\W+/g, '-')}`} className="mb-3 flex items-baseline justify-between text-sm font-bold tracking-[0.14em] text-lime-ink uppercase">
                     {county}
                     <span className="text-xs font-semibold tracking-normal text-ink/65 normal-case">{p.count(list.length)}</span>
                   </h2>
@@ -229,24 +233,27 @@ export default function Branches() {
                     {list.map((b) => {
                       const on = selected?.name === b.name
                       const hq = isHeadOffice(b)
+                      const phone = branchPhone(b)
+                      const where = addressLine(b) || (b.town !== b.name ? b.town : '')
+                      const sub = hq ? [p.card.headOffice, phone] : isPinned(b) ? [where, phone] : [where, p.card.callForDirections]
                       return (
                         <li key={b.name} className={`flex items-stretch overflow-hidden rounded-2xl border transition ${on ? 'border-forest bg-forest text-cream' : hq ? 'border-ink/10 bg-leaf' : 'border-ink/10 bg-paper hover:border-lime-ink'}`}>
                           <button type="button" aria-pressed={on} onClick={() => select(b, true)} className="flex min-h-16 flex-1 items-center gap-3 px-4 py-3 text-left">
                             <span className="flex-1">
                               <span className="block font-bold">{b.name}</span>
                               <span className={`block text-sm ${on ? 'text-cream/80' : 'text-ink/70'}`}>
-                                {hq ? `${p.card.headOffice} · ${b.phone}` : isPinned(b) ? (b.town !== b.name ? `${b.town} · ${b.phone}` : b.phone) : p.card.callForDirections}
+                                {sub.filter(Boolean).join(' · ')}
                               </span>
                             </span>
                             <CaretRight size={16} weight="bold" aria-hidden className={on ? 'text-lime' : 'text-ink/40'} />
                           </button>
                           <a
-                            href={telHref(b.phone)}
+                            href={telHref(phone)}
                             className={`grid w-14 shrink-0 place-items-center border-l ${on ? 'border-cream/15 text-lime hover:bg-forest-3' : 'border-ink/10 text-lime-ink hover:bg-leaf'}`}
                           >
                             <Phone weight="duotone" size={20} aria-hidden />
                             <span className="sr-only">
-                              {p.card.call} {b.name}, {b.phone}
+                              {p.card.call} {b.name}, {phone}
                             </span>
                           </a>
                         </li>

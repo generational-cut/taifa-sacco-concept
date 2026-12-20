@@ -1,9 +1,10 @@
 import type { Branch } from '../../data/types'
 import type { LocationError } from '../../lib/geo'
 
+export { addressLine, branchDirections, branchPhone, isApprox, isHeadOffice } from '../../lib/branches'
+
 export type PinnedBranch = Branch & { lat: number; lng: number }
 export const isPinned = (b: Branch): b is PinnedBranch => b.lat !== null && b.lng !== null
-export const isHeadOffice = (b: Branch) => /head office/i.test(b.name)
 
 export type RouteState =
   | { status: 'locating' | 'measuring' }

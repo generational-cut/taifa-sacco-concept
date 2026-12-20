@@ -1,6 +1,7 @@
 import { FacebookLogo, XLogo } from '@phosphor-icons/react'
 import { Link } from 'react-router'
 import { useI18n } from '../i18n/context'
+import { headOfficePlace } from '../lib/branches'
 import { footerNav } from '../lib/nav'
 import { contacts, telHref } from '../lib/site'
 import { Logo } from './Logo'
@@ -9,7 +10,7 @@ const heading = 'mb-3 text-sm font-bold uppercase tracking-wider text-lime-light
 const link = 'inline-flex min-h-11 items-center hover:text-lime-light underline-offset-4 hover:underline'
 
 export function Footer() {
-  const { t } = useI18n()
+  const { t, lang } = useI18n()
   const { hours } = contacts
 
   return (
@@ -39,7 +40,7 @@ export function Footer() {
             <h2 className={heading}>{t.footer.visit}</h2>
             <address className="space-y-1 not-italic">
               <p className="font-semibold">{t.footer.headOffice}</p>
-              <p>{contacts.headOffice}</p>
+              <p>{headOfficePlace(t.util.hqPlace, lang)}</p>
               <p>{contacts.poBox}</p>
             </address>
             <p className="mt-3 text-sm text-cream/85">

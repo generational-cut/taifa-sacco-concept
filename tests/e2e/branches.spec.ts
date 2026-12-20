@@ -15,9 +15,37 @@ test("tapping a branch in the list opens its card", async ({ page }) => {
   await page.getByRole("button", { name: /^Karatina\s/ }).click();
   const card = page.getByRole("article");
   await expect(card.getByRole("heading", { name: "Karatina" })).toBeVisible();
-  await expect(card.getByRole("link", { name: /Call 0733 120 652/ })).toHaveAttribute("href", "tel:+254733120652");
-  await expect(card.getByRole("link", { name: /Directions/ })).toHaveAttribute("href", /google\.com\/maps\/dir\/\?api=1&destination=-0\.4836,37\.127/);
+  await expect(card.getByRole("link", { name: /Call the branch 0733 120 652/ })).toHaveAttribute("href", "tel:+254733120652");
+  // A town-centre pin: Google Maps searches for the branch instead of routing to the town centre.
+  await expect(card.getByText("Approximate location")).toBeVisible();
+  await expect(card.getByRole("link", { name: /Directions/ })).toHaveAttribute("href", "https://www.google.com/maps/dir/?api=1&destination=Taifa%20Sacco%2C%20Karatina");
   await expect(card.getByText(/Open now|Closed/).first()).toBeVisible();
+});
+
+test("cards and the list show building and street, flagged to confirm", async ({ page }) => {
+  await page.goto("/branches");
+  await expect(page.getByRole("button", { name: /^Nairobi\s/ })).toContainText("Aghro House, Moi Avenue");
+  await page.getByRole("button", { name: /^Nyeri\s/ }).click();
+  const card = page.getByRole("article");
+  await expect(card.getByText("NCU Building, Gakere Road, Nyeri, Nyeri")).toBeVisible();
+  await expect(card.getByText("Confirm with Taifa")).toBeVisible();
+  await expect(card.getByText(/no direct number is published/i)).toBeVisible();
+});
+
+test("the new head office has no pin and says call for directions, with its source", async ({ page }) => {
+  await page.goto("/branches");
+  await page.getByRole("button", { name: /^Head Office\s/ }).click();
+  const card = page.getByRole("article");
+  await expect(card.getByText("New building in Nyeri, opened 21 Oct 2024")).toBeVisible();
+  await expect(card.getByText("Call for directions")).toBeVisible();
+  await expect(card.getByRole("link", { name: "mountkenyatimes.co.ke" })).toBeVisible();
+  await expect(page.locator(".leaflet-marker-icon[title='Head Office']")).toHaveCount(0);
+});
+
+test("a branch with no county is listed under County to confirm", async ({ page }) => {
+  await page.goto("/branches");
+  const group = page.getByRole("region", { name: /County to confirm/ });
+  await expect(group.getByRole("button", { name: /^Kimahuri\s/ })).toBeVisible();
 });
 
 test("tapping a pin opens its card", async ({ page }) => {
@@ -66,15 +94,30 @@ test.describe("with location", () => {
     );
     await page.goto("/branches");
     await page.getByRole("button", { name: "Nearest branch" }).click();
-    await expect(page.getByRole("status").filter({ hasText: "Nearest branch: Karatina" })).toBeVisible();
-    await expect(page.getByRole("article").getByText("12 km by road, about 25 min")).toBeVisible();
+    await expect(page.getByRole("status").filter({ hasText: /Nearest branch: Karatina, about [\d.]+ km to Karatina centre in a straight line/ })).toBeVisible();
+    await expect(page.getByRole("article").getByText("About 12 km by road to Karatina centre, about 25 min.")).toBeVisible();
+    await expect(page.getByText(/Your location is approximate/)).toHaveCount(0);
   });
 
   test("keeps working when OSRM is down", async ({ page }) => {
     await page.route("**/router.project-osrm.org/**", (route) => route.abort());
     await page.goto("/branches?nearest=1");
     await expect(page.getByRole("article").getByRole("heading", { name: "Karatina" })).toBeVisible();
-    await expect(page.getByRole("article").getByText(/in a straight line/)).toBeVisible();
+    await expect(page.getByRole("article").getByText(/in a straight line to Karatina centre/)).toBeVisible();
     await expect(page).toHaveURL(/\/branches$/);
+  });
+});
+
+test.describe("with a coarse location", () => {
+  test.use({ geolocation: { ...nearKaratina, accuracy: 5000 }, permissions: ["geolocation"] });
+
+  test("says the location is approximate", async ({ page }) => {
+    await page.route("**/router.project-osrm.org/**", (route) =>
+      route.fulfill({ json: { code: "Ok", routes: [{ distance: 12_345, duration: 1_500 }] } }),
+    );
+    await page.goto("/branches");
+    await page.getByRole("button", { name: "Nearest branch" }).click();
+    await expect(page.getByRole("status").filter({ hasText: "Your location is approximate. Try on your phone with GPS on." })).toBeVisible();
+    await expect(page.getByRole("article").getByText("Your location is approximate. Try on your phone with GPS on.")).toBeVisible();
   });
 });

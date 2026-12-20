@@ -4,6 +4,7 @@ import { partners } from '../data/partners'
 import { products } from '../data/products'
 import { en, type Strings } from '../i18n/en'
 import { sw } from '../i18n/sw'
+import { addressLine, branchPhone, headOfficePlace, isHeadOffice } from './branches'
 import { fill } from './fmt'
 import { hhmm, nairobiNow, openStatus, weekSchedule } from './hours'
 import { formatKsh, reducingBalance } from './loan'
@@ -80,7 +81,8 @@ export function answer(message: string, siteLang: Lang = 'en', now = nairobiNow(
   const lang = detectLang(message, siteLang)
   const s = (lang === 'sw' ? sw : en).chat
   const r = s.replies
-  const hq = branches.find((b) => /head office/i.test(b.name))
+  const hqPlace = headOfficePlace((lang === 'sw' ? sw : en).util.hqPlace, lang)
+  const hq = branches.find(isHeadOffice)
   const reply = (text: string, links: ChatLink[] = [], warning = false): Reply => ({ lang, text, links, warning })
 
   // 1. Never share a PIN, password or OTP. Always answered first, whatever else the message asks.
@@ -111,9 +113,10 @@ export function answer(message: string, siteLang: Lang = 'en', now = nairobiNow(
   // 4. A branch named by town.
   const branch = branchIn(message)
   if (branch) {
-    const text = /head office/i.test(branch.name)
-      ? fill(r.headOffice, { address: contacts.headOffice, pobox: contacts.poBox, phone: branch.phone })
-      : fill(r.branch, { name: branch.name, town: branch.town, county: branch.county, phone: branch.phone })
+    const place = [addressLine(branch), branch.town, branch.county && fill(r.county, { county: branch.county })].filter(Boolean).join(', ')
+    const text = isHeadOffice(branch)
+      ? fill(r.headOffice, { address: hqPlace, pobox: contacts.poBox, phone: branchPhone(branch) })
+      : fill(r.branch, { name: branch.name, place, phone: branchPhone(branch) })
     return reply(text, [{ key: 'branches', to: `/branches?branch=${encodeURIComponent(branch.name)}` }])
   }
 
@@ -152,7 +155,7 @@ export function answer(message: string, siteLang: Lang = 'en', now = nairobiNow(
     ])
   }
   if (has(/\b(phone|call|contact|number|talk|simu|wasiliana|address|office|ofisi|email)\b/i, message))
-    return reply(fill(r.contact, { phones: contacts.phones.join(' / '), address: contacts.headOffice, pobox: contacts.poBox }), [
+    return reply(fill(r.contact, { phones: contacts.phones.join(' / '), address: hqPlace, pobox: contacts.poBox }), [
       { key: 'contact', to: '/contact' },
     ])
 
