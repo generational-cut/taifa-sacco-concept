@@ -1,10 +1,9 @@
-import { ArrowRight } from '@phosphor-icons/react'
 import { useRef, useState, type KeyboardEvent } from 'react'
-import { Link } from 'react-router'
 import { products } from '../../data/products'
 import { useI18n } from '../../i18n/context'
 import { iconFor } from '../products/catalog'
 import { PhotoCard } from '../products/ProductCard'
+import { DetailsButton, ProductLine } from '../products/ProductDetails'
 import { SectionHeading } from './SectionHeading'
 
 const groups = ['savings', 'loans', 'insurance'] as const
@@ -65,7 +64,7 @@ export function ProductTabs() {
           {products[active].map((name, i) => {
             const I = iconFor(name, active)
             const feature = i === 0
-            if (withPhotos) return <PhotoCard key={name} name={name} icon={I} tag={t.home.products.tags[active]} cta={t.home.products.cardCta} feature={feature} />
+            if (withPhotos) return <PhotoCard key={name} name={name} icon={I} tag={t.home.products.tags[active]} feature={feature} />
             return (
               <li
                 key={name}
@@ -79,15 +78,13 @@ export function ProductTabs() {
                 <span className={`text-xs font-bold tracking-[0.14em] uppercase ${feature ? 'text-lime-light' : 'text-ink/65'}`}>
                   {t.home.products.tags[active]}
                 </span>
-                <h3 className="text-lg font-bold tracking-tight sm:flex-1 sm:text-xl">{name}</h3>
-                <Link
-                  to="/products"
-                  className={`-my-1 inline-flex min-h-11 items-center gap-2 self-start text-sm font-bold ${feature ? 'text-lime-light' : 'text-lime-ink'}`}
-                >
-                  {t.home.products.cardCta}
-                  <ArrowRight weight="bold" size={15} aria-hidden className="transition-transform group-hover:translate-x-1" />
-                  <span className="sr-only">: {name}</span>
-                </Link>
+                <h3 className="text-lg font-bold tracking-tight sm:text-xl">{name}</h3>
+                <ProductLine name={name} className={`col-start-2 text-sm sm:flex-1 ${feature ? 'text-cream/80' : 'text-ink/75'}`} />
+                <DetailsButton
+                  name={name}
+                  icon={I}
+                  className={`col-start-2 -my-1 inline-flex min-h-11 items-center gap-2 self-start text-sm font-bold ${feature ? 'text-lime-light' : 'text-lime-ink'}`}
+                />
               </li>
             )
           })}

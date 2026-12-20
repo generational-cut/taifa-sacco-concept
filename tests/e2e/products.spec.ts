@@ -28,3 +28,29 @@ test('home calculator links to the full one', async ({ page }) => {
   await page.getByRole('link', { name: 'Open the full calculator' }).click()
   await expect(page).toHaveURL(/\/products#calculator$/)
 })
+
+test('every product card has a one-line description and a details panel with its source', async ({ page }) => {
+  const { productDetails } = await import('../../src/data/product-details')
+  const { products } = await import('../../src/data/products')
+  // Every product in the data has an entry, and every description is 12 words at most.
+  for (const name of Object.values(products).flat()) {
+    expect(productDetails[name], name).toBeDefined()
+    expect(productDetails[name].description.split(/\s+/).filter(Boolean).length, name).toBeLessThanOrEqual(12)
+  }
+  await page.goto('/products')
+  await expect(page.getByText('Details at your branch', { exact: true })).toHaveCount(0)
+  const eagle = page.locator('li', { has: page.getByRole('heading', { name: "Eagle's Account" }) })
+  await expect(eagle.getByText(productDetails["Eagle's Account"].description)).toBeVisible()
+  await eagle.getByRole('button', { name: /See details/ }).click()
+  const panel = page.getByRole('dialog', { name: "Eagle's Account" })
+  await expect(panel.getByText('Students in colleges and secondary schools')).toBeVisible()
+  await expect(panel.getByText('Confirmed at your branch')).toBeVisible()
+  await expect(panel.getByRole('link', { name: /eagles-accountfor-students/ })).toHaveAttribute('href', 'https://taifasacco.coop/eagles-accountfor-students/')
+  await page.keyboard.press('Escape')
+  await expect(panel).toHaveCount(0)
+  await expect(eagle.getByRole('button', { name: /See details/ })).toBeFocused()
+
+  // No published description: "Ask at any branch".
+  const piggy = page.locator('li', { has: page.getByRole('heading', { name: 'Taifa Piggy Bank' }) })
+  await expect(piggy.getByText('Ask at any branch')).toBeVisible()
+})

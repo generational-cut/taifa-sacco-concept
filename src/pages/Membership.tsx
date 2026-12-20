@@ -167,9 +167,15 @@ export default function Membership() {
           {membership && (
             <p className="mt-6 text-sm text-ink/70">
               {m.source}:{' '}
-              <a href={membership.source} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1 font-semibold text-lime-ink underline underline-offset-2">
-                {sourceHost(membership.source)} <ArrowUpRight weight="bold" size={13} aria-hidden />
-              </a>
+              {(membership.sources ?? [membership.source]).map((url, i) => (
+                <span key={url}>
+                  {i > 0 && ' · '}
+                  <a href={url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1 font-semibold text-lime-ink underline underline-offset-2">
+                    {sourceHost(url)}
+                    {new URL(url).pathname.replace(/\/$/, '')} <ArrowUpRight weight="bold" size={13} aria-hidden />
+                  </a>
+                </span>
+              ))}
             </p>
           )}
 

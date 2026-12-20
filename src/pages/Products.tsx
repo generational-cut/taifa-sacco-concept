@@ -5,6 +5,7 @@ import { LoanCalculator } from '../components/loan/LoanCalculator'
 import { PageHero } from '../components/PageHero'
 import { iconFor, type ProductGroup } from '../components/products/catalog'
 import { PhotoCard, ProductCard } from '../components/products/ProductCard'
+import { productDetails } from '../data/product-details'
 import { news } from '../data/news'
 import { products } from '../data/products'
 import { useI18n } from '../i18n/context'
@@ -16,7 +17,6 @@ export default function Products() {
   const { t, lang } = useI18n()
   const p = t.productsPage
   const tags = t.home.products.tags
-  const cta = t.home.products.cardCta
   // A loan rule reported in the press, shown with its source (only if it is in src/data/news).
   const shareNews = news.find((n) => /share capital/i.test(n.title))
 
@@ -42,7 +42,7 @@ export default function Products() {
           <SectionHeading id="savings-title" eyebrow={p.savings.eyebrow} title={p.savings.title} accent={p.savings.accent} lead={p.savings.lead} />
           <ul className="-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-4 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4">
             {products.savings.map((name, i) => (
-              <PhotoCard key={name} name={name} icon={iconFor(name, 'savings')} tag={tags.savings} cta={cta} feature={i === 0} to="/branches" />
+              <PhotoCard key={name} name={name} icon={iconFor(name, 'savings')} tag={tags.savings} feature={i === 0} />
             ))}
           </ul>
         </div>
@@ -75,7 +75,7 @@ export default function Products() {
           )}
           <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {products.loans.map((name) => (
-              <ProductCard key={name} name={name} icon={iconFor(name, 'loans')} tag={tags.loans} cta={cta} to="/branches" />
+              <ProductCard key={name} name={name} icon={iconFor(name, 'loans')} tag={tags.loans} />
             ))}
           </ul>
         </div>
@@ -87,7 +87,7 @@ export default function Products() {
           <SectionHeading id="insurance-title" eyebrow={p.insurance.eyebrow} title={p.insurance.title} accent={p.insurance.accent} lead={p.insurance.lead} dark />
           <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {products.insurance.map((name) => (
-              <ProductCard key={name} name={name} icon={iconFor(name, 'insurance')} tag={tags.insurance} cta={cta} to="/branches" dark />
+              <ProductCard key={name} name={name} icon={iconFor(name, 'insurance')} tag={tags.insurance} dark />
             ))}
           </ul>
         </div>
@@ -107,6 +107,7 @@ export default function Products() {
                   <span>
                     <span className="block text-xs font-bold tracking-[0.14em] text-ink/65 uppercase">{tags.digital}</span>
                     <span className="block text-lg font-bold tracking-tight">{name}</span>
+                    <span className="block text-sm text-ink/75">{productDetails[name]?.description || t.home.products.details.ask}</span>
                   </span>
                 </li>
               )

@@ -8,6 +8,8 @@ export type Membership = {
   fees: { label: string; amount: string }[]
   documents: { group: string; items: string[] }[]
   source: string
+  /** Every page the data came from, when there is more than one. */
+  sources?: string[]
 }
 
 const found = import.meta.glob<{ membership: Membership }>('../data/membership.ts', { eager: true })

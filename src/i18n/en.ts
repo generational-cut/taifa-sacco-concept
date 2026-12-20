@@ -108,7 +108,17 @@ export const en = {
       tabsLabel: 'Product groups',
       tabs: { savings: 'Save (FOSA)', loans: 'Borrow (BOSA)', insurance: 'Insure' },
       tags: { savings: 'Savings account', loans: 'Loan', insurance: 'Insurance cover', digital: 'Channel' },
-      cardCta: 'Details at your branch',
+      cardCta: 'See details',
+      details: {
+        who: "Who it's for",
+        rates: 'Rates and fees',
+        pending: 'Confirmed at your branch',
+        ask: 'Ask at any branch',
+        source: 'Source',
+        noSource: 'Not described on taifasacco.coop yet.',
+        close: 'Close details',
+        branch: 'Find a branch',
+      },
       all: 'See all products',
     },
 

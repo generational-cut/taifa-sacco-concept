@@ -1,11 +1,11 @@
-import { ArrowRight, type Icon } from '@phosphor-icons/react'
-import { Link } from 'react-router'
+import type { Icon } from '@phosphor-icons/react'
 import { productPhoto } from '../../lib/photos'
+import { DetailsButton, ProductLine } from './ProductDetails'
 
-// Savings card: rounded 16:10 photo on top, then icon, label, title and link.
+// Savings card: rounded 16:10 photo on top, then icon, label, title, one line and "See details".
 export function PhotoCard({
-  name, icon: I, tag, cta, feature, to = '/products', width = 'w-[78%] shrink-0 snap-start sm:w-auto',
-}: { name: string; icon: Icon; tag: string; cta: string; feature: boolean; to?: string; width?: string }) {
+  name, icon: I, tag, feature, width = 'w-[78%] shrink-0 snap-start sm:w-auto',
+}: { name: string; icon: Icon; tag: string; feature: boolean; width?: string }) {
   const p = productPhoto(name)
   return (
     <li
@@ -43,21 +43,20 @@ export function PhotoCard({
           </span>
           {tag}
         </span>
-        <h3 className="flex-1 text-lg font-bold tracking-tight sm:text-xl">{name}</h3>
-        <Link to={to} className={`-my-1 inline-flex min-h-11 items-center gap-2 self-start text-sm font-bold ${feature ? 'text-lime-light' : 'text-lime-ink'}`}>
-          {cta}
-          <ArrowRight weight="bold" size={15} aria-hidden className="transition-transform group-hover:translate-x-1" />
-          <span className="sr-only">: {name}</span>
-        </Link>
+        <h3 className="text-lg font-bold tracking-tight sm:text-xl">{name}</h3>
+        <ProductLine name={name} className={`flex-1 text-sm ${feature ? 'text-cream/80' : 'text-ink/75'}`} />
+        <DetailsButton
+          name={name}
+          icon={I}
+          className={`-my-1 inline-flex min-h-11 items-center gap-2 self-start text-sm font-bold ${feature ? 'text-lime-light' : 'text-lime-ink'}`}
+        />
       </div>
     </li>
   )
 }
 
-// Plain card for loans, insurance and channels: icon tile, label, name, link.
-export function ProductCard({
-  name, icon: I, tag, cta, to, dark = false,
-}: { name: string; icon: Icon; tag: string; cta: string; to: string; dark?: boolean }) {
+// Plain card for loans and insurance: icon tile, label, name, one line and "See details".
+export function ProductCard({ name, icon: I, tag, dark = false }: { name: string; icon: Icon; tag: string; dark?: boolean }) {
   return (
     <li
       className={`group relative flex flex-col gap-3 rounded-3xl border p-6 transition duration-300 hover:-translate-y-1 ${
@@ -68,12 +67,13 @@ export function ProductCard({
         <I weight="duotone" size={26} aria-hidden />
       </span>
       <span className={`text-xs font-bold tracking-[0.14em] uppercase ${dark ? 'text-lime-light' : 'text-ink/65'}`}>{tag}</span>
-      <h3 className="flex-1 text-lg font-bold tracking-tight sm:text-xl">{name}</h3>
-      <Link to={to} className={`-my-1 inline-flex min-h-11 items-center gap-2 self-start text-sm font-bold ${dark ? 'text-lime-light' : 'text-lime-ink'}`}>
-        {cta}
-        <ArrowRight weight="bold" size={15} aria-hidden className="transition-transform group-hover:translate-x-1" />
-        <span className="sr-only">: {name}</span>
-      </Link>
+      <h3 className="text-lg font-bold tracking-tight sm:text-xl">{name}</h3>
+      <ProductLine name={name} className={`flex-1 text-sm ${dark ? 'text-cream/80' : 'text-ink/75'}`} />
+      <DetailsButton
+        name={name}
+        icon={I}
+        className={`-my-1 inline-flex min-h-11 items-center gap-2 self-start text-sm font-bold ${dark ? 'text-lime-light' : 'text-lime-ink'}`}
+      />
     </li>
   )
 }

@@ -110,7 +110,17 @@ export const sw: Strings = {
       tabsLabel: 'Makundi ya huduma',
       tabs: { savings: 'Weka akiba (FOSA)', loans: 'Kopa (BOSA)', insurance: 'Bima' },
       tags: { savings: 'Akaunti ya akiba', loans: 'Mkopo', insurance: 'Bima', digital: 'Njia ya huduma' },
-      cardCta: 'Maelezo katika tawi lako',
+      cardCta: 'Angalia maelezo',
+      details: {
+        who: 'Ni kwa ajili ya nani',
+        rates: 'Riba na ada',
+        pending: 'Inathibitishwa katika tawi lako',
+        ask: 'Uliza katika tawi lolote',
+        source: 'Chanzo',
+        noSource: 'Bado haijaelezwa kwenye taifasacco.coop.',
+        close: 'Funga maelezo',
+        branch: 'Tafuta tawi',
+      },
       all: 'Angalia huduma zote',
     },
 
