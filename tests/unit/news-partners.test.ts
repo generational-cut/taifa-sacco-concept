@@ -27,3 +27,13 @@ describe('partnerLink', () => {
     expect(partnerLink('Somebody else')).toBeUndefined()
   })
 })
+
+import { products } from '../../src/data/products'
+import { iconFor } from '../../src/components/products/catalog'
+
+describe('product icons', () => {
+  it('gives every savings product its own icon', () => {
+    const icons = products.savings.map((n) => iconFor(n, 'savings'))
+    expect(new Set(icons).size).toBe(products.savings.length)
+  })
+})

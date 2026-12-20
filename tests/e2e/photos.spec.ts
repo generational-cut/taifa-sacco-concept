@@ -1,5 +1,7 @@
 import { expect, test } from '@playwright/test'
 import { photoCredits } from '../../src/data/photo-credits'
+import { products } from '../../src/data/products'
+import { productPhoto } from '../../src/lib/photos'
 
 test('home loads images only from this site (and no hotlinks)', async ({ page }) => {
   const outside: string[] = []
@@ -8,7 +10,7 @@ test('home loads images only from this site (and no hotlinks)', async ({ page })
   })
   await page.goto('/')
   await page.locator('#product-panel img').first().scrollIntoViewIfNeeded()
-  await expect(page.locator('#product-panel img[src^="/photos/product-"]')).toHaveCount(3)
+  await expect(page.locator('#product-panel img[src^="/photos/product-"]')).toHaveCount(products.savings.filter((n) => productPhoto(n)).length)
   expect(outside).toEqual([])
 })
 

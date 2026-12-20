@@ -35,7 +35,8 @@ describe('self-hosted photos', () => {
 
   it('maps product photos only to real savings products', () => {
     const withPhoto = products.savings.filter((n) => productPhoto(n))
-    expect(withPhoto).toEqual(expect.arrayContaining(['Holiday', 'Fixed Deposit', 'Institution/Company']))
+    expect(withPhoto).toEqual(expect.arrayContaining(['Holiday', 'Fixed Deposit']))
+    for (const n of withPhoto) expect(() => photo(productPhoto(n)!.id)).not.toThrow()
     expect(productPhoto('Not a product')).toBeUndefined()
   })
 })

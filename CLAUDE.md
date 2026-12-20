@@ -17,8 +17,10 @@ Project: concept website for Taifa DT Sacco, Nyeri, Kenya. Full spec: the "Taifa
    Lime leads; black for dark sections; red for small accents (label dots, the rule before the promise). Cream, paper, gold and tint are supporting colours.
    Motto: "Your Sacco for all seasons" (contacts.tagline) is the home headline and runs in the lime band above the
    footer on every page; the promise (contacts.promise) sits under it.
-   Logo files: public/brand/ (header uses taifa-mark-*, footer taifa-logo-*); favicons public/favicon-32.png and
-   public/apple-touch-icon.png. Never redraw or recolour the logo.
+   Logo files: public/brand/. Header and footer use the 3D brand logo chosen by the project owner (Dec 2026):
+   taifa-3d-mark-* (header) and taifa-3d-lockup-* (footer), cropped from taifa-3d-logo.png, which is also the
+   Home/About showcase and the og:image. Favicons stay on the flat logo (public/favicon-32.png,
+   public/apple-touch-icon.png). Never redraw or recolour either logo.
 5. Mobile-first (390 px), WCAG AA, 44 px tap targets, reduced motion respected, English + Kiswahili strings.
 6. Licensed stock photos of people are allowed with credits; never use photos of real Taifa members or staff without
    written consent. So leaders use monogram cards, and stories with consent=false show only the press headline and link.

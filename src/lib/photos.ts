@@ -30,7 +30,6 @@ export const photos = {
 const productPhotoIds: Record<string, string> = {
   Holiday: 'product-holiday',
   'Fixed Deposit': 'product-fixed-deposit',
-  'Institution/Company': 'product-institution',
 }
 
 export const productPhoto = (name: string): Photo | undefined => {

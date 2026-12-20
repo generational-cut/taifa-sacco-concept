@@ -149,24 +149,5 @@ export const photoCredits: PhotoCredit[] = [
     "site": "Wikimedia Commons",
     "changes": "cropped, converted to WebP",
     "usedFor": "Fixed Deposit account card"
-  },
-  {
-    "id": "product-institution",
-    "base": "/photos/product-institution",
-    "widths": [
-      480,
-      800
-    ],
-    "width": 800,
-    "height": 500,
-    "alt": "The entrance of a girls’ high school in Nyeri County",
-    "title": "Bishop Gatimu Girls in Nyeri County",
-    "author": "Queen Asali",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Bishop_Gatimu_Girls_in_Nyeri_County.jpg",
-    "site": "Wikimedia Commons",
-    "changes": "cropped, converted to WebP",
-    "usedFor": "Institution/Company account card"
   }
 ];
