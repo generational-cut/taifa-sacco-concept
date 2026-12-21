@@ -1,8 +1,7 @@
-import { CaretRight, Crosshair, MagnifyingGlass, Phone } from '@phosphor-icons/react'
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { CaretRight, Crosshair, MagnifyingGlass, MapTrifold, Phone } from '@phosphor-icons/react'
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router'
 import { BranchCard, OpenBadge } from '../components/branches/BranchCard'
-import BranchMap from '../components/branches/BranchMap'
 import { branchPhone, callsHeadOffice, isApprox, isHeadOffice, isPinned, placeLine, type PinnedBranch, type RouteState } from '../components/branches/types'
 import { branches } from '../data/branches'
 import type { Branch } from '../data/types'
@@ -28,6 +27,10 @@ function useNairobiNow() {
 
 type NearestState = { status: 'idle' } | { status: 'locating' } | { status: 'found'; branch: Branch; km: number } | { status: 'error'; reason: LocationError }
 
+// Leaflet (about 45 KB gzipped) loads only when the map is wanted: it nears the screen, a branch is picked,
+// or "Nearest branch" is pressed. The list, search and call buttons work before it arrives.
+const BranchMap = lazy(() => import('../components/branches/BranchMap'))
+
 export default function Branches() {
   const { t } = useI18n()
   const p = t.branchesPage
@@ -40,6 +43,14 @@ export default function Branches() {
   const [routes, setRoutes] = useState<Record<string, RouteState>>({})
   const [near, setNear] = useState<NearestState>({ status: 'idle' })
   const mapRef = useRef<HTMLDivElement>(null)
+  const [wantMap, setWantMap] = useState(() => !('IntersectionObserver' in window))
+  useEffect(() => {
+    const el = mapRef.current
+    if (wantMap || !el) return
+    const io = new IntersectionObserver((entries) => entries.some((e) => e.isIntersecting) && setWantMap(true), { rootMargin: '300px 0px' })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [wantMap])
   const [params, setParams] = useSearchParams()
 
   const counties = useMemo(() => {
@@ -95,6 +106,7 @@ export default function Branches() {
 
   const select = useCallback((b: Branch, scroll = false) => {
     setSelected(b)
+    setWantMap(true)
     if (scroll && !window.matchMedia('(min-width: 1024px)').matches) {
       const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches
       mapRef.current?.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' })
@@ -175,12 +187,18 @@ export default function Branches() {
 
       <section className="bg-paper py-8 lg:py-12">
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-6 px-4 sm:px-6 lg:grid-cols-[minmax(0,24rem)_minmax(0,1fr)]">
-          {/* Map and card: first on phones, right-hand side on desktop. */}
-          <div ref={mapRef} className="scroll-mt-28 lg:order-2">
+          {/* Map and card: after the list on phones, right-hand side on desktop. */}
+          <div ref={mapRef} className="order-2 scroll-mt-28">
             {/* isolate: keeps Leaflet's z-indexes below the sticky header. */}
             <div className="relative isolate">
               <div className={`${selected ? 'h-[38svh] min-h-64' : 'h-[58svh] min-h-80'} overflow-hidden rounded-3xl border border-ink/10 shadow-[0_30px_60px_-30px_rgb(14_19_13/0.35)] transition-[height] duration-300 lg:h-[46rem]`}>
-                <BranchMap branches={pinned} selected={selectedPinned} onSelect={(b) => select(b)} you={you} youLabel={p.you} label={p.mapLabel} />
+                {wantMap ? (
+                  <Suspense fallback={<MapWaiting label={p.mapLoading} />}>
+                    <BranchMap branches={pinned} selected={selectedPinned} onSelect={(b) => select(b)} you={you} youLabel={p.you} label={p.mapLabel} />
+                  </Suspense>
+                ) : (
+                  <MapWaiting label={p.showMap} onShow={() => setWantMap(true)} />
+                )}
               </div>
               {selected && (
                 <div className="mt-4 lg:absolute lg:top-4 lg:right-4 lg:z-[1000] lg:mt-0 lg:max-h-[calc(100%-2rem)] lg:w-[25rem] lg:overflow-y-auto lg:rounded-3xl">
@@ -198,7 +216,7 @@ export default function Branches() {
             </div>
           </div>
 
-          <div className="lg:order-1 lg:h-[46rem] lg:overflow-y-auto lg:pr-2">
+          <div className="order-1 lg:h-[46rem] lg:overflow-y-auto lg:pr-2">
             <label htmlFor="branch-search" className="text-sm font-bold">
               {p.searchLabel}
             </label>
@@ -269,5 +287,22 @@ export default function Branches() {
         </div>
       </section>
     </>
+  )
+}
+
+/** Holds the map's place until Leaflet arrives; a button loads it straight away. */
+function MapWaiting({ label, onShow }: { label: string; onShow?: () => void }) {
+  return (
+    <div className="grid size-full place-items-center bg-tint">
+      {onShow ? (
+        <button type="button" onClick={onShow} className="inline-flex min-h-12 items-center gap-2 rounded-full bg-forest px-6 font-bold text-cream transition hover:bg-forest-3">
+          <MapTrifold weight="duotone" size={20} aria-hidden /> {label}
+        </button>
+      ) : (
+        <p role="status" className="inline-flex items-center gap-2 font-semibold text-ink/75">
+          <MapTrifold weight="duotone" size={20} aria-hidden /> {label}
+        </p>
+      )}
+    </div>
   )
 }

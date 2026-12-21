@@ -269,6 +269,8 @@ export const sw: Strings = {
     coarse: 'Mahali ulipo ni kwa makadirio. Jaribu kwenye simu yako GPS ikiwa imewashwa.',
     denied: 'Huduma ya mahali imezimwa kwa tovuti hii, kwa hivyo hatuwezi kupima umbali. Chagua tawi kwenye orodha au upige simu.',
     unavailable: 'Hatukuweza kupata mahali ulipo. Jaribu tena, au chagua tawi kwenye orodha.',
+    showMap: 'Onyesha ramani',
+    mapLoading: 'Ramani inapakia…',
     searchLabel: 'Tafuta matawi',
     searchPlaceholder: 'Tawi, mji au kaunti',
     noResults: 'Hakuna tawi linalolingana na "{q}". Jaribu jina la mji, au piga simu makao makuu kwa {phone}.',

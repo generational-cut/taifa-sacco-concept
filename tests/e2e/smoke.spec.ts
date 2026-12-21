@@ -36,7 +36,21 @@ test("home shows the real Paybill from src/data", async ({ page }) => {
   await expect(page.getByText(String(contacts.paybill)).first()).toBeVisible();
 });
 
-test("branches page shows the map", async ({ page }) => {
+test("branches page shows the map once it nears the screen", async ({ page }) => {
   await page.goto("/branches");
+  await page.locator(".leaflet-container").or(page.getByRole("button", { name: "Show the map" })).first().scrollIntoViewIfNeeded();
   await expect(page.locator(".leaflet-container")).toBeVisible();
+});
+
+test("on phones the branch list comes first and Leaflet waits until wanted", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "phone layout only");
+  const leaflet: string[] = [];
+  page.on("request", (r) => /\/assets\/pin-.*\.js$/.test(r.url()) && leaflet.push(r.url()));
+  await page.goto("/branches");
+  await page.waitForLoadState("networkidle");
+  expect(leaflet).toEqual([]);
+  await expect(page.locator(".leaflet-container")).toHaveCount(0);
+  await page.getByRole("button", { name: "Show the map" }).click();
+  await expect(page.locator(".leaflet-container")).toBeVisible();
+  expect(leaflet.length).toBe(1);
 });

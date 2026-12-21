@@ -189,6 +189,8 @@ export const en = {
     coarse: 'Your location is approximate. Try on your phone with GPS on.',
     denied: "Location is turned off for this site, so we can't measure distance. Pick a branch from the list or call it instead.",
     unavailable: "We couldn't get your location. Try again, or pick a branch from the list.",
+    showMap: 'Show the map',
+    mapLoading: 'Loading the map…',
     searchLabel: 'Search branches',
     searchPlaceholder: 'Branch, town or county',
     noResults: 'No branch matches "{q}". Try a town name, or call head office on {phone}.',
