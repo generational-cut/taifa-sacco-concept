@@ -78,6 +78,8 @@ export const sw: Strings = {
     'Canola farmer builds an oil business in Kieni': 'Mkulima wa kanola ajenga biashara ya mafuta Kieni',
     'Onion farmer groups co-guarantee input loans': 'Vikundi vya wakulima wa vitunguu vyadhaminiana mikopo ya pembejeo',
     'Rumukia coffee co-op loan restructured over six years': 'Mkopo wa chama cha ushirika cha kahawa cha Rumukia wapangwa upya kwa miaka sita',
+    // Branch landmarks (src/data/branches.ts)
+    'Between KWFT and Family Bank, opposite Nasher market': 'Kati ya KWFT na Family Bank, mkabala na soko la Nasher',
     // contacts.regulator
     'SASRA-licensed deposit-taking Sacco': 'Sacco ya kupokea amana yenye leseni ya SASRA',
   },
@@ -145,6 +147,7 @@ export const sw: Strings = {
     'Active members': 'Wanachama hai',
     'Total assets': 'Jumla ya mali',
     'Service centres': 'Vituo vya huduma',
+    Branches: 'Matawi',
     Staff: 'Wafanyakazi',
   },
 
@@ -295,7 +298,8 @@ export const sw: Strings = {
       approxBadge: 'Mahali kwa makadirio',
       approxNote: 'Alama inaonyesha katikati ya {town}, si mlango wa tawi. Piga simu tawini upate njia.',
       callBranch: 'Piga simu tawini',
-      mainLine: 'Tawi hili halina nambari yake iliyochapishwa, kwa hivyo hii ni nambari kuu.',
+      callHeadOffice: 'Piga simu ofisi kuu',
+      mainLine: 'Tawi hili bado halina nambari yake iliyochapishwa, kwa hivyo hii ni nambari ya ofisi kuu.',
       confirmAddress: 'Thibitisha na Taifa',
       source: 'Chanzo',
       privacy: 'Mahali ulipo hutumika tu kupima safari, kupitia seva ya umma ya OSRM.',
@@ -538,6 +542,7 @@ export const sw: Strings = {
       branch: 'Tawi la {name}: {place}. Simu {phone}. Hufunguliwa Jumatatu hadi Ijumaa {weekdays}, Jumamosi {saturday}.',
       branchCall: 'Anwani kamili bado inathibitishwa: piga simu kwa tawi upate maelekezo.',
       county: 'Kaunti ya {county}',
+      viaHeadOffice: '{phone} (ofisi kuu: nambari ya tawi bado haijachapishwa)',
       headOffice: 'Ofisi kuu: {address}. Piga {phone} upate maelekezo. Posta: {pobox}.',
       branches: 'Taifa ina matawi {count}, yakiwemo {list}. Niambie mji wako, au tafuta tawi lililo karibu kwenye ramani.',
       hours: '{now} Saa za kazi, saa za Kenya: Jumatatu hadi Ijumaa {weekdays}, Jumamosi {saturday}, Jumapili {sunday}.',

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { about } from '../../src/data/about'
+import { branches } from '../../src/data/branches'
 import { contacts } from '../../src/data/contacts'
 import { membership } from '../../src/data/membership'
 import { news } from '../../src/data/news'
@@ -17,6 +18,7 @@ const dataStrings = new Set<string>([
   ...about.values.map((v) => v.value),
   contacts.regulator as string,
   ...news.map((n) => n.title),
+  ...branches.map((b) => b.landmark).filter(Boolean),
   ...stories.map((s) => s.title),
 ])
 

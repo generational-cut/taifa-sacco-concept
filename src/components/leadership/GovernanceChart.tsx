@@ -1,5 +1,5 @@
 import { Bank, Briefcase, ChalkboardTeacher, Eye, Storefront, UserCircle, UsersThree, type Icon } from '@phosphor-icons/react'
-import { stats } from '../../data/stats'
+import { stats } from '../../lib/stats'
 import { useI18n } from '../../i18n/context'
 import { leaderWithRole } from '../../lib/people'
 
@@ -46,7 +46,7 @@ export function GovernanceChart() {
   const chair = leaderWithRole(/^chair/i)
   const ceo = leaderWithRole(/^chief executive/i)
   const members = stat('Active members')
-  const centres = stat('Service centres')
+  const centres = stat('Branches')
 
   // Chips only repeat values from src/data.
   const chips: Partial<Record<NodeKey, string>> = {
@@ -54,7 +54,7 @@ export function GovernanceChart() {
     board: chair && `${c.chair}: ${chair.name}`,
     supervisory: c.unnamed,
     ceo: ceo?.name,
-    centres: centres && `${centres} ${t.statLabels['Service centres'].toLowerCase()}`,
+    centres: centres && `${centres} ${t.statLabels.Branches.toLowerCase()}`,
   }
 
   const line = 'absolute left-1/2 w-0.5 -translate-x-1/2 bg-lime'

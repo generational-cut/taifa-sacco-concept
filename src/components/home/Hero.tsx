@@ -1,7 +1,7 @@
 import { ArrowRight, Bank, DeviceMobile, Gift, MapPin, Plant, Storefront, Student, SunHorizon, UsersThree, type Icon } from '@phosphor-icons/react'
 import { useState } from 'react'
 import { Link } from 'react-router'
-import { stats } from '../../data/stats'
+import { stat } from '../../lib/stats'
 import { useI18n } from '../../i18n/context'
 import { seasons, type SeasonKey } from '../../lib/home'
 import { photos } from '../../lib/photos'
@@ -15,7 +15,6 @@ const seasonIcons: Record<SeasonKey, Icon> = {
   festive: Gift,
 }
 
-const stat = (label: string) => stats.find((s) => s.label === label)
 
 export function Hero() {
   const { t, lang } = useI18n()
@@ -25,7 +24,7 @@ export function Hero() {
 
   const founded = stat('Founded')?.value
   const members = stat('Active members')
-  const centres = stat('Service centres')
+  const centres = stat('Branches')
 
   // The motto is the headline and the promise sits under it. English comes straight from src/data;
   // Kiswahili uses its translation.

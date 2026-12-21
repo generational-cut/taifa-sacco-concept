@@ -27,9 +27,21 @@ test("cards and the list show building and street, flagged to confirm", async ({
   await expect(page.getByRole("button", { name: /^Nairobi\s/ })).toContainText("Aghro House, Moi Avenue");
   await page.getByRole("button", { name: /^Nyeri\s/ }).click();
   const card = page.getByRole("article");
-  await expect(card.getByText("NCU Building, Gakere Road, Nyeri, Nyeri")).toBeVisible();
+  await expect(card.getByText("NCU Building, Gakere Road, Nyeri", { exact: true })).toBeVisible();
   await expect(card.getByText("Confirm with Taifa")).toBeVisible();
   await expect(card.getByText(/no direct number is published/i)).toBeVisible();
+});
+
+test("Nakuru has its own county group, its landmark and calls the head office", async ({ page }) => {
+  await page.goto("/branches");
+  const group = page.getByRole("region", { name: /Nakuru/ });
+  await expect(group.getByRole("button", { name: /^Nakuru\s/ })).toContainText("opposite Nasher market");
+  await expect(group.getByRole("button", { name: /^Nakuru\s/ })).toContainText("Call head office");
+  await group.getByRole("button", { name: /^Nakuru\s/ }).click();
+  const card = page.getByRole("article");
+  await expect(card.getByRole("link", { name: /Call head office/ })).toBeVisible();
+  await expect(card.getByText("Confirm with Taifa")).toBeVisible();
+  await expect(page.locator(".leaflet-marker-icon[title='Nakuru']")).toHaveCount(1);
 });
 
 test("the new head office has no pin and says call for directions, with its source", async ({ page }) => {

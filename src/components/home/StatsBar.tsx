@@ -1,4 +1,4 @@
-import { stats } from '../../data/stats'
+import { stats } from '../../lib/stats'
 import { useI18n } from '../../i18n/context'
 
 export function StatsBar() {

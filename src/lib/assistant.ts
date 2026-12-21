@@ -5,7 +5,7 @@ import { products } from '../data/products'
 import { en, type Strings } from '../i18n/en'
 import { dataName } from '../i18n/names'
 import { sw } from '../i18n/sw'
-import { addressLine, branchPhone, headOfficePlace, isHeadOffice } from './branches'
+import { branchCount, branchPhone, callsHeadOffice, headOfficePlace, isHeadOffice, placeLine } from './branches'
 import { fill } from './fmt'
 import { hhmm, nairobiNow, openStatus, weekSchedule } from './hours'
 import { formatKsh, reducingBalance } from './loan'
@@ -123,11 +123,11 @@ export function answer(message: string, siteLang: Lang = 'en', now = nairobiNow(
   // 4. A branch named by town.
   const branch = branchIn(message)
   if (branch) {
-    const place = [addressLine(branch), branch.town, branch.county && fill(r.county, { county: branch.county })].filter(Boolean).join(', ')
+    const place = [placeLine(branch, (s) => dataName(lang === 'sw' ? sw : en, s)), branch.town, branch.county && fill(r.county, { county: branch.county })].filter(Boolean).join(', ')
     const text = isHeadOffice(branch)
       ? fill(r.headOffice, { address: hqPlace, pobox: contacts.poBox, phone: branchPhone(branch) })
       : [
-          fill(r.branch, { name: branch.name, place, phone: branchPhone(branch), weekdays: dayHours(contacts.hours.weekdays), saturday: dayHours(contacts.hours.saturday) }),
+          fill(r.branch, { name: branch.name, place, phone: callsHeadOffice(branch) ? fill(r.viaHeadOffice, { phone: branchPhone(branch) }) : branchPhone(branch), weekdays: dayHours(contacts.hours.weekdays), saturday: dayHours(contacts.hours.saturday) }),
           branch.pinQuality === 'town' && !branch.street ? r.branchCall : '',
         ].filter(Boolean).join(' ')
     return reply(text, [{ key: 'branches', to: `/branches?branch=${encodeURIComponent(branch.name)}` }])
@@ -161,7 +161,7 @@ export function answer(message: string, siteLang: Lang = 'en', now = nairobiNow(
     return reply(fill(r.savings, { list: listOf(names(products.savings)) }), [{ key: 'products', to: '/products#savings' }])
   if (has(/\b(branch\w*|nearest|near me|location|where|tawi|matawi|karibu|wapi)\b/i, message)) {
     const towns = branches.filter((b) => !/head office/i.test(b.name)).map((b) => b.name)
-    return reply(fill(r.branches, { count: branches.length, list: listOf(towns, 6) }), [
+    return reply(fill(r.branches, { count: branchCount, list: listOf(towns, 6) }), [
       { key: 'nearest', to: '/branches?nearest=1' },
       { key: 'branches', to: '/branches' },
     ])

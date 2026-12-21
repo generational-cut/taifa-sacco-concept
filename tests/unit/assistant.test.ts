@@ -81,6 +81,16 @@ describe('Ask Taifa', () => {
     expect(answer('Hello', 'sw').lang).toBe('en')
   })
 
+  it('finds the Nakuru branch in English and Kiswahili, via the head office line', () => {
+    const en = answer('Nakuru branch', 'en', monday10)
+    expect(en.text).toMatch(/^Nakuru branch: .*Between KWFT and Family Bank, opposite Nasher market/)
+    expect(en.text).toMatch(/head office: no branch number published yet/)
+    expect(en.links[0].to).toBe('/branches?branch=Nakuru')
+    const sw = answer('tawi la Nakuru', 'sw', monday10)
+    expect(sw.text).toMatch(/^Tawi la Nakuru: .*mkabala na soko la Nasher/)
+    expect(answer('how many branches?', 'en').text).toContain(`Taifa has ${branches.length} branches`)
+  })
+
   it('falls back with the phone number and keeps live mode off', () => {
     expect(answer('what is the weather on Mars', 'en').text).toContain((contacts.phones as string[])[0])
     expect(AI_ENDPOINT).toBe('')

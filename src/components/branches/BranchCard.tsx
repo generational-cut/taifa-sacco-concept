@@ -6,7 +6,8 @@ import { formatKm } from '../../lib/geo'
 import { hhmm, type OpenStatus } from '../../lib/hours'
 import { headOfficePlace } from '../../lib/branches'
 import { contacts, telHref } from '../../lib/site'
-import { addressLine, branchDirections, branchPhone, isApprox, isHeadOffice, isPinned, type RouteState } from './types'
+import { branchDirections, branchPhone, callsHeadOffice, isApprox, isHeadOffice, isPinned, placeLine, type RouteState } from './types'
+import { dataName } from '../../i18n/names'
 
 type Props = {
   branch: Branch
@@ -54,7 +55,7 @@ export function BranchCard({ branch, status, today, route, coarse, onMeasure, on
   const phone = branchPhone(branch)
   const place = hq
     ? headOfficePlace(t.util.hqPlace, lang)
-    : [addressLine(branch), branch.town, branch.county].filter(Boolean).join(', ')
+    : [...new Set([placeLine(branch, (s) => dataName(t, s)), branch.town, branch.county].filter(Boolean))].join(', ')
 
   return (
     <article
@@ -102,9 +103,9 @@ export function BranchCard({ branch, status, today, route, coarse, onMeasure, on
       <div className="mt-5 grid grid-cols-1 gap-2 sm:grid-cols-2">
         <a href={telHref(phone)} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-forest sm:col-span-2 px-5 font-bold text-cream transition hover:bg-forest-3">
           <Phone weight="duotone" size={20} aria-hidden />
-          {approx ? c.callBranch : c.call} <span className="whitespace-nowrap">{phone}</span>
+          {callsHeadOffice(branch) ? c.callHeadOffice : approx ? c.callBranch : c.call} <span className="whitespace-nowrap">{phone}</span>
         </a>
-        {!branch.phone && <p className="text-xs text-ink/70 sm:col-span-2">{c.mainLine}</p>}
+        {callsHeadOffice(branch) && <p className="text-xs text-ink/70 sm:col-span-2">{c.mainLine}</p>}
         {pinned ? (
           <>
             <button

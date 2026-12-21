@@ -3,7 +3,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router'
 import { BranchCard, OpenBadge } from '../components/branches/BranchCard'
 import BranchMap from '../components/branches/BranchMap'
-import { addressLine, branchPhone, isApprox, isHeadOffice, isPinned, type PinnedBranch, type RouteState } from '../components/branches/types'
+import { branchPhone, callsHeadOffice, isApprox, isHeadOffice, isPinned, placeLine, type PinnedBranch, type RouteState } from '../components/branches/types'
 import { branches } from '../data/branches'
 import type { Branch } from '../data/types'
 import { useI18n } from '../i18n/context'
@@ -11,6 +11,7 @@ import { fill } from '../lib/fmt'
 import { COARSE_METRES, drivingRoute, formatKm, getPosition, haversineKm, nearest, type LatLng, type LocationError, type Position } from '../lib/geo'
 import { nairobiNow, openStatus, weekSchedule } from '../lib/hours'
 import { contacts, telHref } from '../lib/site'
+import { dataName } from '../i18n/names'
 
 const pinned = branches.filter(isPinned)
 const schedule = weekSchedule(contacts.hours)
@@ -234,8 +235,9 @@ export default function Branches() {
                       const on = selected?.name === b.name
                       const hq = isHeadOffice(b)
                       const phone = branchPhone(b)
-                      const where = addressLine(b) || (b.town !== b.name ? b.town : '')
-                      const sub = hq ? [p.card.headOffice, phone] : isPinned(b) ? [where, phone] : [where, p.card.callForDirections]
+                      const where = placeLine(b, (s) => dataName(t, s)) || (b.town !== b.name ? b.town : '')
+                      const reach = callsHeadOffice(b) ? p.card.callHeadOffice : phone
+                      const sub = hq ? [p.card.headOffice, phone] : isPinned(b) ? [where, reach] : [where, p.card.callForDirections]
                       return (
                         <li key={b.name} className={`flex items-stretch overflow-hidden rounded-2xl border transition ${on ? 'border-forest bg-forest text-cream' : hq ? 'border-ink/10 bg-leaf' : 'border-ink/10 bg-paper hover:border-lime-ink'}`}>
                           <button type="button" aria-pressed={on} onClick={() => select(b, true)} className="flex min-h-16 flex-1 items-center gap-3 px-4 py-3 text-left">
@@ -253,7 +255,7 @@ export default function Branches() {
                           >
                             <Phone weight="duotone" size={20} aria-hidden />
                             <span className="sr-only">
-                              {p.card.call} {b.name}, {phone}
+                              {callsHeadOffice(b) ? `${p.card.callHeadOffice} (${b.name})` : `${p.card.call} ${b.name}`}, {phone}
                             </span>
                           </a>
                         </li>

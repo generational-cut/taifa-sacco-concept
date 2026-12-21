@@ -48,3 +48,21 @@ describe('geo', () => {
     expect(nearest({ lat: -0.48, lng: 37.12 }, pinned)?.place.name).toBe('Karatina')
   })
 })
+
+describe('branch list', () => {
+  it('has Nakuru as a town pin in its own county, calling the head office until it has a number', async () => {
+    const { branches } = await import('../../src/data/branches')
+    const { branchPhone, callsHeadOffice, headOffice, placeLine } = await import('../../src/lib/branches')
+    const nakuru = branches.find((b) => b.name === 'Nakuru')!
+    expect(nakuru).toMatchObject({ town: 'Nakuru', county: 'Nakuru', phone: '', pinQuality: 'town', confirmAddress: true })
+    expect(callsHeadOffice(nakuru)).toBe(true)
+    expect(branchPhone(nakuru)).toBe(headOffice?.phone)
+    expect(placeLine(nakuru)).toBe('Between KWFT and Family Bank, opposite Nasher market')
+  })
+  it('counts branches from branches.ts in the stats', async () => {
+    const { branches } = await import('../../src/data/branches')
+    const { stat } = await import('../../src/lib/stats')
+    expect(stat('Branches')?.value).toBe(String(branches.length))
+    expect(stat('Service centres')).toBeUndefined()
+  })
+})
