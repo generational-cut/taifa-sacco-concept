@@ -22,7 +22,6 @@ export const photos = {
   nyeriFarmland: photo('nyeri-countryside'),
   teaKaratina: photo('tea-karatina'),
   produceStall: photo('produce-stall'),
-  bishopGatimu: photo('bishop-gatimu-sign'),
 }
 
 // Product card photos by product name in src/data/products.ts. Products missing here show a

@@ -27,19 +27,26 @@ export type Reply = { lang: Lang; text: string; links: ChatLink[]; warning?: boo
 
 const SECURITY = /\b(pin|pins|password|passwords|passcode|otp|one[- ]time (?:code|password)|nenosiri|namba ya siri|nambari ya siri)\b/i
 const SW_WORDS =
-  /\b(habari|jambo|hujambo|mambo|sasa|niaje|shikamoo|salaam|nataka|ninataka|mkopo|mikopo|tawi|matawi|saa|kujiunga|jiunga|ninajiunga|ninajiungaje|akiba|asante|ninaweza|wapi|gani|je|nini|miezi|miaka|lipa|simu|bima|ardhi|nyumba|ng'ambo|kiasi|kwa|ya|la|wa)\b/i
-const EN_WORDS = /\b(hello|hi|hey|how|what|where|when|loan|branch|open|hours|join|pay|the|is|my|for|months?|years?|can|i)\b/i
+  /\b(habari|jambo|hujambo|mambo|sasa|niaje|shikamoo|salaam|nataka|ninataka|mkopo|mikopo|tawi|matawi|saa|kujiunga|jiunga|ninajiunga|ninajiungaje|akiba|asante|ninaweza|wapi|gani|je|nini|miezi|miaka|laki|elfu|lipa|simu|bima|ardhi|nyumba|ng'ambo|kiasi|kwa|ya|la|wa)\b/i
+const EN_WORDS = /\b(hello|hi|hey|how|what|where|when|loan|branch|open|hours|join|pay|the|is|are|you|your|now|do|does|want|to|my|for|months?|years?|can|i)\b/i
 const GREETING = /^\s*(hi|hello|hey|good (morning|afternoon|evening)|habari\w*|jambo|hujambo|mambo|sasa|niaje|shikamoo|salaam|hamjambo)\b[\s!.,?]*(taifa)?[\s!.,?]*$/i
 
 const has = (re: RegExp, text: string) => re.test(text)
 const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '')
 
+/**
+ * Replies follow the site's EN/SW toggle. Only a question clearly in the other language switches it: at least
+ * two of that language's words, and more than twice as many as the site language's ("Karatina branch" on the
+ * Kiswahili site stays Kiswahili; "nataka kujiunga" on the English site gets Kiswahili).
+ */
 function detectLang(message: string, siteLang: Lang): Lang {
-  const swHits = message.match(new RegExp(SW_WORDS.source, 'gi'))?.length ?? 0
-  const enHits = message.match(new RegExp(EN_WORDS.source, 'gi'))?.length ?? 0
-  if (swHits > enHits) return 'sw'
-  if (enHits > swHits) return 'en'
-  return siteLang
+  // A message that is only a greeting is clearly in the greeting's language ("Mambo", "Hello").
+  if (GREETING.test(message)) return /^\s*(habari|jambo|hujambo|mambo|sasa|niaje|shikamoo|salaam|hamjambo)/i.test(message) ? 'sw' : 'en'
+  const hits = (re: RegExp) => message.match(new RegExp(re.source, 'gi'))?.length ?? 0
+  const other: Lang = siteLang === 'en' ? 'sw' : 'en'
+  const otherHits = hits(other === 'sw' ? SW_WORDS : EN_WORDS)
+  const siteHits = hits(siteLang === 'sw' ? SW_WORDS : EN_WORDS)
+  return otherHits >= 2 && otherHits > 2 * siteHits ? other : siteLang
 }
 
 /** "200,000", "200k", "1.5m", "laki 2" -> shillings; months from "12 months", "miezi 12", "2 years", "miaka 2". */

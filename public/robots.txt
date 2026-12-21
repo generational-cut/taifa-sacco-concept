@@ -1,2 +1,3 @@
+# Concept site for a pitch: keep it out of search engines.
 User-agent: *
-Allow: /
+Disallow: /

@@ -70,6 +70,17 @@ describe('Ask Taifa', () => {
     expect(answer('how do I join?', 'en').text).toMatch(/ID card.*Joining costs: confirmed at your branch/)
   })
 
+  it('replies in the site language unless the question is clearly in the other one', () => {
+    expect(answer('Karatina branch', 'sw', monday10).lang).toBe('sw')
+    expect(answer('Karatina branch', 'en', monday10).lang).toBe('en')
+    expect(answer('opening hours', 'sw', monday10).lang).toBe('sw')
+    expect(answer('are you open now', 'sw', monday10).lang).toBe('en')
+    expect(answer('nataka kujiunga', 'en').lang).toBe('sw')
+    expect(answer('laki 3 kwa miezi 24', 'en').lang).toBe('sw')
+    expect(answer('nataka loan ya 200k', 'en').lang).toBe('en')
+    expect(answer('Hello', 'sw').lang).toBe('en')
+  })
+
   it('falls back with the phone number and keeps live mode off', () => {
     expect(answer('what is the weather on Mars', 'en').text).toContain((contacts.phones as string[])[0])
     expect(AI_ENDPOINT).toBe('')

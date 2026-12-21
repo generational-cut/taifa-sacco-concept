@@ -94,25 +94,6 @@ export const photoCredits: PhotoCredit[] = [
     "usedFor": "Home mosaic"
   },
   {
-    "id": "bishop-gatimu-sign",
-    "base": "/photos/bishop-gatimu-sign",
-    "widths": [
-      640,
-      960
-    ],
-    "width": 960,
-    "height": 540,
-    "alt": "The gate and sign of Bishop Gatimu Ngandu Girls High School, Nyeri",
-    "title": "Bishop Gatimu Girls - signage",
-    "author": "Queen Asali",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Bishop_Gatimu_Girls_-_signage.jpg",
-    "site": "Wikimedia Commons",
-    "changes": "resized, converted to WebP",
-    "usedFor": "Home mosaic"
-  },
-  {
     "id": "product-holiday",
     "base": "/photos/product-holiday",
     "widths": [

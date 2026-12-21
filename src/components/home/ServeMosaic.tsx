@@ -8,11 +8,12 @@ import { SectionHeading } from './SectionHeading'
 type Tile = { icon: Icon; photo?: Photo; position?: string; span?: string }
 
 // Dairy and matatu tiles use icons: the Commons photos for them show identifiable people (rule 6).
+// Schools uses its icon too: no named or identifiable institutions (a generic school photo comes with Pexels).
 const tiles: Record<AudienceKey, Tile> = {
   farmers: { icon: Plant, photo: photos.nyeriFarmland, position: 'object-[45%_center]', span: 'md:row-span-2' },
   tea: { icon: Leaf, photo: photos.teaKaratina, position: 'object-bottom' },
   dairy: { icon: Cow },
-  schools: { icon: GraduationCap, photo: photos.bishopGatimu, position: 'object-[30%_center]' },
+  schools: { icon: GraduationCap },
   matatus: { icon: Bus },
   business: { icon: Storefront, photo: photos.produceStall, position: 'object-[center_60%]', span: 'md:col-span-2 lg:col-span-3' },
 }
@@ -20,7 +21,6 @@ const tiles: Record<AudienceKey, Tile> = {
 const alts: Partial<Record<AudienceKey, string>> = {
   farmers: 'Maize fields near Nyeri with Mount Kenya on the horizon',
   tea: 'Rows of green tea leaves in Karatina',
-  schools: 'The gate of Bishop Gatimu Ngandu Girls High School',
   business: 'A market stall stacked with tomatoes, peppers, apples and watermelons',
 }
 

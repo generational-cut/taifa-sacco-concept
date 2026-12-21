@@ -50,8 +50,6 @@ MANIFEST = [
          note='cropped to the tea leaves, no people'),
     dict(id='produce-stall', file='Fruits and Vegetable for Sale.jpg', widths=[800, 1200], aspect=None,
          alt='Fruit and vegetables stacked for sale at a Kenyan market stall', used='Home mosaic'),
-    dict(id='bishop-gatimu-sign', file='Bishop Gatimu Girls - signage.jpg', widths=[640, 960], aspect=None,
-         alt='The gate and sign of Bishop Gatimu Ngandu Girls High School, Nyeri', used='Home mosaic'),
     # Product cards (16:10)
     dict(id='product-holiday', file='Diani beach.JPG', widths=[480, 800], aspect=16 / 10, focus=(0.6, 0.6),
          alt='White sand and turquoise sea at Diani Beach on the Kenyan coast', used='Holiday account card'),
