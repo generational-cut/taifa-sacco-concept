@@ -5,6 +5,7 @@ import { headOfficePlace } from '../lib/branches'
 import { footerNav } from '../lib/nav'
 import { contacts, telHref } from '../lib/site'
 import { Logo } from './Logo'
+import { dataName } from '../i18n/names'
 
 const heading = 'mb-3 text-sm font-bold uppercase tracking-wider text-lime-light'
 const link = 'inline-flex min-h-11 items-center hover:text-lime-light underline-offset-4 hover:underline'
@@ -95,7 +96,7 @@ export function Footer() {
 
         <div className="mt-12 border-t border-cream/15 pt-6 text-sm text-cream/85">
           <p>
-            © {contacts.name} · {contacts.regulator}
+            © {contacts.name} · {dataName(t, contacts.regulator)}
           </p>
           <p className="mt-2 max-w-3xl">{t.footer.concept}</p>
           <p className="mt-1">

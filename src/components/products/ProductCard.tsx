@@ -1,11 +1,14 @@
 import type { Icon } from '@phosphor-icons/react'
 import { productPhoto } from '../../lib/photos'
 import { DetailsButton, ProductLine } from './ProductDetails'
+import { useI18n } from '../../i18n/context'
+import { dataName } from '../../i18n/names'
 
 // Savings card: rounded 16:10 photo on top, then icon, label, title, one line and "See details".
 export function PhotoCard({
   name, icon: I, tag, feature, width = 'w-[78%] shrink-0 snap-start sm:w-auto',
 }: { name: string; icon: Icon; tag: string; feature: boolean; width?: string }) {
+  const { t } = useI18n()
   const p = productPhoto(name)
   return (
     <li
@@ -43,7 +46,7 @@ export function PhotoCard({
           </span>
           {tag}
         </span>
-        <h3 className="text-lg font-bold tracking-tight sm:text-xl">{name}</h3>
+        <h3 className="text-lg font-bold tracking-tight sm:text-xl">{dataName(t, name)}</h3>
         <ProductLine name={name} className={`flex-1 text-sm ${feature ? 'text-cream/80' : 'text-ink/75'}`} />
         <DetailsButton
           name={name}
@@ -57,6 +60,7 @@ export function PhotoCard({
 
 // Plain card for loans and insurance: icon tile, label, name, one line and "See details".
 export function ProductCard({ name, icon: I, tag, dark = false }: { name: string; icon: Icon; tag: string; dark?: boolean }) {
+  const { t } = useI18n()
   return (
     <li
       className={`group relative flex flex-col gap-3 rounded-3xl border p-6 transition duration-300 hover:-translate-y-1 ${
@@ -67,7 +71,7 @@ export function ProductCard({ name, icon: I, tag, dark = false }: { name: string
         <I weight="duotone" size={26} aria-hidden />
       </span>
       <span className={`text-xs font-bold tracking-[0.14em] uppercase ${dark ? 'text-lime-light' : 'text-ink/65'}`}>{tag}</span>
-      <h3 className="text-lg font-bold tracking-tight sm:text-xl">{name}</h3>
+      <h3 className="text-lg font-bold tracking-tight sm:text-xl">{dataName(t, name)}</h3>
       <ProductLine name={name} className={`flex-1 text-sm ${dark ? 'text-cream/80' : 'text-ink/75'}`} />
       <DetailsButton
         name={name}

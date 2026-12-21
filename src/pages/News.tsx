@@ -3,6 +3,7 @@ import { PageHero } from '../components/PageHero'
 import { news } from '../data/news'
 import { useI18n } from '../i18n/context'
 import { formatNewsDate, groupByYear, sourceHost, dateLocale } from '../lib/news'
+import { dataName } from '../i18n/names'
 
 export default function News() {
   const { t, lang } = useI18n()
@@ -25,7 +26,7 @@ export default function News() {
               <p className="flex items-center gap-2 text-xs font-bold tracking-[0.16em] text-lime-light uppercase">
                 <Newspaper weight="duotone" size={18} aria-hidden /> {n.latest} · <time dateTime={lead.date || undefined}>{dateOf(lead.date)}</time>
               </p>
-              <h2 className="relative mt-4 max-w-3xl text-[clamp(1.6rem,3.4vw,2.6rem)] leading-tight font-bold tracking-tight text-balance">{lead.title}</h2>
+              <h2 className="relative mt-4 max-w-3xl text-[clamp(1.6rem,3.4vw,2.6rem)] leading-tight font-bold tracking-tight text-balance">{dataName(t, lead.title)}</h2>
               <a
                 href={lead.source}
                 target="_blank"
@@ -57,7 +58,7 @@ export default function News() {
                       <span className="text-sm font-bold text-ink/70">
                         {item.date ? <time dateTime={item.date}>{dateOf(item.date)}</time> : <span className="rounded-full bg-gold/40 px-2.5 py-1 text-ink">{n.undated}</span>}
                       </span>
-                      <span className="text-lg leading-snug font-bold tracking-tight">{item.title}</span>
+                      <span className="text-lg leading-snug font-bold tracking-tight">{dataName(t, item.title)}</span>
                       <span className="inline-flex items-center gap-1.5 text-sm font-bold text-lime-ink">
                         {n.readAt} {sourceHost(item.source)}
                         <ArrowUpRight weight="bold" size={14} aria-hidden className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

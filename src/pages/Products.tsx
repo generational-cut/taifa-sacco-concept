@@ -10,6 +10,7 @@ import { news } from '../data/news'
 import { products } from '../data/products'
 import { useI18n } from '../i18n/context'
 import { formatNewsDate, sourceHost, dateLocale } from '../lib/news'
+import { dataName } from '../i18n/names'
 
 const sections = ['savings', 'loans', 'insurance', 'digital'] as const satisfies readonly ProductGroup[]
 
@@ -61,7 +62,7 @@ export default function Products() {
                   {p.inTheNews}
                   {shareNews.date && ` · ${formatNewsDate(shareNews.date, dateLocale(lang))}`}
                 </p>
-                <p className="mt-1 text-lg font-bold">{shareNews.title}</p>
+                <p className="mt-1 text-lg font-bold">{dataName(t, shareNews.title)}</p>
               </div>
               <a
                 href={shareNews.source}
@@ -106,7 +107,7 @@ export default function Products() {
                   </span>
                   <span>
                     <span className="block text-xs font-bold tracking-[0.14em] text-ink/65 uppercase">{tags.digital}</span>
-                    <span className="block text-lg font-bold tracking-tight">{name}</span>
+                    <span className="block text-lg font-bold tracking-tight">{dataName(t, name)}</span>
                     <span className="block text-sm text-ink/75">{productDetails[name]?.description || t.home.products.details.ask}</span>
                   </span>
                 </li>

@@ -10,6 +10,7 @@ import { timeline } from '../lib/history'
 import { formatNewsDate, sourceHost, dateLocale } from '../lib/news'
 import { headOfficePlace } from '../lib/branches'
 import { contacts } from '../lib/site'
+import { dataName } from '../i18n/names'
 
 export default function About() {
   const { t, lang } = useI18n()
@@ -61,7 +62,7 @@ export default function About() {
                   </span>
                   <p className="accent text-4xl leading-none text-lime-light">{m.year}</p>
                   {m.date && m.date !== m.year && <p className="mt-1 text-sm text-cream/75">{date}</p>}
-                  <h3 className="mt-2 text-xl font-bold tracking-tight">{m.title === 'founded' ? a.timeline.founded : m.title}</h3>
+                  <h3 className="mt-2 text-xl font-bold tracking-tight">{m.title === 'founded' ? a.timeline.founded : dataName(t, m.title)}</h3>
                   {m.source && (
                     <a href={m.source} target="_blank" rel="noopener noreferrer" className="mt-1 inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-lime-light hover:text-lime">
                       {a.timeline.source}: {sourceHost(m.source)}
@@ -113,7 +114,14 @@ export default function About() {
                   <span aria-hidden className="grid aspect-[4/3] place-items-center bg-lime text-[clamp(3.5rem,8vw,5.5rem)] leading-none font-extrabold tracking-tight text-lime-ink">
                     {v.letter}
                   </span>
-                  <span className="block px-4 py-4 text-base font-bold leading-tight sm:text-lg">{v.value}</span>
+                  <span className="block px-4 py-4 text-base font-bold leading-tight sm:text-lg">
+                    {dataName(t, v.value)}
+                    {lang !== 'en' && (
+                      <span lang="en" className="mt-1 block text-sm font-semibold text-ink/65">
+                        {v.value}
+                      </span>
+                    )}
+                  </span>
                 </li>
               ))}
             </ul>

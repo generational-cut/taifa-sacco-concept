@@ -3,6 +3,7 @@ import { branches } from '../data/branches'
 import { partners } from '../data/partners'
 import { products } from '../data/products'
 import { en, type Strings } from '../i18n/en'
+import { dataName } from '../i18n/names'
 import { sw } from '../i18n/sw'
 import { addressLine, branchPhone, headOfficePlace, isHeadOffice } from './branches'
 import { fill } from './fmt'
@@ -84,6 +85,8 @@ export function answer(message: string, siteLang: Lang = 'en', now = nairobiNow(
   const hqPlace = headOfficePlace((lang === 'sw' ? sw : en).util.hqPlace, lang)
   const hq = branches.find(isHeadOffice)
   const reply = (text: string, links: ChatLink[] = [], warning = false): Reply => ({ lang, text, links, warning })
+  const names = (items: string[]) => items.map((n) => dataName(lang === 'sw' ? sw : en, n))
+  const dayHours = (v: string) => (/closed/i.test(v) ? r.closed : v)
 
   // 1. Never share a PIN, password or OTP. Always answered first, whatever else the message asks.
   if (has(SECURITY, message)) return reply(fill(r.security, { phone: contacts.phones[0] }), [{ key: 'contact', to: '/contact' }], true)
@@ -116,7 +119,10 @@ export function answer(message: string, siteLang: Lang = 'en', now = nairobiNow(
     const place = [addressLine(branch), branch.town, branch.county && fill(r.county, { county: branch.county })].filter(Boolean).join(', ')
     const text = isHeadOffice(branch)
       ? fill(r.headOffice, { address: hqPlace, pobox: contacts.poBox, phone: branchPhone(branch) })
-      : fill(r.branch, { name: branch.name, place, phone: branchPhone(branch) })
+      : [
+          fill(r.branch, { name: branch.name, place, phone: branchPhone(branch), weekdays: dayHours(contacts.hours.weekdays), saturday: dayHours(contacts.hours.saturday) }),
+          branch.pinQuality === 'town' && !branch.street ? r.branchCall : '',
+        ].filter(Boolean).join(' ')
     return reply(text, [{ key: 'branches', to: `/branches?branch=${encodeURIComponent(branch.name)}` }])
   }
 
@@ -124,9 +130,8 @@ export function answer(message: string, siteLang: Lang = 'en', now = nairobiNow(
   if (has(/\b(hours?|open\w*|clos\w*|time|saa|kufungua|wazi|imefungwa)\b/i, message)) {
     const status = openStatus(weekSchedule(contacts.hours), now)
     const nowText = status.state === 'open' ? fill(r.openNow, { t: hhmm(status.closes) }) : status.state === 'closed' ? r.closedNow : ''
-    const day = (v: string) => (/closed/i.test(v) ? r.closed : v)
     return reply(
-      fill(r.hours, { weekdays: day(contacts.hours.weekdays), saturday: day(contacts.hours.saturday), sunday: day(contacts.hours.sunday), now: nowText }).trim(),
+      fill(r.hours, { weekdays: dayHours(contacts.hours.weekdays), saturday: dayHours(contacts.hours.saturday), sunday: dayHours(contacts.hours.sunday), now: nowText }).trim(),
       [{ key: 'branches', to: '/branches' }],
     )
   }
@@ -142,11 +147,11 @@ export function answer(message: string, siteLang: Lang = 'en', now = nairobiNow(
   if (has(/\b(join\w*|member\w*|register|sign up|jiung\w*|kujiunga|ninajiunga\w*|mwanachama|uanachama)\b/i, message))
     return reply(r.join, [{ key: 'membership', to: '/membership' }, { key: 'nearest', to: '/branches?nearest=1' }])
   if (has(loanWords, message))
-    return reply(fill(r.loanList, { list: listOf(products.loans) }), [{ key: 'calculator', to: '/products#calculator' }])
+    return reply(fill(r.loanList, { list: listOf(names(products.loans)) }), [{ key: 'calculator', to: '/products#calculator' }])
   if (has(/\b(insur\w*|cover|bima)\b/i, message))
-    return reply(fill(r.insurance, { list: listOf(products.insurance) }), [{ key: 'products', to: '/products#insurance' }])
+    return reply(fill(r.insurance, { list: listOf(names(products.insurance)) }), [{ key: 'products', to: '/products#insurance' }])
   if (has(/\b(sav\w*|account\w*|akiba|akaunti)\b/i, message))
-    return reply(fill(r.savings, { list: listOf(products.savings) }), [{ key: 'products', to: '/products#savings' }])
+    return reply(fill(r.savings, { list: listOf(names(products.savings)) }), [{ key: 'products', to: '/products#savings' }])
   if (has(/\b(branch\w*|nearest|near me|location|where|tawi|matawi|karibu|wapi)\b/i, message)) {
     const towns = branches.filter((b) => !/head office/i.test(b.name)).map((b) => b.name)
     return reply(fill(r.branches, { count: branches.length, list: listOf(towns, 6) }), [

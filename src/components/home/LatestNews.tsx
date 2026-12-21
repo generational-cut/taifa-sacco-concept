@@ -4,6 +4,7 @@ import { news } from '../../data/news'
 import { useI18n } from '../../i18n/context'
 import { formatNewsDate, sortNews, sourceHost, dateLocale } from '../../lib/news'
 import { SectionHeading } from './SectionHeading'
+import { dataName } from '../../i18n/names'
 
 export function LatestNews() {
   const { t, lang } = useI18n()
@@ -30,7 +31,7 @@ export function LatestNews() {
                 <span className="self-start rounded-full bg-leaf px-3 py-1.5 text-xs font-bold tracking-wider text-lime-ink uppercase">
                   {formatNewsDate(item.date, dateLocale(lang)) ?? n.noDate}
                 </span>
-                <h3 className="mt-5 flex-1 text-xl leading-snug font-bold tracking-tight">{item.title}</h3>
+                <h3 className="mt-5 flex-1 text-xl leading-snug font-bold tracking-tight">{dataName(t, item.title)}</h3>
                 <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-ink/70">
                   {n.readAt} {sourceHost(item.source)}
                   <ArrowUpRight weight="bold" size={15} aria-hidden className="text-lime-ink transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />

@@ -4,6 +4,7 @@ import { PageHero } from '../components/PageHero'
 import { stories } from '../data/stories'
 import { useI18n } from '../i18n/context'
 import { sourceHost } from '../lib/news'
+import { dataName } from '../i18n/names'
 
 export default function Stories() {
   const { t } = useI18n()
@@ -21,7 +22,7 @@ export default function Stories() {
               // Rule 6: without consent, only the headline, the publication and a link. No quotes, photos or details.
               <li key={story.title} data-story data-consent={story.consent} className="flex flex-col rounded-3xl border border-ink/10 bg-paper p-6 sm:p-7">
                 <p className="text-xs font-bold tracking-[0.16em] text-lime-ink uppercase">{sourceHost(story.source)}</p>
-                <h2 className="mt-3 flex-1 text-2xl leading-snug font-bold tracking-tight">{story.title}</h2>
+                <h2 className="mt-3 flex-1 text-2xl leading-snug font-bold tracking-tight">{dataName(t, story.title)}</h2>
                 {story.consent && <p className="mt-3 inline-flex self-start rounded-full bg-leaf px-3 py-1 text-sm font-semibold text-lime-ink">{story.product}</p>}
                 <a
                   href={story.source}

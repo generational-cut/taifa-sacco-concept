@@ -4,6 +4,7 @@ import { Link } from 'react-router'
 import { productDetails } from '../../data/product-details'
 import { useI18n } from '../../i18n/context'
 import { sourceHost } from '../../lib/news'
+import { dataName } from '../../i18n/names'
 
 /** The one-line description, or "Ask at any branch" when Taifa publishes none. */
 function useProductLine(name: string): string {
@@ -37,7 +38,7 @@ export function DetailsButton({ name, icon: I, className }: { name: string; icon
       <button type="button" aria-haspopup="dialog" onClick={() => setOpen(true)} className={className}>
         {t.home.products.cardCta}
         <ArrowRight weight="bold" size={15} aria-hidden className="transition-transform group-hover:translate-x-1" />
-        <span className="sr-only">: {name}</span>
+        <span className="sr-only">: {dataName(t, name)}</span>
       </button>
       {open && (
         <dialog
@@ -61,7 +62,7 @@ export function DetailsButton({ name, icon: I, className }: { name: string; icon
               <I weight="duotone" size={26} aria-hidden />
             </span>
             <h2 id={titleId} className="mt-4 pr-10 text-2xl font-bold tracking-tight">
-              {name}
+              {dataName(t, name)}
             </h2>
             <p className="mt-2 text-lg text-ink/80">{info?.description || d.ask}</p>
 

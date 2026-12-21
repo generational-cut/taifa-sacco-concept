@@ -5,6 +5,7 @@ import { iconFor } from '../products/catalog'
 import { PhotoCard } from '../products/ProductCard'
 import { DetailsButton, ProductLine } from '../products/ProductDetails'
 import { SectionHeading } from './SectionHeading'
+import { dataName } from '../../i18n/names'
 
 const groups = ['savings', 'loans', 'insurance'] as const
 
@@ -50,11 +51,8 @@ export function ProductTabs() {
           </div>
         </SectionHeading>
 
+        <div id="product-panel" role="tabpanel" aria-labelledby={`tab-${active}`} tabIndex={0}>
         <ul
-          id="product-panel"
-          role="tabpanel"
-          aria-labelledby={`tab-${active}`}
-          tabIndex={0}
           className={
             withPhotos
               ? '-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-4 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4'
@@ -78,7 +76,7 @@ export function ProductTabs() {
                 <span className={`text-xs font-bold tracking-[0.14em] uppercase ${feature ? 'text-lime-light' : 'text-ink/65'}`}>
                   {t.home.products.tags[active]}
                 </span>
-                <h3 className="text-lg font-bold tracking-tight sm:text-xl">{name}</h3>
+                <h3 className="text-lg font-bold tracking-tight sm:text-xl">{dataName(t, name)}</h3>
                 <ProductLine name={name} className={`col-start-2 text-sm sm:flex-1 ${feature ? 'text-cream/80' : 'text-ink/75'}`} />
                 <DetailsButton
                   name={name}
@@ -89,6 +87,7 @@ export function ProductTabs() {
             )
           })}
         </ul>
+        </div>
       </div>
     </section>
   )

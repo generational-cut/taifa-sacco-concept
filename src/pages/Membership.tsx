@@ -7,6 +7,7 @@ import { useI18n } from '../i18n/context'
 import { membership } from '../lib/membership'
 import { formatNewsDate, sourceHost, dateLocale } from '../lib/news'
 import { contacts, telHref } from '../lib/site'
+import { dataName } from '../i18n/names'
 
 function Pending({ text, dark = false }: { text: string; dark?: boolean }) {
   return <p className={`rounded-2xl border border-dashed px-5 py-4 text-lg ${dark ? 'border-cream/30 text-cream/85' : 'border-ink/25 text-ink/75'}`}>{text}</p>
@@ -44,7 +45,7 @@ export default function Membership() {
                 {membership.whoCanJoin.map((who) => (
                   <li key={who} className="flex items-start gap-3 rounded-2xl bg-paper p-4 font-semibold">
                     <Check weight="bold" size={18} aria-hidden className="mt-1 shrink-0 text-lime-ink" />
-                    {who}
+                    {dataName(t, who)}
                   </li>
                 ))}
               </ul>
@@ -59,7 +60,7 @@ export default function Membership() {
                 {membership.benefits.map((b) => (
                   <li key={b} className="flex items-start gap-3 rounded-2xl bg-ink p-4 font-semibold text-cream">
                     <Check weight="bold" size={18} aria-hidden className="mt-1 shrink-0 text-lime" />
-                    {b}
+                    {dataName(t, b)}
                   </li>
                 ))}
               </ul>
@@ -128,7 +129,7 @@ export default function Membership() {
                   <Newspaper weight="duotone" size={18} aria-hidden /> {m.latest}
                   {shareNews.date && ` · ${formatNewsDate(shareNews.date, dateLocale(lang))}`}
                 </p>
-                <p className="mt-2 text-xl font-bold tracking-tight">{shareNews.title}</p>
+                <p className="mt-2 text-xl font-bold tracking-tight">{dataName(t, shareNews.title)}</p>
                 <a href={shareNews.source} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-lime-ink underline underline-offset-2">
                   {m.source}: {sourceHost(shareNews.source)} <ArrowUpRight weight="bold" size={14} aria-hidden />
                 </a>
@@ -149,12 +150,12 @@ export default function Membership() {
                   <span className="grid size-12 place-items-center rounded-2xl bg-lime text-lime-ink">
                     <FileText weight="duotone" size={24} aria-hidden />
                   </span>
-                  <h3 className="mt-4 text-lg font-bold">{d.group}</h3>
+                  <h3 className="mt-4 text-lg font-bold">{dataName(t, d.group)}</h3>
                   <ul className="mt-2 space-y-1.5 text-ink/80">
                     {d.items.map((item) => (
                       <li key={item} className="flex gap-2">
                         <span aria-hidden className="mt-2.5 size-1.5 shrink-0 rounded-full bg-lime-ink" />
-                        {item}
+                        {dataName(t, item)}
                       </li>
                     ))}
                   </ul>
@@ -165,16 +166,13 @@ export default function Membership() {
             <Pending text={m.pending} />
           )}
           {membership && (
-            <p className="mt-6 text-sm text-ink/70">
-              {m.source}:{' '}
-              {(membership.sources ?? [membership.source]).map((url, i) => (
-                <span key={url}>
-                  {i > 0 && ' · '}
-                  <a href={url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1 font-semibold text-lime-ink underline underline-offset-2">
-                    {sourceHost(url)}
-                    {new URL(url).pathname.replace(/\/$/, '')} <ArrowUpRight weight="bold" size={13} aria-hidden />
-                  </a>
-                </span>
+            <p className="mt-6 flex flex-wrap items-center gap-x-4 text-sm text-ink/70">
+              <span>{m.source}:</span>
+              {(membership.sources ?? [membership.source]).map((url) => (
+                <a key={url} href={url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1 font-semibold text-lime-ink underline underline-offset-2">
+                  {sourceHost(url)}
+                  {new URL(url).pathname.replace(/\/$/, '')} <ArrowUpRight weight="bold" size={13} aria-hidden />
+                </a>
               ))}
             </p>
           )}

@@ -2,6 +2,7 @@ import { useId, useState, type CSSProperties } from 'react'
 import { products } from '../../data/products'
 import { useI18n } from '../../i18n/context'
 import { formatKsh, reducingBalance, schedule, yearly } from '../../lib/loan'
+import { dataName } from '../../i18n/names'
 
 type FieldProps = {
   label: string
@@ -90,7 +91,7 @@ export function LoanCalculator() {
         >
           {products.loans.map((name) => (
             <option key={name} value={name} className="bg-forest text-cream">
-              {name}
+              {dataName(t, name)}
             </option>
           ))}
         </select>
@@ -102,7 +103,7 @@ export function LoanCalculator() {
       <div>
         <div className="rounded-[1.75rem] border border-cream/10 bg-gradient-to-br from-forest-2 to-ink/60 p-6 shadow-2xl sm:p-9">
           <p className="text-xs font-bold tracking-[0.18em] text-lime-light uppercase">
-            {c.monthly} · {loan}
+            {c.monthly} · {dataName(t, loan)}
           </p>
           <p className="mt-3 text-[clamp(2.6rem,6vw,4.4rem)] leading-none font-extrabold tracking-[-0.045em]" aria-live="polite">
             <span className="mr-2 align-middle text-[0.38em] font-bold tracking-normal text-lime-light">KSh</span>

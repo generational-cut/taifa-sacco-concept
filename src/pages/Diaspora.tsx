@@ -10,6 +10,7 @@ import { useI18n } from '../i18n/context'
 import { dateLocale, formatNewsDate, sourceHost } from '../lib/news'
 import { photos } from '../lib/photos'
 import { contacts, intlPhone, telHref } from '../lib/site'
+import { dataName } from '../i18n/names'
 
 // Channels a member abroad can use, from products.digital. What each does comes from partners.ts where
 // it says, otherwise the channel name stands alone.
@@ -47,7 +48,7 @@ export default function Diaspora() {
                   <span className="grid size-12 place-items-center rounded-2xl bg-lime text-lime-ink">
                     <Icon weight="duotone" size={24} aria-hidden />
                   </span>
-                  <h3 className="mt-4 text-xl font-bold tracking-tight">{c}</h3>
+                  <h3 className="mt-4 text-xl font-bold tracking-tight">{dataName(t, c)}</h3>
                   {what && what !== c && <p className="mt-1 text-ink/75">{what}</p>}
                 </li>
               )
@@ -99,7 +100,7 @@ export default function Diaspora() {
             <div>
               <h2 id="home-title" className="text-3xl font-extrabold tracking-tight">{d.home.title}</h2>
               <p className="mt-2 max-w-2xl text-lg text-ink/80">
-                {homes.title}
+                {dataName(t, homes.title)}
                 {homes.date && ` · ${formatNewsDate(homes.date, dateLocale(lang))}`}.{' '}
                 <a href={homes.source} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-bold text-lime-ink underline underline-offset-4">
                   {sourceHost(homes.source)} <ArrowUpRight size={14} weight="bold" aria-hidden />

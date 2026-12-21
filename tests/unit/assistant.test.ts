@@ -57,6 +57,19 @@ describe('Ask Taifa', () => {
     expect(answer('insurance', 'en').text).toContain(products.insurance[0])
   })
 
+  it('leads with open or closed, gives branch hours, and names the published joining documents', () => {
+    expect(answer('are you open now', 'en', monday10).text).toMatch(/^Open now, until 16:00\./)
+    expect(answer('are you open now', 'en', { day: 6, minutes: 840 }).text).toMatch(/^Closed right now\./)
+    const karatina = answer('Karatina branch', 'en', monday10).text
+    expect(karatina).toContain(contacts.hours.weekdays)
+    expect(karatina).toMatch(/call the branch for directions/)
+    const join = answer('nataka kujiunga', 'en')
+    expect(join.lang).toBe('sw')
+    expect(join.text).toMatch(/kitambulisho/)
+    expect(join.text).toMatch(/Gharama za kujiunga: zinathibitishwa/)
+    expect(answer('how do I join?', 'en').text).toMatch(/ID card.*Joining costs: confirmed at your branch/)
+  })
+
   it('falls back with the phone number and keeps live mode off', () => {
     expect(answer('what is the weather on Mars', 'en').text).toContain((contacts.phones as string[])[0])
     expect(AI_ENDPOINT).toBe('')

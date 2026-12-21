@@ -7,6 +7,7 @@ import { products } from '../data/products'
 import { useI18n } from '../i18n/context'
 import { dateLocale, formatNewsDate, sourceHost } from '../lib/news'
 import { photos } from '../lib/photos'
+import { dataName } from '../i18n/names'
 
 const housing = /homes|housing|land|property/i
 
@@ -20,7 +21,7 @@ export default function Property() {
 
   const steps = [
     { icon: MapTrifold, title: p.steps.choose.title, body: homePartners.length ? p.steps.choose.body.replace('{partners}', homePartners.map((x) => x.name).join(', ')) : pending },
-    { icon: Handshake, title: p.steps.finance.title, body: assetLoan ? p.steps.finance.body.replace('{loan}', assetLoan) : pending },
+    { icon: Handshake, title: p.steps.finance.title, body: assetLoan ? p.steps.finance.body.replace('{loan}', dataName(t, assetLoan)) : pending },
     { icon: Calculator, title: p.steps.terms.title, body: p.steps.terms.body },
   ]
 
@@ -70,7 +71,7 @@ export default function Property() {
                   <a href={n.source} target="_blank" rel="noopener noreferrer" className="flex items-center justify-between gap-4 rounded-3xl bg-ink p-6 text-cream transition hover:-translate-y-0.5">
                     <span>
                       <span className="block text-sm font-bold text-lime-light">{n.date ? formatNewsDate(n.date, dateLocale(lang)) : t.newsPage.undated} · {sourceHost(n.source)}</span>
-                      <span className="mt-1 block text-lg font-bold">{n.title}</span>
+                      <span className="mt-1 block text-lg font-bold">{dataName(t, n.title)}</span>
                     </span>
                     <ArrowUpRight weight="bold" size={20} aria-hidden className="shrink-0" />
                   </a>
