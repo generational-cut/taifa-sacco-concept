@@ -26,7 +26,7 @@ export const sw: Strings = {
     'Visa ATM cards': 'Kadi za ATM za Visa',
     'Agency banking': 'Huduma za mawakala',
     'Cheque books': 'Vitabu vya hundi',
-    'Settlement tills': 'Till za malipo',
+    'Settlement tills': 'Nambari za Till',
     'Pesalink and transfers': 'Pesalink na kutuma pesa',
     // Membership documents (src/data/membership.ts)
     Individuals: 'Watu binafsi',
@@ -53,7 +53,7 @@ export const sw: Strings = {
     'Affordable credit facilities': 'Mikopo nafuu',
     'High return on dividends': 'Gawio la juu',
     'Free financial literacy services': 'Elimu ya fedha bila malipo',
-    'Mentorship programmes for youth and women groups': 'Programu za ushauri kwa vikundi vya vijana na wanawake',
+    'Mentorship programmes for youth and women groups': 'Mipango ya ushauri kwa vikundi vya vijana na wanawake',
     // PRECIOUS values (src/data/about.ts): the letters spell the English acronym, so the English word stays beside these.
     Professionalism: 'Weledi',
     Reliability: 'Kuaminika',
@@ -68,10 +68,10 @@ export const sw: Strings = {
     'Minimum share capital for loans cut from KSh 10,000 to KSh 2,000':
       'Kiwango cha chini cha hisa za kupata mkopo chashushwa kutoka KSh 10,000 hadi KSh 2,000',
     '50 years: about 180,000 members and KSh 5.2B in assets': 'Miaka 50: takriban wanachama 180,000 na mali ya KSh bilioni 5.2',
-    'Golden Jubilee: new headquarters opened': 'Jubilii ya Dhahabu: makao makuu mapya yafunguliwa',
+    'Golden Jubilee: new headquarters opened': 'Miaka 50 ya Taifa: makao makuu mapya yafunguliwa',
     '24th Annual Delegates Meeting at the new plaza': 'Mkutano Mkuu wa 24 wa Wajumbe katika jengo jipya',
     'Golden Jubilee: Taifa Sacco opens its new headquarters in Nyeri (Governor Mutahi Kahiga attends)':
-      'Jubilii ya Dhahabu: Taifa Sacco yafungua makao makuu mapya Nyeri (Gavana Mutahi Kahiga ahudhuria)',
+      'Miaka 50 ya Taifa: Taifa Sacco yafungua makao makuu mapya Nyeri (Gavana Mutahi Kahiga ahudhuria)',
     'Certified Homes signs a financing partnership with Taifa Sacco': 'Certified Homes yatia saini ushirikiano wa ufadhili na Taifa Sacco',
     "'Digitika Na Taifa Sacco Shares' drive oversubscribed: KSh 102.5M raised against a KSh 100M target":
       "Kampeni ya 'Digitika Na Taifa Sacco Shares' yavuka lengo: KSh milioni 102.5 zakusanywa dhidi ya lengo la KSh milioni 100",
@@ -487,7 +487,7 @@ export const sw: Strings = {
       accent: 'kuanza.',
       items: [
         { title: 'Piga simu dawati la diaspora', body: 'Iambie ofisi kuu kuwa unaishi ng\'ambo. Watathibitisha unachohitaji kujiunga au kutumia benki kwa mbali.' },
-        { title: 'Jiunge na uweke benki ya mtandaoni', body: 'Hati na masharti kwa wanachama walio ng\'ambo: Inathibitishwa katika tawi lako.' },
+        { title: 'Jiunge na uanze kutumia benki ya mtandaoni', body: 'Hati na masharti kwa wanachama walio ng\'ambo: zinathibitishwa katika tawi lako.' },
         { title: 'Weka akiba ukiwa ulipo', body: 'Tuma pesa kwa Pesalink, au familia nyumbani ilipe kupitia Paybill {paybill}.' },
       ],
     },
