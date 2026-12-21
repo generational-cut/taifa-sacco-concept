@@ -115,7 +115,7 @@ export function Hero() {
           </div>
 
           <div aria-live="polite" className="mt-4 flex gap-4 rounded-2xl bg-paper p-5 text-ink shadow-2xl">
-            <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-leaf text-lime-ink">
+            <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-lime text-lime-ink">
               <SeasonIcon weight="duotone" size={26} aria-hidden />
             </span>
             <div>

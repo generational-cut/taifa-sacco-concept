@@ -101,7 +101,7 @@ export default function Products() {
               const I = iconFor(name, 'digital')
               return (
                 <li key={name} className="flex items-center gap-4 rounded-2xl border border-ink/10 bg-paper p-4">
-                  <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-leaf text-lime-ink">
+                  <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-lime text-lime-ink">
                     <I weight="duotone" size={24} aria-hidden />
                   </span>
                   <span>

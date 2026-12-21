@@ -38,7 +38,7 @@ export function PhotoCard({
       </div>
       <div className="flex flex-1 flex-col gap-2 px-2.5 pt-4 pb-1.5">
         <span className={`flex items-center gap-2 text-xs font-bold tracking-[0.14em] uppercase ${feature ? 'text-lime-light' : 'text-ink/65'}`}>
-          <span className={`grid size-8 place-items-center rounded-xl ${feature ? 'bg-lime text-lime-ink' : 'bg-leaf text-lime-ink'}`}>
+          <span className={`grid size-8 place-items-center rounded-xl bg-lime text-lime-ink`}>
             <I weight="duotone" size={18} aria-hidden />
           </span>
           {tag}
@@ -63,7 +63,7 @@ export function ProductCard({ name, icon: I, tag, dark = false }: { name: string
         dark ? 'border-cream/12 bg-forest-2 text-cream hover:border-lime/60' : 'border-ink/10 bg-paper text-ink hover:border-lime hover:shadow-[0_26px_50px_-22px_rgb(14_19_13/0.3)]'
       }`}
     >
-      <span className={`grid size-12 place-items-center rounded-2xl ${dark ? 'bg-lime text-lime-ink' : 'bg-leaf text-lime-ink'}`}>
+      <span className={`grid size-12 place-items-center rounded-2xl bg-lime text-lime-ink`}>
         <I weight="duotone" size={26} aria-hidden />
       </span>
       <span className={`text-xs font-bold tracking-[0.14em] uppercase ${dark ? 'text-lime-light' : 'text-ink/65'}`}>{tag}</span>

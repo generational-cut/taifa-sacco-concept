@@ -146,7 +146,7 @@ export default function Membership() {
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {membership.documents.map((d) => (
                 <article key={d.group} className="rounded-3xl border border-ink/10 bg-paper p-6">
-                  <span className="grid size-12 place-items-center rounded-2xl bg-leaf text-lime-ink">
+                  <span className="grid size-12 place-items-center rounded-2xl bg-lime text-lime-ink">
                     <FileText weight="duotone" size={24} aria-hidden />
                   </span>
                   <h3 className="mt-4 text-lg font-bold">{d.group}</h3>

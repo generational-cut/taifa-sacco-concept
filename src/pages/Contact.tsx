@@ -16,7 +16,7 @@ export default function Contact() {
   const nyeri = branches.find((b) => b.name === 'Nyeri')
   const pinned = nyeri && nyeri.lat != null && nyeri.lng != null ? { ...nyeri, lat: nyeri.lat, lng: nyeri.lng } : null
   const card = 'rounded-3xl border border-ink/10 bg-paper p-6'
-  const tile = 'grid size-12 place-items-center rounded-2xl bg-leaf text-lime-ink'
+  const tile = 'grid size-12 place-items-center rounded-2xl bg-lime text-lime-ink'
 
   return (
     <>
