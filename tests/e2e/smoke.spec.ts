@@ -38,7 +38,7 @@ test("home shows the real Paybill from src/data", async ({ page }) => {
 
 test("branches page shows the map once it nears the screen", async ({ page }) => {
   await page.goto("/branches");
-  await page.locator(".leaflet-container").or(page.getByRole("button", { name: "Show the map" })).first().scrollIntoViewIfNeeded();
+  await page.locator("[data-branch-map]").scrollIntoViewIfNeeded();
   await expect(page.locator(".leaflet-container")).toBeVisible();
 });
 
@@ -50,7 +50,9 @@ test("on phones the branch list comes first and Leaflet waits until wanted", asy
   await page.waitForLoadState("networkidle");
   expect(leaflet).toEqual([]);
   await expect(page.locator(".leaflet-container")).toHaveCount(0);
-  await page.getByRole("button", { name: "Show the map" }).click();
+  await expect(page.getByRole("button", { name: "Show the map" })).toHaveCount(1);
+  // Scrolling the map near the screen loads it (the button is the fallback for the same thing).
+  await page.locator("[data-branch-map]").scrollIntoViewIfNeeded();
   await expect(page.locator(".leaflet-container")).toBeVisible();
   expect(leaflet.length).toBe(1);
 });

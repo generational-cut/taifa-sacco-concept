@@ -1,32 +1,40 @@
-# React + TypeScript + Vite
+# Taifa Sacco concept site
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+[![CI quality gate](https://github.com/generational-cut/taifa-sacco-concept/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/generational-cut/taifa-sacco-concept/actions/workflows/ci.yml)
 
-Currently, two official plugins are available:
+**Live:** https://taifa-sacco-concept.kelvinkariukikk47.workers.dev
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+A concept website for Taifa DT Sacco, Nyeri, prepared for a pitch to Taifa's management. It is not the official
+Taifa Sacco site and is kept out of search engines (`robots.txt` and `noindex`). Content comes only from `src/data`;
+anything not published reads "Confirmed at your branch". Rules for anyone editing: [CLAUDE.md](CLAUDE.md).
 
-## React Compiler
+## Run it
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```sh
+npm ci
+npm run dev        # http://localhost:5173
+npm run build      # production build in dist/
+npm run preview    # serve dist/ on http://localhost:4173
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Checks (CI runs the same on every push to main and every pull request)
+
+```sh
+npm run lint
+npx tsc --noEmit -p tsconfig.app.json
+npm test                  # unit tests (Vitest)
+npx playwright test       # browser tests at 375 px and 1440 px
+```
+
+## Hosting
+
+Cloudflare Workers static assets, built from `main` by Workers Builds:
+
+- `wrangler.jsonc`: serves `dist/`, single-page-app routing, no preview URLs.
+- `public/_headers`: security headers (HSTS, CSP, X-Frame-Options, Referrer-Policy, Permissions-Policy,
+  X-Content-Type-Options). A new outside service (tiles, images, APIs) must be added to the CSP there.
+
+## Branch pins
+
+Every branch pin marks its town centre until an exact one is known. Fill `lat,lng` (and building, street, landmark)
+in `branch-pins.csv`, then run `npm run pins`.

@@ -1,0 +1,14 @@
+// Cloudflare Workers, static assets only: Workers Builds runs `npm run build`, then deploys dist/.
+// Security headers: public/_headers (copied into dist/ by Vite).
+{
+  "name": "taifa-sacco-concept",
+  "compatibility_date": "2026-12-21",
+  "assets": {
+    "directory": "./dist",
+    // React Router owns the paths: unknown URLs get index.html, and the app shows its own 404 page.
+    "not_found_handling": "single-page-application"
+  },
+  "workers_dev": true,
+  // No per-version preview URLs: the concept should live at one address only.
+  "preview_urls": false
+}

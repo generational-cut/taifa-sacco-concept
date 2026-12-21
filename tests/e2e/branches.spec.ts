@@ -62,7 +62,7 @@ test("a branch with no county is listed under County to confirm", async ({ page 
 
 test("tapping a pin opens its card", async ({ page }) => {
   await page.goto("/branches");
-  await page.getByRole("button", { name: "Show the map" }).or(page.locator(".leaflet-container")).first().scrollIntoViewIfNeeded();
+  await page.locator("[data-branch-map]").scrollIntoViewIfNeeded();
   await page.locator(".leaflet-marker-icon[title='Othaya']").click();
   await expect(page.getByRole("article").getByRole("heading", { name: "Othaya" })).toBeVisible();
 });

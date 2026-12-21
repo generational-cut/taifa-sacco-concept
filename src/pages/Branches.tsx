@@ -188,7 +188,7 @@ export default function Branches() {
       <section className="bg-paper py-8 lg:py-12">
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-6 px-4 sm:px-6 lg:grid-cols-[minmax(0,24rem)_minmax(0,1fr)]">
           {/* Map and card: after the list on phones, right-hand side on desktop. */}
-          <div ref={mapRef} className="order-2 scroll-mt-28">
+          <div ref={mapRef} data-branch-map className="order-2 scroll-mt-28">
             {/* isolate: keeps Leaflet's z-indexes below the sticky header. */}
             <div className="relative isolate">
               <div className={`${selected ? 'h-[38svh] min-h-64' : 'h-[58svh] min-h-80'} overflow-hidden rounded-3xl border border-ink/10 shadow-[0_30px_60px_-30px_rgb(14_19_13/0.35)] transition-[height] duration-300 lg:h-[46rem]`}>

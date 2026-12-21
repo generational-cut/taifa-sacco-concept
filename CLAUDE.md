@@ -35,6 +35,7 @@ Project: concept website for Taifa DT Sacco, Nyeri, Kenya. Full spec: the "Taifa
 - Before every commit run: `npm run lint`, `npx tsc --noEmit -p tsconfig.app.json`, `npx playwright test`.
   CI (.github/workflows/ci.yml) runs the same checks on every pull request; never merge a red build.
 - Keep security-guidance on. No secrets in the browser bundle (no `VITE_*` keys for paid APIs).
-- Security headers live in vercel.json. If you add a new outside service (tiles, images, APIs), add it to the CSP there.
+- Hosting: Cloudflare Workers static assets (wrangler.jsonc, SPA routing), live at https://taifa-sacco-concept.kelvinkariukikk47.workers.dev.
+  Security headers live in public/_headers. If you add a new outside service (tiles, images, APIs), add it to the CSP there.
 - No database, logins or analytics in this phase. Those wait for docs/phase-2.md, after Taifa signs.
-- Work on a branch and open a pull request; main must always deploy cleanly to Vercel.
+- Work on a branch and open a pull request; main must always deploy cleanly to Cloudflare.

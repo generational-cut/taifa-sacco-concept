@@ -14,7 +14,7 @@ import { contacts, intlPhone } from './site'
 /**
  * AI_ENDPOINT: future live mode. Leave this EMPTY. When Taifa signs (docs/phase-2.md), it can point at a
  * server-side endpoint that holds the model key; the browser must never hold an API key. Setting it also
- * needs that origin added to connect-src in vercel.json. While empty, every answer comes from answer() below.
+ * needs that origin added to connect-src in public/_headers. While empty, every answer comes from answer() below.
  */
 export const AI_ENDPOINT = ''
 
